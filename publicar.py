@@ -5,7 +5,9 @@ que ainda nao tem publicado.txt. Entrar na main e a aprovacao do post.
 
 Usa a API do Instagram com login unificado. O token (INSTAGRAM_TOKEN) e o
 numero da conta (INSTAGRAM_ID) ficam nos segredos do GitHub, fora do codigo.
-Uso: python publicar.py testar | python publicar.py publicar
+Uso: python publicar.py testar
+     python publicar.py publicar            (publica ja)
+     python publicar.py publicar manha|noite (so se a agenda.json previr)
 """
 import json
 import os
@@ -104,12 +106,26 @@ def fila():
     return [pasta for _, _, pasta in sorted(posts)]
 
 
+def e_hora(turno, hoje):
+    """Diz se a agenda (agenda.json) preve post neste dia e turno."""
+    agenda = json.loads(Path("agenda.json").read_text(encoding="utf-8"))
+    for periodo in agenda["dois_por_dia"]:
+        if periodo["de"] <= hoje.isoformat() <= periodo["ate"]:
+            return True
+    return turno == "manha" and hoje.isoweekday() in agenda["dias_normais"]
+
+
 def main():
     conta = testar()
     posts = fila()
     print(f"Na fila: {len(posts)}")
-    if sys.argv[1:] != ["publicar"]:
+    if sys.argv[1:2] != ["publicar"]:
         return 0
+    if len(sys.argv) > 2:
+        hoje = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+        if not e_hora(sys.argv[2], hoje):
+            print("Sem post previsto para agora")
+            return 0
     falhou = False
     for pasta in posts:
         try:
