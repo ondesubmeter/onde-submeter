@@ -17,9 +17,10 @@ CAMPOS = ("area", "titulo", "instituicao", "envio", "qualis", "titulacao")
 AJUSTE = """() => {
   const h = document.querySelector('h1'), folha = h.parentElement;
   folha.style.gap = '26px';
-  const cabe = () => folha.scrollHeight <= folha.clientHeight + 1 &&
+  const cabe = () => folha.lastElementChild.getBoundingClientRect().bottom <=
+    folha.getBoundingClientRect().bottom - 50 &&
     h.offsetHeight <= 4 * 94 * 1.06 + 2 && h.scrollWidth <= h.clientWidth;
-  for (let t = 94; t >= 44 && !cabe(); t -= 2) h.style.fontSize = t + 'px';
+  for (let t = 94; t >= 40 && !cabe(); t -= 2) h.style.fontSize = t + 'px';
   const largos = [...folha.querySelectorAll('div')].some(
     e => e.scrollWidth > e.clientWidth + 1);
   return {cabe: cabe() && !largos, letra: h.style.fontSize};
