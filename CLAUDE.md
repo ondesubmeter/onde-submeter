@@ -1,6 +1,6 @@
 # Onde Submeter
 
-Posts do Instagram @ondesubmeter. O merge de uma proposta na `main` aprova os posts e os coloca na fila: só a dona ou o dono do perfil faz o merge. Nunca envie `posts/` direto à `main`.
+Posts do Instagram @ondesubmeter. O merge de uma proposta na `main` aprova os posts e os coloca na fila: a decisão é sempre da dona ou do dono do perfil, que faz o merge no GitHub ou responde "ok" no chat à proposta apresentada ali (veja "Aprovação pelo chat" em `PREPARAR_LOTE.md`). Nunca envie `posts/` direto à `main`.
 
 - A ação do GitHub publica um post da fila às segundas, quartas e sextas, às 9h07, do prazo mais curto ao mais longo, e pula os vencidos. Nos períodos de `dois_por_dia` em `agenda.json`, publica todo dia às 9h07 e às 18h07. `dias_sem_post` suspende o dia. A opção `lote` da ação publica vários posts em sequência: só use quando a pessoa pedir no chat. `dados.json` precisa ter `envio` em DD/MM/AAAA ou exatamente `Fluxo contínuo`, que sai de preferência à noite.
 - Para montar um lote, siga `PREPARAR_LOTE.md`.
