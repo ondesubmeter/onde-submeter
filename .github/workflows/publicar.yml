@@ -13,8 +13,14 @@ on:
       acao:
         description: O que fazer
         type: choice
-        options: [testar, publicar]
+        options: [testar, publicar, lote]
         default: testar
+      quantidade:
+        description: Quantos posts (so para lote)
+        default: "1"
+      intervalo:
+        description: Minutos entre os posts (so para lote)
+        default: "25"
 
 permissions:
   contents: write
@@ -26,6 +32,7 @@ concurrency:
 jobs:
   instagram:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,8 +42,14 @@ jobs:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           INSTAGRAM_ID: ${{ secrets.INSTAGRAM_ID }}
           ACAO: ${{ inputs.acao || 'publicar' }}
+          QUANTIDADE: ${{ inputs.quantidade }}
+          INTERVALO: ${{ inputs.intervalo }}
           TURNO: ${{ github.event.schedule == '7 12 * * *' && 'manha' || github.event.schedule == '7 21 * * *' && 'noite' || '' }}
         run: |
+          if [ "$ACAO" = "lote" ]; then
+            ./publicar_lote.sh "$QUANTIDADE" "$INTERVALO"
+            exit
+          fi
           export GITHUB_SHA="$(git rev-parse HEAD)"
           python3 publicar.py "$ACAO" $TURNO
       - name: Anotar o que foi publicado

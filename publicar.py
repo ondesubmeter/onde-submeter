@@ -109,6 +109,8 @@ def fila():
 def e_hora(turno, hoje):
     """Diz se a agenda (agenda.json) preve post neste dia e turno."""
     agenda = json.loads(Path("agenda.json").read_text(encoding="utf-8"))
+    if hoje.isoformat() in agenda["dias_sem_post"]:
+        return False
     for periodo in agenda["dois_por_dia"]:
         if periodo["de"] <= hoje.isoformat() <= periodo["ate"]:
             return True
