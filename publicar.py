@@ -16,7 +16,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -89,8 +89,12 @@ def publicar_pasta(conta, pasta):
     print(f"Publicado: {pasta.name}")
 
 
-def fila():
-    """Posts aprovados e ainda nao publicados, do prazo mais curto ao mais longo."""
+def fila(turno=""):
+    """Posts aprovados e ainda nao publicados, do prazo mais curto ao mais longo.
+
+    Revistas de fluxo continuo (sem prazo) vao para o fim da fila de manha e
+    para o comeco a noite, para alternar os dois tipos.
+    """
     hoje = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
     posts = []
     for imagem in POSTS.glob("*/imagem.jpg"):
@@ -98,6 +102,10 @@ def fila():
         if (pasta / "publicado.txt").exists() or not (pasta / "legenda.txt").exists():
             continue
         dados = json.loads((pasta / "dados.json").read_text(encoding="utf-8"))
+        if dados["envio"] == "Fluxo contínuo":
+            prazo = date.min if turno == "noite" else date.max
+            posts.append((prazo, pasta.name, pasta))
+            continue
         prazo = datetime.strptime(dados["envio"], "%d/%m/%Y").date()
         if prazo < hoje:
             print(f"Pulado, prazo vencido: {pasta.name}")
@@ -119,13 +127,14 @@ def e_hora(turno, hoje):
 
 def main():
     conta = testar()
-    posts = fila()
+    turno = sys.argv[2] if len(sys.argv) > 2 else ""
+    posts = fila(turno)
     print(f"Na fila: {len(posts)}")
     if sys.argv[1:2] != ["publicar"]:
         return 0
-    if len(sys.argv) > 2:
+    if turno:
         hoje = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
-        if not e_hora(sys.argv[2], hoje):
+        if not e_hora(turno, hoje):
             print("Sem post previsto para agora")
             return 0
     falhou = False

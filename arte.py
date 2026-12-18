@@ -31,6 +31,8 @@ def main():
     pasta = Path(sys.argv[1])
     dados = json.loads((pasta / "dados.json").read_text(encoding="utf-8"))
     pagina = (RAIZ / "modelo.html").read_text(encoding="utf-8")
+    if dados["envio"] == "Fluxo contínuo":
+        pagina = pagina.replace("Envio<br>até", "Envio")
     for campo in CAMPOS:
         pagina = pagina.replace("{{%s}}" % campo, html.escape(dados[campo]))
     temporario = RAIZ / ".arte.html"
