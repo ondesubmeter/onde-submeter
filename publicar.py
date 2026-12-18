@@ -1,4 +1,7 @@
-"""Publica no Instagram as pastas novas de posts/ (imagem.jpg + legenda.txt).
+"""Publica no Instagram o proximo post da fila, um por vez.
+
+A fila sao as pastas de posts/ na main (dados.json, imagem.jpg e legenda.txt)
+que ainda nao tem publicado.txt. Entrar na main e a aprovacao do post.
 
 Usa a API do Instagram com login unificado. O token (INSTAGRAM_TOKEN) e o
 numero da conta (INSTAGRAM_ID) ficam nos segredos do GitHub, fora do codigo.
@@ -11,7 +14,9 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 API = os.environ.get("IG_API", "https://graph.facebook.com/v27.0")
 PAUSA = float(os.environ.get("IG_PAUSA", "5"))
@@ -82,23 +87,38 @@ def publicar_pasta(conta, pasta):
     print(f"Publicado: {pasta.name}")
 
 
+def fila():
+    """Posts aprovados e ainda nao publicados, do prazo mais curto ao mais longo."""
+    hoje = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+    posts = []
+    for imagem in POSTS.glob("*/imagem.jpg"):
+        pasta = imagem.parent
+        if (pasta / "publicado.txt").exists() or not (pasta / "legenda.txt").exists():
+            continue
+        dados = json.loads((pasta / "dados.json").read_text(encoding="utf-8"))
+        prazo = datetime.strptime(dados["envio"], "%d/%m/%Y").date()
+        if prazo < hoje:
+            print(f"Pulado, prazo vencido: {pasta.name}")
+            continue
+        posts.append((prazo, pasta.name, pasta))
+    return [pasta for _, _, pasta in sorted(posts)]
+
+
 def main():
     conta = testar()
+    posts = fila()
+    print(f"Na fila: {len(posts)}")
     if sys.argv[1:] != ["publicar"]:
         return 0
-    falhas = 0
-    novas = [p.parent for p in sorted(POSTS.glob("*/imagem.jpg"))
-             if (p.parent / "legenda.txt").exists()
-             and not (p.parent / "publicado.txt").exists()]
-    if not novas:
-        print("Nenhum post novo")
-    for pasta in novas:
+    falhou = False
+    for pasta in posts:
         try:
             publicar_pasta(conta, pasta)
-        except Exception as erro:
-            falhas += 1
-            print(f"Falhou: {pasta.name}. {erro}")
-    return 1 if falhas else 0
+            break  # um post por vez
+        except ErroAPI as erro:
+            falhou = True
+            print(f"Falhou: {pasta.name}. {erro}")  # nada saiu: tenta o seguinte
+    return 1 if falhou else 0
 
 
 if __name__ == "__main__":
