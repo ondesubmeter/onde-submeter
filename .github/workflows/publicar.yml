@@ -1,10 +1,12 @@
 name: Publicar no Instagram
 
 on:
-  # Segunda, quarta e sexta, as 9h07 de Brasilia: publica um post ja aprovado.
+  # Roda todo dia as 9h07 e as 18h07 de Brasilia. A agenda.json diz se ha post:
+  # segunda, quarta e sexta de manha, ou nos dois horarios nos periodos especiais.
   # Aprovar (merge) so coloca os posts na fila.
   schedule:
-    - cron: "7 12 * * 1,3,5"
+    - cron: "7 12 * * *"
+    - cron: "7 21 * * *"
   # O botao "Run workflow" so testa a conexao, a menos que se escolha "publicar".
   workflow_dispatch:
     inputs:
@@ -33,9 +35,10 @@ jobs:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           INSTAGRAM_ID: ${{ secrets.INSTAGRAM_ID }}
           ACAO: ${{ inputs.acao || 'publicar' }}
+          TURNO: ${{ github.event.schedule == '7 12 * * *' && 'manha' || github.event.schedule == '7 21 * * *' && 'noite' || '' }}
         run: |
           export GITHUB_SHA="$(git rev-parse HEAD)"
-          python3 publicar.py "$ACAO"
+          python3 publicar.py "$ACAO" $TURNO
       - name: Anotar o que foi publicado
         if: always()
         run: |
