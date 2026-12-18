@@ -1,0 +1,55 @@
+"""Gera posts/<pasta>/imagem.jpg a partir de posts/<pasta>/dados.json.
+
+dados.json: area, titulo, instituicao, envio, qualis, titulacao.
+Uso: python3 arte.py posts/2026-12-19-1
+"""
+import html
+import json
+import sys
+from pathlib import Path
+
+from playwright.sync_api import sync_playwright
+
+RAIZ = Path(__file__).resolve().parent
+CAMPOS = ("area", "titulo", "instituicao", "envio", "qualis", "titulacao")
+
+# Reduz o titulo ate caber; devolve o que ainda estiver fora da folha.
+AJUSTE = """() => {
+  const h = document.querySelector('h1'), folha = h.parentElement;
+  const cabe = () => folha.scrollHeight <= folha.clientHeight + 1 &&
+    h.offsetHeight <= 4 * 94 * 1.06 + 2 && h.scrollWidth <= h.clientWidth;
+  for (let t = 94; t >= 50 && !cabe(); t -= 2) h.style.fontSize = t + 'px';
+  const largos = [...folha.querySelectorAll('div')].some(
+    e => e.scrollWidth > e.clientWidth + 1);
+  return {cabe: cabe() && !largos, letra: h.style.fontSize};
+}"""
+
+
+def main():
+    pasta = Path(sys.argv[1])
+    dados = json.loads((pasta / "dados.json").read_text(encoding="utf-8"))
+    pagina = (RAIZ / "modelo.html").read_text(encoding="utf-8")
+    for campo in CAMPOS:
+        pagina = pagina.replace("{{%s}}" % campo, html.escape(dados[campo]))
+    temporario = RAIZ / ".arte.html"
+    temporario.write_text(pagina, encoding="utf-8")
+    try:
+        with sync_playwright() as p:
+            navegador = p.chromium.launch()
+            aba = navegador.new_page(viewport={"width": 1080, "height": 1350})
+            aba.goto(temporario.as_uri())
+            aba.evaluate("document.fonts.ready.then(() => true)")
+            resultado = aba.evaluate(AJUSTE)
+            aba.screenshot(path=str(pasta / "imagem.jpg"), type="jpeg", quality=95)
+            navegador.close()
+    finally:
+        temporario.unlink()
+    print(f"Arte pronta: {pasta / 'imagem.jpg'} (titulo em {resultado['letra']})")
+    if not resultado["cabe"]:
+        print("ATENCAO: ha texto fora da folha. Encurte os dados e gere de novo.")
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
