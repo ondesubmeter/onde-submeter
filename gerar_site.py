@@ -13,7 +13,7 @@ from urllib.parse import urlencode
 
 RAIZ = Path(__file__).resolve().parent
 SAIDA = RAIZ / "docs"
-MODELO = "site_mapa.html" if "mapa" in sys.argv else "site_modelo.html"
+MODELO = next((f"site_{m}.html" for m in ("mapa", "fichario") if m in sys.argv), "site_modelo.html")
 GRUPOS = {
     "Educação": "educa|ensino",
     "Letras e Linguística": "letras|lingu|literatura|libras",
