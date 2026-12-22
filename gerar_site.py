@@ -13,6 +13,7 @@ from urllib.parse import urlencode
 
 RAIZ = Path(__file__).resolve().parent
 SAIDA = RAIZ / "docs"
+MODELO = "site_mapa.html" if "mapa" in sys.argv else "site_modelo.html"
 GRUPOS = {
     "Educação": "educa|ensino",
     "Letras e Linguística": "letras|lingu|literatura|libras",
@@ -48,6 +49,17 @@ def chamadas(so_publicadas):
     return sorted(saida, key=lambda c: (c["prazo"] or date.max, c["id"])), hoje
 
 
+def lugar(instituicao):
+    """Cidade-sede da instituicao, pela sigla (ou pelo nome) em site_lugares.json."""
+    lugares = json.loads((RAIZ / "site_lugares.json").read_text(encoding="utf-8"))
+    for sigla in sorted(lugares, key=len, reverse=True):
+        if re.search(rf"(?<!\w){re.escape(sigla)}(?!\w)", instituicao, re.I):
+            c = lugares[sigla]
+            return f"{c['cidade']} ({c['uf']})|{c['x']}|{c['y']}"
+    print("Sem cidade no mapa:", instituicao)
+    return ""
+
+
 def d_curta(d):
     return d.strftime("%d/%m")
 
@@ -73,7 +85,7 @@ def ficha(c):
         acoes += f'<a href="{html.escape(agenda)}" target="_blank" rel="noopener">Lembrar do prazo</a>'
     revista = f'{e["revista"]}<br>' if c["revista"] != c["titulo"] else ""
     return (
-        f'<li id="c-{e["id"]}" data-p="{c["prazo"] or ""}" data-q="{qualis}" data-a="{"|".join(grupos)}">'
+        f'<li id="c-{e["id"]}" data-p="{c["prazo"] or ""}" data-q="{qualis}" data-a="{"|".join(grupos)}" data-l="{html.escape(lugar(c["instituicao"]))}">'
         f'<p class="ar">{e["area"]}</p><h3>{e["titulo"]}</h3>'
         f'<p class="in">{revista}{e["instituicao"]}</p>'
         f'<details><summary>Sobre a chamada</summary><p>{e["texto"]}</p></details>'
@@ -88,7 +100,7 @@ def main():
     fichas = "\n".join(ficha(c) for c in lista)
     usados = {g for c in lista for g in c["grupos"]}
     areas = "".join(f"<option>{g}</option>" for g in [*GRUPOS, "Outras áreas"] if g in usados)
-    pagina = (RAIZ / "site_modelo.html").read_text(encoding="utf-8")
+    pagina = (RAIZ / MODELO).read_text(encoding="utf-8")
     for marca, valor in (("areas", areas), ("lista", fichas), ("data", hoje.strftime("%d/%m/%Y"))):
         pagina = pagina.replace("{{%s}}" % marca, valor)
     (SAIDA / "fontes").mkdir(parents=True, exist_ok=True)
