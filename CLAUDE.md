@@ -10,3 +10,4 @@ Posts do Instagram @ondesubmeter. O merge de uma proposta na `main` aprova os po
 - Arte: `python3 arte.py posts/AAAA-MM-DD-N` (lê `dados.json`, grava `imagem.jpg`).
 - A lista de chamadas da Faculdade de Educação da Unicamp traz Qualis e links, e serve como ponto de partida: https://portal.fe.unicamp.br/pesquisa/revistas-com-chamadas-abertas/ . Confirme sempre na página da revista.
 - Exemplo completo de post e de proposta: pasta `posts/2026-12-18-1` e pull request 1.
+- Site: `python3 gerar_site.py` gera `docs/index.html` a partir de `site_modelo.html` e dos posts da `main`. A ação o refaz a cada publicação. Não edite `docs/index.html` à mão.

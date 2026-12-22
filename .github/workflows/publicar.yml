@@ -66,6 +66,7 @@ jobs:
         if: always()
         run: |
           git add posts 2>/dev/null || true
+          git diff --cached --quiet || { python3 gerar_site.py && git add docs; } || true
           git diff --cached --quiet && exit 0
           git config user.name "Onde Submeter"
           git config user.email "actions@users.noreply.github.com"
