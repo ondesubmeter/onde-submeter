@@ -1,12 +1,13 @@
 name: Publicar no Instagram
 
 on:
-  # Publica todo dia as 8h e as 18h de Brasilia. O GitHub costuma atrasar, entao
-  # a acao comeca as 7h07 e as 17h07 e espera a hora. A agenda.json diz se ha post:
-  # segunda, quarta e sexta de manha, ou nos dois horarios nos periodos especiais.
+  # Horarios de Brasilia: 8h, 13h e 18h. O GitHub costuma atrasar, entao a acao
+  # comeca 53 minutos antes e espera a hora. A agenda.json diz se ha post: 8h e 18h
+  # em dois_por_dia, os tres horarios em tres_por_dia; fora disso, seg, qua e sex as 8h.
   # Aprovar (merge) so coloca os posts na fila.
   schedule:
     - cron: "7 10 * * *"
+    - cron: "7 15 * * *"
     - cron: "7 20 * * *"
   # O botao "Run workflow" so testa a conexao, a menos que se escolha "publicar".
   workflow_dispatch:
@@ -38,7 +39,7 @@ jobs:
       - name: Esperar a hora do post
         if: github.event_name == 'schedule'
         env:
-          HORA: ${{ github.event.schedule == '7 10 * * *' && '08:00' || '18:00' }}
+          HORA: ${{ github.event.schedule == '7 10 * * *' && '08:00' || github.event.schedule == '7 15 * * *' && '13:00' || '18:00' }}
         run: |
           falta=$(( $(TZ=America/Sao_Paulo date -d "$HORA" +%s) - $(date +%s) ))
           echo "Hora do post: $HORA. Espera: $falta segundos"
@@ -53,7 +54,7 @@ jobs:
           ACAO: ${{ inputs.acao || 'publicar' }}
           QUANTIDADE: ${{ inputs.quantidade }}
           INTERVALO: ${{ inputs.intervalo }}
-          TURNO: ${{ github.event.schedule == '7 10 * * *' && 'manha' || github.event.schedule == '7 20 * * *' && 'noite' || '' }}
+          TURNO: ${{ github.event.schedule == '7 10 * * *' && 'manha' || github.event.schedule == '7 15 * * *' && 'tarde' || github.event.schedule == '7 20 * * *' && 'noite' || '' }}
         run: |
           if [ "$ACAO" = "lote" ]; then
             ./publicar_lote.sh "$QUANTIDADE" "$INTERVALO"
