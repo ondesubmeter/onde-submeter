@@ -7,7 +7,7 @@ Usa a API do Instagram com login unificado. O token (INSTAGRAM_TOKEN) e o
 numero da conta (INSTAGRAM_ID) ficam nos segredos do GitHub, fora do codigo.
 Uso: python publicar.py testar
      python publicar.py publicar            (publica ja)
-     python publicar.py publicar manha|noite (so se a agenda.json previr)
+     python publicar.py publicar manha|tarde|noite (so se a agenda.json previr)
 """
 import json
 import os
@@ -89,11 +89,10 @@ def publicar_pasta(conta, pasta):
     print(f"Publicado: {pasta.name}")
 
 
-def fila(turno=""):
+def fila():
     """Posts aprovados e ainda nao publicados, do prazo mais curto ao mais longo.
 
-    Revistas de fluxo continuo (sem prazo) vao para o fim da fila de manha e
-    para o comeco a noite, para alternar os dois tipos.
+    Revistas de fluxo continuo (sem prazo) ficam sempre no fim da fila.
     """
     hoje = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
     posts = []
@@ -103,8 +102,7 @@ def fila(turno=""):
             continue
         dados = json.loads((pasta / "dados.json").read_text(encoding="utf-8"))
         if dados["envio"] == "Fluxo contínuo":
-            prazo = date.min if turno == "noite" else date.max
-            posts.append((prazo, pasta.name, pasta))
+            posts.append((date.max, pasta.name, pasta))
             continue
         prazo = datetime.strptime(dados["envio"], "%d/%m/%Y").date()
         if prazo < hoje:
@@ -119,16 +117,20 @@ def e_hora(turno, hoje):
     agenda = json.loads(Path("agenda.json").read_text(encoding="utf-8"))
     if hoje.isoformat() in agenda["dias_sem_post"]:
         return False
-    for periodo in agenda["dois_por_dia"]:
-        if periodo["de"] <= hoje.isoformat() <= periodo["ate"]:
-            return True
+    def vale(periodos):
+        return any(p["de"] <= hoje.isoformat() <= p["ate"] for p in periodos)
+
+    if vale(agenda["tres_por_dia"]):
+        return True
+    if vale(agenda["dois_por_dia"]) and turno != "tarde":
+        return True
     return turno == "manha" and hoje.isoweekday() in agenda["dias_normais"]
 
 
 def main():
     conta = testar()
     turno = sys.argv[2] if len(sys.argv) > 2 else ""
-    posts = fila(turno)
+    posts = fila()
     print(f"Na fila: {len(posts)}")
     if sys.argv[1:2] != ["publicar"]:
         return 0
