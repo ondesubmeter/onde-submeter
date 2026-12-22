@@ -3,8 +3,9 @@
   "titulo": "Khronos",
   "instituicao": "Universidade de São Paulo (USP)",
   "envio": "Fluxo contínuo",
-  "qualis": "Não informado",
+  "qualis": "Confirmar",
   "titulacao": "Não informada",
   "link": "https://revistas.usp.br/khronos/pt_BR/announcement",
-  "ressalva": ""
+  "ressalva": "",
+  "fundo": "claro"
 }
