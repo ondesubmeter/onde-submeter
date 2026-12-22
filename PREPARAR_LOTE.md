@@ -19,14 +19,14 @@ Até 85 consultas web por rodada (buscas e páginas somadas). Áreas: História,
 
 Confirme os dados na página oficial da revista. Se ela não abrir, aceite o texto dela exibido na busca. Prazo que só aparece em lista de universidade: use apenas se o título constar na página oficial, e registre a ressalva. Sem isso, descarte. Descarte revistas com sinais de prática predatória.
 
-Qualis: só com fonte (a revista, a CAPES ou a lista da Unicamp), citada na legenda; senão, `Não informado`. Titulação: veja a página de submissões; sem dado, `Não informada`. Taxa: se a revista cobrar, diga na descrição. Nunca invente. Menos posts bem conferidos valem mais do que a meta cheia.
+Qualis: só com fonte (a revista, a CAPES ou a lista da Unicamp), citada na legenda; senão, `Confirmar` na arte e `Confirmar na página da revista` na legenda. Titulação: veja a página de submissões; sem dado, `Não informada`. Taxa: se a revista cobrar, diga na descrição. Nunca invente. Menos posts bem conferidos valem mais do que a meta cheia.
 
 ## 3. Posts
 
 Para cada um, a pasta `posts/LOTE-NNN/` (por exemplo `posts/2027-01-lote-001/`, numeração contínua) com:
 
 - `dados.json`: `area`, `titulo`, `instituicao`, `envio` (DD/MM/AAAA ou `Fluxo contínuo`), `qualis`, `titulacao`, `link`, `ressalva` (texto curto ou vazio). No fluxo contínuo, `titulo` é o nome da revista.
-- `imagem.jpg`: `python3 arte.py PASTA`. Se o programa avisar que sobrou texto, encurte instituição ou titulação sem mudar o sentido.
+- `imagem.jpg`: `python3 arte.py PASTA`. O fundo varia em cinco tons de lilás: preencha `fundo` em `dados.json` (`claro`, `intenso`, `rosado`, `original`, `orquidea`), alternando nessa ordem, para que posts seguidos tenham tons diferentes. Se o programa avisar que sobrou texto, encurte instituição ou titulação sem mudar o sentido.
 - `legenda.txt`, até 2.200 caracteres, no formato de `posts/2026-12-18-1/legenda.txt`, com descrição de duas ou três frases em palavras próprias, sem copiar o texto oficial. Sem travessões, aspas retas ou a palavra "numa". No fluxo contínuo, a primeira linha é `📌 FLUXO CONTÍNUO | Área`, a linha do prazo é `🗓️ Envio: fluxo contínuo, sem prazo fixo`, e `#fluxocontínuo` substitui `#dossiê`.
 
 Abra as imagens (uma folha com miniaturas basta) e confira cortes e erros. Envie à branch a cada dez posts, para não perder trabalho.

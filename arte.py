@@ -1,10 +1,13 @@
 """Gera posts/<pasta>/imagem.jpg a partir de posts/<pasta>/dados.json.
 
-dados.json: area, titulo, instituicao, envio, qualis, titulacao.
+dados.json: area, titulo, instituicao, envio, qualis, titulacao e, se quiser
+escolher o tom do fundo, "fundo" (um dos nomes de TONS). Sem ele, o tom varia
+conforme o numero no fim do nome da pasta.
 Uso: python3 arte.py posts/2026-12-19-1
 """
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -12,6 +15,13 @@ from playwright.sync_api import sync_playwright
 
 RAIZ = Path(__file__).resolve().parent
 CAMPOS = ("area", "titulo", "instituicao", "envio", "qualis", "titulacao")
+TONS = {
+    "claro": "#E3DBFD",
+    "rosado": "#DDBDF2",
+    "original": "#B8A6F5",
+    "orquidea": "#C08FE0",
+    "intenso": "#9A82E8",
+}
 
 # Reduz o titulo ate caber; devolve o que ainda estiver fora da folha.
 AJUSTE = """() => {
@@ -35,6 +45,9 @@ def main():
         pagina = pagina.replace("Envio<br>até", "Envio")
     for campo in CAMPOS:
         pagina = pagina.replace("{{%s}}" % campo, html.escape(dados[campo]))
+    numero = int((re.findall(r"\d+", pasta.name) or ["0"])[-1])
+    tom = dados.get("fundo") or list(TONS)[numero % len(TONS)]
+    pagina = pagina.replace("{{fundo}}", TONS[tom])
     temporario = RAIZ / ".arte.html"
     temporario.write_text(pagina, encoding="utf-8")
     try:
