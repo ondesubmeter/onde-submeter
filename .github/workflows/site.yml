@@ -29,17 +29,7 @@ jobs:
         with:
           ref: main
       - run: python3 gerar_site.py
-      - name: Ver se o GitHub Pages esta ligado
-        id: pages
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          ligado=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)
-          echo "ligado=$ligado" >> "$GITHUB_OUTPUT"
-          [ "$ligado" = true ] || echo "::notice::Pages desligado. Ligue em Settings > Pages > Source: GitHub Actions."
-      - if: steps.pages.outputs.ligado == 'true'
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
-      - if: steps.pages.outputs.ligado == 'true'
-        uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v4
