@@ -32,4 +32,11 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
-      - uses: actions/deploy-pages@v4
+      - id: publica
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+      # O GitHub as vezes demora a encontrar os arquivos: espera e tenta de novo.
+      - if: steps.publica.outcome == 'failure'
+        run: sleep 60
+      - if: steps.publica.outcome == 'failure'
+        uses: actions/deploy-pages@v4
