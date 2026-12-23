@@ -1,0 +1,45 @@
+name: Atualizar o site
+
+on:
+  push:
+    branches: [main]
+    paths: ["posts/**", "docs/**", "fontes/**", "site_*", "gerar_site.py", ".github/workflows/site.yml"]
+  # Todo dia as 6h de Brasilia, para tirar as chamadas vencidas.
+  schedule:
+    - cron: "3 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: true
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 gerar_site.py
+      - name: Ver se o GitHub Pages esta ligado
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ligado=$(gh api "repos/$GITHUB_REPOSITORY" --jq .has_pages)
+          echo "ligado=$ligado" >> "$GITHUB_OUTPUT"
+          [ "$ligado" = true ] || echo "::notice::Pages desligado. Ligue em Settings > Pages > Source: GitHub Actions."
+      - if: steps.pages.outputs.ligado == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - if: steps.pages.outputs.ligado == 'true'
+        uses: actions/deploy-pages@v4
