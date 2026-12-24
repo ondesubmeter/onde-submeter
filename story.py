@@ -4,9 +4,11 @@ preparar  desenha os stories de hoje em stories/AAAA-MM-DD/ e lista em lista.txt
 testar    envia o primeiro a Meta sem publicar, para saber se a conta aceita
 publicar  publica os de lista.txt que ainda nao sairam, um a um
 
-Avisos avulsos (concursos): stories/avisos/AAAA-MM-DD-nome/ com 1.jpg, 2.jpg...
-e ate.txt (ultimo dia em que ainda fazem sentido, AAAA-MM-DD). Saem no primeiro
-dia de stories a partir da data da pasta.
+Avisos avulsos (concursos, datas): stories/avisos/AAAA-MM-DD-nome/ com 1.jpg,
+2.jpg ou 1.mp4... e ate.txt (ultimo dia em que ainda fazem sentido, AAAA-MM-DD).
+Saem as 9h, no primeiro dia de stories a partir da data da pasta. Com hora.txt
+(18), saem na rodada dessa hora, que precisa de um cron em stories.yml.
+A variavel HORA diz qual e a rodada; a das 9h e a que leva as chamadas do dia.
 """
 import html
 import json
@@ -24,6 +26,8 @@ import publicar as ig
 
 RAIZ = Path(__file__).resolve().parent
 STORIES = Path("stories")
+HORA = os.environ.get("HORA") or "9"
+LISTA = "lista.txt" if HORA == "9" else f"lista-{HORA}.txt"
 TZ = ZoneInfo("America/Sao_Paulo")
 MES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 SEMANA = "segunda terça quarta quinta sexta sábado domingo".split()
@@ -135,7 +139,7 @@ def preparar():
     agora = datetime.now(TZ)
     hoje = agora.date()
     destino = STORIES / hoje.isoformat()
-    if (destino / "lista.txt").exists():
+    if (destino / LISTA).exists():
         print("Stories de hoje ja preparados")
         return 0
     for antiga in STORIES.glob("20??-??-??"):
@@ -143,10 +147,10 @@ def preparar():
             shutil.rmtree(antiga)
     destino.mkdir(parents=True, exist_ok=True)
     paginas = []
-    itens = do_dia(agora)[-3:]
+    itens = do_dia(agora)[-3:] if HORA == "9" else []
     if itens:
         paginas.append(("chamadas", html_do_dia(itens, hoje)))
-    if hoje.weekday() == 0 and html_prazos(hoje):
+    if HORA == "9" and hoje.weekday() == 0 and html_prazos(hoje):
         paginas.append(("prazos", html_prazos(hoje)))
     lista = []
     temporario = RAIZ / ".arte.html"
@@ -164,10 +168,11 @@ def preparar():
     temporario.unlink(missing_ok=True)
     for aviso in sorted((STORIES / "avisos").glob("20??-??-??-*")):
         ate = date.fromisoformat((aviso / "ate.txt").read_text().strip())
-        if date.fromisoformat(aviso.name[:10]) <= hoje <= ate and not (aviso / "publicado.txt").exists():
-            lista += [a.as_posix() for a in sorted(aviso.glob("[0-9].jpg"))]
+        hora = (aviso / "hora.txt").read_text().strip() if (aviso / "hora.txt").exists() else "9"
+        if hora == HORA and date.fromisoformat(aviso.name[:10]) <= hoje <= ate and not (aviso / "publicado.txt").exists():
+            lista += [a.as_posix() for a in sorted(aviso.glob("[0-9].*")) if a.suffix in (".jpg", ".mp4")]
             break  # um aviso por dia
-    (destino / "lista.txt").write_text("".join(f"{a}\n" for a in lista))
+    (destino / LISTA).write_text("".join(f"{a}\n" for a in lista))
     print("\n".join(lista) or "Nenhum story hoje")
     return 0
 
@@ -176,20 +181,23 @@ def enviar(conta, arquivo):
     """Cria o story na Meta e espera ficar pronto. Ainda nao publica."""
     endereco = (f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/"
                 f"{os.environ['GITHUB_SHA']}/{urllib.parse.quote(arquivo)}")
-    item = ig.chamar("POST", f"{conta}/media", media_type="STORIES", image_url=endereco)["id"]
-    for _ in range(24):
+    campo = "video_url" if arquivo.endswith(".mp4") else "image_url"
+    item = ig.chamar("POST", f"{conta}/media", media_type="STORIES", **{campo: endereco})["id"]
+    for _ in range(96 if campo == "video_url" else 24):
         estado = ig.chamar("GET", item, fields="status_code")["status_code"]
         if estado == "FINISHED":
             return item
         if estado in ("ERROR", "EXPIRED"):
-            raise ig.ErroAPI(f"A imagem nao foi aceita ({estado})")
+            raise ig.ErroAPI(f"O arquivo nao foi aceito ({estado})")
         time.sleep(ig.PAUSA)
-    raise ig.ErroAPI("A imagem demorou demais para ser processada")
+    raise ig.ErroAPI("O arquivo demorou demais para ser processada")
 
 
 def publicar(so_testar=False):
     destino = STORIES / datetime.now(TZ).date().isoformat()
-    lista = (destino / "lista.txt").read_text().split()
+    lista = (destino / LISTA).read_text().split()
+    if so_testar and os.environ.get("ARQUIVO"):
+        lista = [os.environ["ARQUIVO"]]
     conta = ig.testar()
     if so_testar:
         if lista:

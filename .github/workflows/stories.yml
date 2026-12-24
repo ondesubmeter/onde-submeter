@@ -5,6 +5,8 @@ on:
   # chegando ao fim. Comeca antes e espera a hora, porque o GitHub atrasa.
   schedule:
     - cron: "23 11 * * *"
+    # 31/12, as 18h: story de Ano Novo (stories/avisos/2026-12-31-ano-novo).
+    - cron: "41 20 31 12 *"
   # O botao "Run workflow" so testa (nada e publicado), a menos que se escolha "publicar".
   workflow_dispatch:
     inputs:
@@ -12,6 +14,8 @@ on:
         type: choice
         options: [testar, publicar]
         default: testar
+      arquivo:
+        description: Caminho de um arquivo para testar (opcional)
 
 permissions:
   contents: write
@@ -20,15 +24,18 @@ concurrency:
   group: instagram
   cancel-in-progress: false
 
+env:
+  HORA: ${{ github.event.schedule == '41 20 31 12 *' && '18' || '9' }}
+
 jobs:
   stories:
     runs-on: ubuntu-latest
     timeout-minutes: 70
     steps:
-      - name: Esperar as 9h
+      - name: Esperar a hora
         if: github.event_name == 'schedule'
         run: |
-          falta=$(( $(TZ=America/Sao_Paulo date -d "09:00" +%s) - $(date +%s) ))
+          falta=$(( $(TZ=America/Sao_Paulo date -d "$HORA:00" +%s) - $(date +%s) ))
           if [ "$falta" -gt 0 ]; then sleep "$falta"; fi
       - uses: actions/checkout@v4
         with:
@@ -57,6 +64,7 @@ jobs:
           INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
           INSTAGRAM_ID: ${{ secrets.INSTAGRAM_ID }}
           ACAO: ${{ inputs.acao || 'publicar' }}
+          ARQUIVO: ${{ inputs.arquivo }}
         run: |
           export GITHUB_SHA="$(git rev-parse HEAD)"
           python3 story.py "$ACAO"
