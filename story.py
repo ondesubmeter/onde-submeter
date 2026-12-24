@@ -166,12 +166,17 @@ def preparar():
             aba.screenshot(path=str(destino / f"{nome}.jpg"), type="jpeg", quality=92)
             lista.append(f"{destino.as_posix()}/{nome}.jpg")
     temporario.unlink(missing_ok=True)
+    atrasado = False
     for aviso in sorted((STORIES / "avisos").glob("20??-??-??-*")):
         ate = date.fromisoformat((aviso / "ate.txt").read_text().strip())
         hora = (aviso / "hora.txt").read_text().strip() if (aviso / "hora.txt").exists() else "9"
-        if hora == HORA and date.fromisoformat(aviso.name[:10]) <= hoje <= ate and not (aviso / "publicado.txt").exists():
+        dia = date.fromisoformat(aviso.name[:10])
+        if hora == HORA and dia <= hoje <= ate and not (aviso / "publicado.txt").exists():
+            # Os do proprio dia saem todos; atrasado, so um por dia.
+            if dia < hoje and atrasado:
+                continue
+            atrasado = atrasado or dia < hoje
             lista += [a.as_posix() for a in sorted(aviso.glob("[0-9].*")) if a.suffix in (".jpg", ".mp4")]
-            break  # um aviso por dia
     (destino / LISTA).write_text("".join(f"{a}\n" for a in lista))
     print("\n".join(lista) or "Nenhum story hoje")
     return 0
