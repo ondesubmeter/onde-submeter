@@ -138,13 +138,3 @@ def html(d,tela=1):
 .r{{margin-top:auto;height:410px;background:{P};color:{T};border-top:5px solid {T};padding:34px 70px 0;font-size:29px;line-height:1.34;font-weight:500}}.r b{{font-weight:700}}.r p{{margin:16px 0 0;font:30px YS}}</style>
 <div class=t><div class=m><svg width=44 height=58 viewBox="0 0 100 130">{pino(O if bg==T else T).replace(f'd="M56 21V35H70Z" fill="{T}"',f'd="M56 21V35H70Z" fill="{T if bg==T else O}"')}</svg><div>Onde<br>Submeter</div></div><svg width=250 height=212 viewBox="-128 -98 250 212" style="overflow:visible;margin:-60px -4px -36px;transform:rotate(5deg)">{selo(tag)}</svg></div>
 {meio}<div class=r>{'' if tela==1 else 'Dicas do Onde Submeter a partir de: '}{ref}<p>@ondesubmeter</p></div>'''
-if __name__=='__main__':
-    from datetime import date,timedelta
-    with sync_playwright() as p:
-        b=p.chromium.launch(args=['--allow-file-access-from-files']);pg=b.new_page(viewport=dict(width=1080,height=1920));tmp=Path('/tmp/dica.html')
-        for d in D:
-            dia=date.fromisoformat(DATA[d[0]]);o=Path(__file__).resolve().parents[1]/'avisos'/f'{dia}-dica-{d[0]}';o.mkdir(parents=True,exist_ok=True);(o/'ate.txt').write_text(f'{dia+timedelta(3)}\n')
-            for t in(1,2):
-                tmp.write_text(html(d,t));pg.goto(f'file://{tmp}');pg.evaluate('document.fonts.ready')
-                print(d[0],t,pg.evaluate("(()=>{const r=document.querySelector('.r').getBoundingClientRect(),c=document.querySelector('.c,.l').getBoundingClientRect(),q=document.querySelector('.r p').getBoundingClientRect();return[document.body.scrollHeight,Math.round(r.top-c.bottom),Math.round(q.bottom)]})()"))
-                pg.screenshot(path=str(o/f'{t}.jpg'),type='jpeg',quality=93)
