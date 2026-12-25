@@ -1,0 +1,42 @@
+[
+ {
+  "id": "artigo",
+  "nome": "Guia do artigo",
+  "linha": "Da ideia à revista",
+  "para": "Para quem vai publicar pela primeira vez.",
+  "dicas": 86,
+  "paginas": 238,
+  "preco": "12,90",
+  "link": "https://go.hotmart.com/A109183534C?dp=1"
+ },
+ {
+  "id": "tcc",
+  "nome": "Guia do TCC",
+  "linha": "Da escolha do tema à banca",
+  "para": "Para graduação e especialização.",
+  "dicas": 108,
+  "paginas": 287,
+  "preco": "12,90",
+  "link": "https://go.hotmart.com/C109183734A?dp=1"
+ },
+ {
+  "id": "dissertacao",
+  "nome": "Guia da dissertação",
+  "linha": "Do projeto à defesa",
+  "para": "Para o mestrado, com capítulo sobre o Comitê de Ética.",
+  "dicas": 135,
+  "paginas": 352,
+  "preco": "14,90",
+  "link": "https://go.hotmart.com/V109183754Q?dp=1"
+ },
+ {
+  "id": "tese",
+  "nome": "Guia da tese",
+  "linha": "Do projeto à defesa",
+  "para": "Para o doutorado, com capítulo sobre o Comitê de Ética.",
+  "dicas": 142,
+  "paginas": 373,
+  "preco": "14,90",
+  "link": "https://go.hotmart.com/M109183776H?dp=1"
+ }
+]
