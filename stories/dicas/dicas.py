@@ -90,11 +90,11 @@ def c6():
     return s
 D=[
  ('cisnes',LL,'Metodologia','Mil cisnes brancos<br>não provam a regra',c1,'“[...] isso não justifica a conclusão de que todos os cisnes são brancos” (Popper, 2001, p. 28).','Basta um caso contrário para a regra cair.','POPPER, Karl R. <b>A lógica da pesquisa científica</b>. Tradução: Leonidas Hegenberg e Octanny Silveira da Mota. 9. ed. São Paulo: Cultrix, 2001.'),
- ('tema',L,'Escolha do tema','Quatro degraus até<br>um tema possível',c2,'Escolha “uma tese que esteja à altura de fazer” (Eco, 2008, p. 6).','Se faltar um degrau, ajuste o tema antes de começar.','ECO, Umberto. <b>Como se faz uma tese</b>. Tradução: Gilson Cesar Cardoso de Souza. 21. ed. São Paulo: Perspectiva, 2008.'),
+ ('tema',L,'Metodologia','Quatro degraus até<br>um tema possível',c2,'Escolha “uma tese que esteja à altura de fazer” (Eco, 2008, p. 6).','Se faltar um degrau, ajuste o tema antes de começar.','ECO, Umberto. <b>Como se faz uma tese</b>. Tradução: Gilson Cesar Cardoso de Souza. 21. ed. São Paulo: Perspectiva, 2008.'),
  ('ampulheta',AM,'Escrita','Seu artigo tem forma<br>de ampulheta',c3,'A ideia é dar ao texto “o formato de ampulheta” (Oliveira, 2014, p. 74).','Começa amplo, afunila na pesquisa e volta a abrir.','OLIVEIRA, Manoela Ziebell de. Como escrever um artigo empírico. <i>In</i>: KOLLER, Sílvia H.; COUTO, Maria Clara P. de Paula; HOHENDORFF, Jean Von (org.). <b>Manual de produção científica</b>. Porto Alegre: Penso, 2014. p. 71-89.'),
  ('leitura',IN,'Leitura','Um texto, cinco<br>leituras',c4,'O método serve para “fornecer instrumentos para o trabalho intelectual” (Severino, 2017, n.p., e-book).','A cada volta ao texto, uma tarefa diferente.','SEVERINO, Antônio Joaquim. <b>Metodologia do trabalho científico</b>. 24. ed. rev. e atual. São Paulo: Cortez, 2017. E-book.'),
  ('artigo',V,'Leitura','Artigo não se lê<br>de capa a capa',c5,'“A leitura de artigos científicos não deve ser de capa a capa” (Aquino, 2010, p. 92).','Título, resumo e, só então, decida o próximo passo.','AQUINO, Italo de Souza. <b>Como ler artigos científicos</b>: da graduação ao doutorado. 2. ed. São Paulo: Saraiva, 2010.'),
- ('vagalumes',T,'Pesquisa','Um caderno para as<br>ideias que piscam',c6,'“Esse caderno registrará suas intermitências de luz” (Diniz, 2024, n.p., e-book).','Anote na hora. Depois você decide o que fica.','DINIZ, Debora. <b>Carta de uma orientadora</b>: sobre pesquisa e escrita acadêmica. Rio de Janeiro: Civilização Brasileira, 2024. E-book.'),
+ ('vagalumes',T,'Metodologia','Um caderno para as<br>ideias que piscam',c6,'“Esse caderno registrará suas intermitências de luz” (Diniz, 2024, n.p., e-book).','Anote na hora. Depois você decide o que fica.','DINIZ, Debora. <b>Carta de uma orientadora</b>: sobre pesquisa e escrita acadêmica. Rio de Janeiro: Civilização Brasileira, 2024. E-book.'),
 ]
 F=str(Path(__file__).resolve().parents[2]/'fontes')+'/'
 DATA=dict(cisnes='2026-12-29',tema='2026-12-30',ampulheta='2027-01-05',leitura='2027-01-07',artigo='2027-01-12',vagalumes='2027-01-14')
@@ -109,6 +109,17 @@ PR=dict(
  leitura=(lambda:g(20,0,1,lapis()),['Leia tudo uma vez e pesquise autor e termos','Escreva a ideia central com suas palavras','Compare com outro autor do mesmo tema','Anote uma dúvida e redija a sua síntese']),
  artigo=(lambda:g(20,0,1,marca()),['Veja a data: há algo mais novo?','Marque toda palavra que não entender','Escreva suas ideias no próprio artigo','No fim, releia o resumo']),
  vagalumes=(vaga,['Separe um caderno só para isso','Anote a ideia do jeito que ela vier','Leve o caderno para a orientação','Releia quando for fechar o tema']))
+# --- selo do tema da dica: Metodologia, Escrita, Leitura ou Publicação
+def flor(r,n=14,a=7):return 'M'+'L'.join(f'{(r+a*math.cos(n*t))*math.cos(t):.1f} {(r+a*math.cos(n*t))*math.sin(t):.1f}' for t in(i/(n*12)*math.tau for i in range(n*12)))+'Z'
+def s_lupa():return pa('M18 14L42 36',sw=17)+pa('M20 16L41 35',sw=7,st=AM)+f'<circle cx="-4" cy="-10" r="31" fill="{P}" stroke="{T}" stroke-width="6"/>'+pa('M-20 -18H12M-20 -7H12M-20 4H0',sw=5)
+def s_lapis():return g(-4,4,1,pa('M-34 32L-28 6L22 -44L46 -20L-4 30Z',AM,5)+pa('M12 -34L36 -10L46 -20L22 -44Z',P,5)+pa('M-34 32L-31 19L-21 29Z',T,3))+pa('M8 32H42',sw=5)
+def s_livro():return pa('M0 -20C-14 -32 -34 -32 -48 -26V22C-34 16 -14 16 0 28C14 16 34 16 48 22V-26C34 -32 14 -32 0 -20Z',P,5)+pa('M0 -20V28',sw=5)+pa('M-37 -14Q-24 -18 -11 -10M-37 0Q-24 -4 -11 4M37 -14Q24 -18 11 -10M37 0Q24 -4 11 4',sw=4)
+def s_aviao():return pa('M-46 -8L46 -40L18 30L-2 8Z',P,5)+pa('M46 -40L-2 8L-6 32L10 20',AM,5)+pa('M46 -40L-2 8',sw=5)
+SELOS={'Metodologia':(O,s_lupa),'Escrita':(IN,s_lapis),'Leitura':(V,s_livro),'Publicação':(RO,s_aviao)}
+def selo(k):
+    c,ic=SELOS[k];w=max(130,len(k)*17+44)
+    return (pa(flor(84),c,6)+f'<circle r="70" fill="none" stroke="{T}" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>'+g(0,-20,1.12,ic())
+     +pa(f'M{-w/2-16} 38H{w/2+16}L{w/2+3} 64L{w/2+16} 90H{-w/2-16}L{-w/2-3} 64Z',T,5)+rc(-w/2,30,w,64,P,5,5)+tx(0,51,'dica de',19,T,w=600)+tx(0,82,k,32,T,f='YS'))
 def html(d,tela=1):
     n,bg,tag,ti,cena,cit,ex,ref=d;k=P if bg==T else T
     ff=''.join(f"@font-face{{font-family:IS;font-weight:{w};src:url(file://{F}instrument-sans-latin-{w}-normal.woff2)}}" for w in(400,500,600,700))
@@ -122,10 +133,10 @@ def html(d,tela=1):
 .t{{display:flex;justify-content:space-between;align-items:center;padding:190px 70px 0}}.m{{display:flex;gap:12px;align-items:center;font:36px/.96 YS}}
 .g{{font-weight:600;font-size:30px;border:4px solid {k};border-radius:40px;padding:8px 24px}}h1{{font:400 86px/1.03 YS;margin:36px 70px 0}}
 .c{{padding:0 70px;font-weight:600;font-size:40px;line-height:1.26;text-wrap:balance}}.c span{{display:block;font-weight:500;margin-top:12px}}svg.i{{display:block;margin:40px 70px 40px;flex-shrink:0;overflow:visible}}
-.h{{display:flex;justify-content:space-between;align-items:center;padding:20px 90px 0 0}}.h h1{{font-size:116px}}.l{{margin:44px 70px 0;display:grid;gap:22px}}
+.h{{display:flex;justify-content:space-between;align-items:center;padding:36px 190px 0 0}}.h h1{{font-size:116px}}.l{{margin:44px 70px 0;display:grid;gap:22px}}
 .p{{background:{P};color:{T};border:5px solid {T};border-radius:18px;padding:0 34px;height:168px;display:flex;gap:28px;align-items:center;font-size:43px;line-height:1.16;font-weight:600}}.p svg{{flex-shrink:0}}.p div{{text-wrap:balance}}
 .r{{margin-top:auto;height:410px;background:{P};color:{T};border-top:5px solid {T};padding:34px 70px 0;font-size:29px;line-height:1.34;font-weight:500}}.r b{{font-weight:700}}.r p{{margin:16px 0 0;font:30px YS}}</style>
-<div class=t><div class=m><svg width=44 height=58 viewBox="0 0 100 130">{pino(O if bg==T else T).replace(f'd="M56 21V35H70Z" fill="{T}"',f'd="M56 21V35H70Z" fill="{T if bg==T else O}"')}</svg><div>Onde<br>Submeter</div></div><div class=g>{tag}</div></div>
+<div class=t><div class=m><svg width=44 height=58 viewBox="0 0 100 130">{pino(O if bg==T else T).replace(f'd="M56 21V35H70Z" fill="{T}"',f'd="M56 21V35H70Z" fill="{T if bg==T else O}"')}</svg><div>Onde<br>Submeter</div></div><svg width=250 height=212 viewBox="-128 -98 250 212" style="overflow:visible;margin:-60px -4px -36px;transform:rotate(5deg)">{selo(tag)}</svg></div>
 {meio}<div class=r>{'' if tela==1 else 'Dicas do Onde Submeter a partir de: '}{ref}<p>@ondesubmeter</p></div>'''
 if __name__=='__main__':
     from datetime import date,timedelta
