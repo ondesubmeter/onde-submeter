@@ -1,0 +1,45 @@
+name: Avisar chamadas encerradas
+
+on:
+  # Todo dia, por volta das 10h de Brasilia: comenta nos posts cujo prazo venceu.
+  schedule:
+    - cron: "17 13 * * *"
+  # O botao "Run workflow" so testa (nada e comentado), a menos que se escolha "comentar".
+  workflow_dispatch:
+    inputs:
+      acao:
+        type: choice
+        options: [testar, comentar]
+        default: testar
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-comentarios
+  cancel-in-progress: false
+
+jobs:
+  comentar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Comentar
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+          INSTAGRAM_ID: ${{ secrets.INSTAGRAM_ID }}
+          ACAO: ${{ inputs.acao || 'comentar' }}
+        run: python3 encerradas.py "$ACAO"
+      - name: Anotar
+        if: always() && inputs.acao != 'testar'
+        run: |
+          git add -A posts
+          git diff --cached --quiet && exit 0
+          git config user.name "Onde Submeter"
+          git config user.email "actions@users.noreply.github.com"
+          git commit -m "Anota chamadas encerradas"
+          git pull --rebase origin main
+          git push origin HEAD:main
