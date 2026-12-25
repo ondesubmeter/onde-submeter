@@ -52,7 +52,7 @@ D4=[
  ('Faça<br>o teste','tubo2',[('O que entregar','Um capítulo, e não a tese inteira',P),('O que perguntar','Em que ponto você se perdeu?',O),('O que observar','Onde a pessoa parou ou voltou',V)]),
  ('relogio','Mandar o texto na véspera da entrega.','Não dá tempo de ler, nem de mudar.','Mandar em partes, com semanas de folga.','Cada parte melhora a próxima.'),
  ('tubo2',['Escolha a parte de que você mais duvida','Combine uma data para a conversa','Anote as reações sem se defender','Refaça e teste de novo'])),
-('2027-10-29','livro-usado',V,LE,'Livro bom<br>é livro usado',x_usado,'“Maior respeito é usá-lo, não <span style="display:inline;white-space:nowrap">pô-lo</span> de lado” (Eco, 2008, n.p.).','Vale para os seus livros. O da biblioteca pede papel avulso.','eco',
+('2027-10-29','livro-usado',V,LE,'Livro bom<br>é livro usado',x_usado,'“Maior respeito é usá-lo, não <span style="display:inline;font-weight:600;white-space:nowrap">pô-lo</span> de lado” (Eco, 2008, n.p.).','Vale para os seus livros. O da biblioteca pede papel avulso.','eco',
  ('Deixe<br>rastros','livro',[('No livro seu','Lápis, datas e perguntas na margem',O),('No da biblioteca','Notas em papel, com o número da página',L),('No PDF','Comentários na lateral',V)]),
  ('torre','Guardar o livro sem marcas, para não estragar.','Daqui a um ano, você recomeça do zero.','Conversar com ele a lápis.','As notas mostram o que você pensou.'),
  ('livro',['Escreva a data em que leu','Marque concordância e dúvida com sinais','Faça um índice seu na última página','Volte às notas antes de escrever'])),
