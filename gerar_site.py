@@ -95,13 +95,30 @@ def ficha(c):
     )
 
 
+def guias():
+    """Livros em PDF (site_guias.json). So aparecem quando todos tem o link da Hotmart."""
+    lista = json.loads((RAIZ / "site_guias.json").read_text(encoding="utf-8"))
+    if "previa" not in sys.argv and not all(g["link"] for g in lista):
+        return "", "", ""
+    fichas = [
+        f'<article><img src="guias/{g["id"]}.jpg" width="400" height="600" loading="lazy" alt="Capa: {g["nome"]}"><div>'
+        f'<h3>{g["nome"]}</h3><p><b>{g["linha"]}</b></p><p>{g["para"]}</p>'
+        f'<p>{g["dicas"]} dicas, {g["paginas"]} páginas</p><p class="pr">R$ {g["preco"]}</p>'
+        f'<a class="bt" href="{html.escape(g["link"] or "#guias")}" target="_blank" rel="noopener" aria-label="Ver o {g["nome"]} na Hotmart">Ver na Hotmart</a></div></article>'
+        for g in lista]
+    minis = "".join(f'<img src="guias/{g["id"]}.jpg" width="400" height="600" loading="lazy" alt="">' for g in lista)
+    return "".join(fichas[:2]), "".join(fichas[2:]), minis
+
+
 def main():
     lista, hoje = chamadas("so-publicadas" in sys.argv)
     fichas = "\n".join(ficha(c) for c in lista)
     usados = {g for c in lista for g in c["grupos"]}
     areas = "".join(f"<option>{g}</option>" for g in [*GRUPOS, "Outras áreas"] if g in usados)
+    g1, g2, minis = guias()
     pagina = (RAIZ / MODELO).read_text(encoding="utf-8")
-    for marca, valor in (("areas", areas), ("lista", fichas), ("data", hoje.strftime("%d/%m/%Y"))):
+    for marca, valor in (("areas", areas), ("lista", fichas), ("data", hoje.strftime("%d/%m/%Y")),
+                         ("guias1", g1), ("guias2", g2), ("minis", minis), ("classe", "" if g1 else " sem-guias")):
         pagina = pagina.replace("{{%s}}" % marca, valor)
     (SAIDA / "fontes").mkdir(parents=True, exist_ok=True)
     for fonte in (RAIZ / "fontes").iterdir():
