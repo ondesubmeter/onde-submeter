@@ -48,9 +48,9 @@ h1{font:400 104px/1.02 YS;letter-spacing:-.01em}.s{font:600 45px/1.25 IS;margin:
 .x{overflow:hidden}.x small{color:#5B3FC0;display:block}.x h2{font:400 48px/1.1 YS;margin:10px 0 8px}
 """
 DO_DIA = """
-.f{grid-template:1fr 76px/150px 1fr;height:330px}.h{grid-row:1/3;background:#1A1530;color:#FCFBFF;font:400 70px/1 YS;display:grid;place-items:center}
-.x{padding:20px 92px 10px 30px}.x small{font:600 32px/1 IS}.x p{font:500 31px/1.2 IS;white-space:nowrap;margin-right:-70px}
-.z{background:#FF7A45;padding:0 30px;font:600 36px/76px IS}.z b{font-weight:700;float:right}
+.f{grid-template:1fr 76px/1fr;height:330px}
+.x{padding:20px 92px 10px 36px}.x small{font:600 32px/1 IS}.x p{font:500 31px/1.2 IS;white-space:nowrap;margin-right:-70px}
+.z{background:#FF7A45;padding:0 36px;font:600 36px/76px IS}.z b{font-weight:700;float:right}
 """
 DE_PRAZO = """
 .f{grid-template-columns:230px 1fr;height:310px}.d{background:#FF7A45;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:6px solid #1A1530}
@@ -84,7 +84,7 @@ def pagina(fundo, titulo, linha, estilo, fichas, rodape):
 
 
 def do_dia(agora):
-    """Posts que ja sairam hoje e os que ainda saem, com a hora de cada um."""
+    """Posts que ja sairam hoje e os que ainda saem, na ordem. A hora nao aparece na arte."""
     hoje = agora.date()
     saidas = subprocess.run(
         ["git", "log", "--diff-filter=A", "--format=@%cI", "--name-only", "--since=3 days ago", "--", "posts/*/publicado.txt"],
@@ -105,10 +105,10 @@ def do_dia(agora):
 def html_do_dia(itens, hoje):
     e = html.escape
     fichas = ""
-    for hora, pasta in itens:
+    for _, pasta in itens:
         d = dados(pasta)
         fichas += (
-            f'<div class="f"><div class="h">{hora}h</div><div class="x"><small>{e(d["area"])}</small><h2>{e(d["titulo"])}</h2>'
+            f'<div class="f"><div class="x"><small>{e(d["area"])}</small><h2>{e(d["titulo"])}</h2>'
             f'<p>{e(d["instituicao"])}</p></div><div class="z">'
             + (f'Envio até <b>{e(d["envio"])}</b>' if prazo(d) else "Envio <b>Fluxo contínuo</b>") + "</div></div>")
     titulo = "Chamadas de hoje" if len(itens) > 1 else "Chamada de hoje"
