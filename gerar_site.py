@@ -121,7 +121,6 @@ def main():
     pagina = (RAIZ / MODELO).read_text(encoding="utf-8")
     for marca, valor in (("areas", areas), ("lista", fichas), ("data", hoje.strftime("%d/%m/%Y")),
                          ("guias", vitrine),
-                         ("guias_linha", "Um gratuito e quatro guias para cada etapa da pesquisa em Humanas." if vitrine else "Para baixar agora, sem cadastro."),
                          ("guias_nota", NOTA_GUIAS if vitrine else ""), ("classe", "" if vitrine else " sem-guias")):
         pagina = pagina.replace("{{%s}}" % marca, valor)
     (SAIDA / "fontes").mkdir(parents=True, exist_ok=True)
