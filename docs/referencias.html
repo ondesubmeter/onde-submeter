@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verificador de referências ABNT gratuito | Onde Submeter</title>
+<meta name="description" content="Cole a sua lista de referências e veja o que está fora da norma ABNT NBR 6023:2025, com a explicação e a versão corrigida. Gratuito e sem cadastro.">
+<link rel="canonical" href="https://ondesubmeter.com.br/referencias.html"><link rel="icon" href="icone.svg" type="image/svg+xml">
+<meta property="og:title" content="Verificador de referências ABNT"><meta property="og:description" content="Cole a sua lista e veja o que corrigir. Gratuito e sem cadastro."><meta property="og:image" content="https://ondesubmeter.com.br/capa.png"><meta property="og:url" content="https://ondesubmeter.com.br/referencias.html">
+<style>
+@font-face{font-family:'Young Serif';font-display:swap;src:url(fontes/young-serif-latin-400-normal.woff2)}
+@font-face{font-family:'Instrument Sans';font-display:swap;font-weight:400;src:url(fontes/instrument-sans-latin-400-normal.woff2)}
+@font-face{font-family:'Instrument Sans';font-display:swap;font-weight:600;src:url(fontes/instrument-sans-latin-600-normal.woff2)}
+:root{color-scheme:light dark;--bg:light-dark(#B8A6F5,#1A1530);--ink:light-dark(#1A1530,#F3EFFF);--papel:light-dark(#FCFBFF,#2E2650);--claro:light-dark(#E3DBFD,#3B3263);--linha:light-dark(#1A1530,#B8A6F5);--certa:light-dark(#C9E4D6,#2F6B52);--ver:light-dark(#FFD9A8,#7A4E1B);--erro:light-dark(#FFB79B,#8F3414)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'Instrument Sans',system-ui,sans-serif}
+.b{max-width:920px;margin:auto;padding-inline:16px}a{color:inherit;text-underline-offset:3px}
+h1,h2{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.12;margin:0;text-wrap:balance}
+nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding-block:18px}nav a{padding:10px 0;font-weight:600}nav a:first-child{font:400 24px/1 'Young Serif',serif;display:flex;gap:10px;align-items:center;margin-right:auto;text-decoration:none}nav svg{width:26px}
+h1{font-size:clamp(34px,6vw,52px);margin-top:22px}.in{font-size:19px;max-width:38em;margin:14px 0 24px;text-wrap:pretty}
+#cx{background:var(--papel);border:4px solid var(--linha);border-radius:16px;padding:20px}
+label.t{display:block;font-weight:600;margin-bottom:8px}
+#txt{min-height:210px;max-height:46vh;overflow:auto;border:2px solid var(--linha);border-radius:8px;padding:14px 16px;font-size:16px;overflow-wrap:anywhere;white-space:pre-wrap}#txt:empty::before{content:attr(data-dica);opacity:.72}
+.ac{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;align-items:center}
+button{font:600 17px 'Instrument Sans',sans-serif;min-height:48px;padding:10px 20px;border:3px solid var(--linha);background:none;color:inherit;cursor:pointer}button.p{background:#FF7A45;color:#1A1530;border-color:#1A1530}button:hover{background:var(--claro)}button.p:hover{background:#1A1530;color:#fff}
+:focus-visible{outline:3px solid #FF7A45;outline-offset:3px}
+.pe{font-size:15px;margin:14px 0 0}#av{margin:12px 0 0;font-weight:600}
+#res{padding-block:36px 8px;scroll-margin-top:10px}#res h2{font-size:30px}
+#ger{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}#ger li{background:var(--papel);border-radius:8px;padding:12px 16px}
+.r{background:var(--papel);border:3px solid var(--linha);border-radius:12px;margin-top:18px;overflow:hidden}
+.r header{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:10px 18px;border-bottom:3px solid var(--linha)}.r.certa header{background:var(--certa)}.r.ver header{background:var(--ver)}.r.erro header{background:var(--erro)}
+.r header b{font:400 20px 'Young Serif',serif;margin-right:auto}.r header label{font-size:15px}select{font:inherit;font-size:15px;min-height:40px;padding:4px 8px;border:2px solid var(--linha);background:var(--papel);color:var(--ink);border-radius:6px;max-width:100%}
+.c{padding:16px 18px 18px;overflow-wrap:anywhere}.c>p{margin:0}.c .or{opacity:.86}
+.c ul{margin:14px 0 0;padding:0;list-style:none}.c li{padding:10px 0;border-top:1px solid color-mix(in srgb,var(--linha) 34%,transparent)}.c li q{display:block;font-size:15px;opacity:.8}.c li b{font-weight:600}
+.co{margin-top:6px;background:var(--claro);border-radius:8px;padding:14px 16px}.co p{margin:4px 0 12px}.co strong.k{font-weight:600}.co button{min-height:42px;font-size:15px;padding:6px 14px;border-width:2px}
+.co p b{font-weight:700}
+#faz{padding-block:28px 10px}#faz h2{font-size:28px;margin-bottom:10px}#faz p{max-width:42em;margin:0 0 12px;text-wrap:pretty}
+footer{padding-block:20px 44px;font-size:15px}[hidden]{display:none!important}
+@media(max-width:560px){nav a:first-child{width:100%}.ac button{width:100%}#cx{padding:16px}}
+</style></head><body>
+<div class="b"><nav aria-label="Menu"><a href="./"><svg viewBox="0 0 100 130" aria-hidden="true"><path d="M50 127C40 105 5 84 5 49A45 45 0 0 1 95 49C95 84 60 105 50 127Z" fill="var(--linha)"/><path d="M31 21H56L70 35V76H31Z" fill="var(--papel)"/><path d="M56 21V35H70Z" fill="#FF7A45"/><path d="M39 47H62M39 56H62M39 65H53" stroke="var(--linha)" stroke-width="4"/></svg>Onde Submeter</a><a href="./">Chamadas abertas</a><a href="./#livro">Livro grátis</a></nav>
+<main><h1>Verificador de referências ABNT</h1>
+<p class="in">Cole a sua lista de referências. O verificador mostra o que está fora da norma, explica como arrumar e traz a versão corrigida.</p>
+<div id="cx"><label class="t" id="rot">Suas referências</label>
+<div id="txt" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="rot" spellcheck="false" data-dica="Cole aqui uma ou várias referências, uma embaixo da outra."></div>
+<div class="ac"><button class="p" id="ok" type="button">Verificar</button><button id="ex" type="button">Ver um exemplo</button><button id="li" type="button">Limpar</button></div>
+<p id="av" role="status"></p>
+<p class="pe">Copie direto do Word ou do Google Docs, para o verificador conferir também o negrito. O texto fica só no seu aparelho: nada é enviado nem guardado.</p></div>
+<section id="res" hidden aria-live="polite"><h2 id="sum"></h2><ul id="ger"></ul><div class="ac"><button class="p" id="todas" type="button">Copiar a lista corrigida, em ordem alfabética</button></div><div id="ls"></div></section>
+<section id="faz"><h2>O que ele confere</h2>
+<p>As regras seguem a ABNT NBR 6023:2025: sobrenomes, pontuação, edição, volume, número, páginas, meses, links, datas de acesso, destaque do título e ordem alfabética. Ele reconhece livro, capítulo, artigo, tese, trabalho em evento, página da internet e legislação.</p>
+<p>O verificador olha a forma da referência. Ele não sabe se o ano, a editora ou as páginas são os do documento, então confira esses dados na fonte. Tipos menos comuns, como mapas, partituras e filmes, ainda não entram.</p>
+<p>Algumas revistas e universidades têm regras próprias. Quando houver diferença, siga a orientação delas.</p></section></main>
+<footer><a href="./">Voltar para as chamadas</a> &nbsp; <a href="privacidade.html">Privacidade</a> &nbsp; <a href="https://www.instagram.com/ondesubmeter/">@ondesubmeter</a></footer></div>
+<script src="verificador.js"></script>
+<script>
+(function(){
+const V=Verificador,$=i=>document.getElementById(i),cx=$('txt'),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BL=/^(P|DIV|LI|H[1-6]|TR|BLOCKQUOTE|SECTION|ARTICLE|UL|OL|TABLE)$/;
+function ler(no){const o=[];(function anda(n,b,i){
+ if(n.nodeType===3){for(const c of n.data)o.push({c,b,i});return}
+ if(n.nodeType!==1||/^(STYLE|SCRIPT|HEAD|META|TITLE)$/.test(n.tagName))return;
+ if(n.tagName==='BR'){o.push({c:'\n',b:false,i:false});return}
+ if(/^(B|STRONG)$/.test(n.tagName))b=true;if(/^(I|EM)$/.test(n.tagName))i=true;
+ const s=n.style||{};if(s.fontWeight)b=s.fontWeight==='bold'||+s.fontWeight>=600;if(s.fontStyle)i=s.fontStyle==='italic';
+ const bl=BL.test(n.tagName)&&n!==no,q=()=>{if(o.length&&o[o.length-1].c!=='\n')o.push({c:'\n',b:false,i:false})};
+ if(bl)q();n.childNodes.forEach(x=>anda(x,b,i));if(bl)q()})(no,false,false);return o}
+const html=d=>{let r='',b=0,i=0;for(const x of d){if(b&&!x.b){r+=i?'</i></b>':'</b>';if(i)i=0;b=0}if(i&&!x.i){r+='</i>';i=0}if(x.b&&!b){if(i){r+='</i>';i=0}r+='<b>';b=1}if(x.i&&!i){r+='<i>';i=1}r+=x.c==='\n'?'<br>':esc(x.c)}return r+(i?'</i>':'')+(b?'</b>':'')};
+cx.addEventListener('paste',e=>{const h=e.clipboardData.getData('text/html'),t=e.clipboardData.getData('text/plain');if(!h&&!t)return;e.preventDefault();
+ let d;if(h){const p=new DOMParser().parseFromString(h,'text/html');d=ler(p.body);
+  /* no HTML do Word e de sites, a quebra de linha do codigo vale como espaco */
+  if(/\n/.test(t)===false&&t)d=d.map(x=>x.c==='\n'?{...x,c:' '}:x);else{const p2=new DOMParser().parseFromString(h.replace(/\r?\n/g,' '),'text/html');d=ler(p2.body)}}else d=V.doc(t.replace(/\r/g,''));
+ while(d.length&&/\s/.test(d[d.length-1].c))d.pop();while(d.length&&/\s/.test(d[0].c))d.shift();document.execCommand('insertHTML',false,html(d))});
+let refs=[],vs=[];
+const nome=r=>r.erros?(r.erros===1?'1 erro':r.erros+' erros'):r.avisos?'Para conferir':'Nada a corrigir';
+const cla=r=>r.erros?'erro':r.avisos?'ver':'certa';
+function cartao(r,k){const falta=r.problemas.some(p=>/^(Falta|A norma pede|A norma não aceita|O ano aparece|Não encontrei|A referência começa|O tipo de trabalho)/.test(p.m));
+ return `<article class="r ${cla(r)}" data-k="${k}"><header><b>${k+1}. ${nome(r)}</b><label>Tipo: <select aria-label="Tipo da referência ${k+1}">${Object.entries(V.TIPOS).map(([a,b])=>`<option value="${a}"${a===r.tipo?' selected':''}>${b}</option>`).join('')}</select></label></header><div class="c"><p class="or">${html(r.original)}</p>`+
+ (r.problemas.length?`<ul>${r.problemas.map(p=>`<li>${p.g==='erro'?'':p.g==='aviso'?'<b>Confira:</b> ':'<b>Dica:</b> '}${esc(p.m)}${p.trecho?`<q>${esc(p.trecho)}</q>`:''}</li>`).join('')}</ul>`:'')+
+ (r.problemas.length||r.destaque&&!r.original.some(x=>x.b||x.i)?`<div class="co"><strong class="k">${falta?'Versão corrigida, com partes para você completar':'Versão corrigida'}</strong><p>${html(r.corrigida)}</p><button type="button" class="cp">Copiar</button></div>`:'')+'</div></article>'}
+async function copiar(bt,ds){const h=ds.map(d=>'<p>'+html(d)+'</p>').join(''),t=ds.map(V.txt).join('\n\n');let ok=true;
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})])}catch(e){
+  const f=ev=>{ev.preventDefault();ev.clipboardData.setData('text/html',h);ev.clipboardData.setData('text/plain',t)};document.addEventListener('copy',f);try{ok=document.execCommand('copy')}catch(_){ok=false}document.removeEventListener('copy',f)}
+ const a=bt.dataset.a||(bt.dataset.a=bt.textContent);bt.textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>bt.textContent=a,1800)}
+function resumo(){const c=vs.filter(r=>cla(r)==='certa').length,e=vs.filter(r=>r.erros).length,v=vs.length-c-e,l=V.lista(vs),p=[];
+ if(e)p.push(e===1?'1 com erro':e+' com erros');if(v)p.push(v+' para conferir');if(c)p.push(c===1?'1 certa':c+' certas');
+ $('sum').textContent=(vs.length===1?'1 referência: ':vs.length+' referências: ')+p.join(', ').replace(/, ([^,]*)$/,' e $1');
+ const g=l.avisos.slice();if(!refs.some(d=>d.some(x=>x.b||x.i)))g.push({g:'aviso',m:'O texto veio sem negrito, então não deu para conferir o destaque. Na versão corrigida, o título certo já está em negrito.'});
+ $('ger').innerHTML=g.map(x=>`<li>${esc(x.m)}</li>`).join('');$('ger').hidden=!g.length;$('todas').hidden=vs.length<2;return l}
+function verificar(){refs=V.separar(ler(cx)).filter(d=>V.txt(d).trim().length>7).slice(0,300);$('av').textContent='';
+ if(!refs.length){$('res').hidden=true;$('av').textContent='Cole pelo menos uma referência para verificar.';cx.focus();return}
+ vs=refs.map(d=>V.verificar(d));resumo();$('ls').innerHTML=vs.map(cartao).join('');$('res').hidden=false;$('res').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+$('ok').onclick=verificar;$('li').onclick=()=>{cx.innerHTML='';$('res').hidden=true;$('av').textContent='';cx.focus()};
+$('ex').onclick=()=>{cx.innerHTML='Freire, Paulo. <b>Pedagogia do oprimido</b>. 50ª ed. Rio de Janeiro: Paz e Terra, 2011<br>LUCK, Heloisa. <b>Liderança em gestão escolar</b>. 4. ed. Petrópolis: Vozes, 2010.<br>SILVA, João e SOUZA, Maria. <b>A leitura na escola</b>. Revista Exemplo, Campinas, vol.10, nº 2, pp. 10 – 25, junho de 2020. Disponível em: &lt;https://www.exemplo.com.br/artigo&gt;. Acesso em 10/06/2021';verificar()};
+$('todas').onclick=e=>copiar(e.currentTarget,V.lista(vs).ordem.map(k=>vs[k].corrigida));
+$('ls').addEventListener('click',e=>{const b=e.target.closest('.cp');if(b)copiar(b,[vs[b.closest('.r').dataset.k].corrigida])});
+$('ls').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;const a=s.closest('.r'),k=+a.dataset.k;vs[k]=V.verificar(refs[k],s.value);a.outerHTML=cartao(vs[k],k);resumo();document.querySelector(`.r[data-k="${k}"] select`).focus()});
+})();
+</script></body></html>
