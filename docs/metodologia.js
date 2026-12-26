@@ -1,6 +1,7 @@
-/* Monte sua metodologia: uma conversa que vira rascunho do capitulo. Roda inteira no navegador: nada e enviado.
+/* Descubra sua metodologia: uma conversa de perguntas simples que termina em uma tabela com o tipo de pesquisa,
+   a coleta, a analise e quem citar. Roda inteira no navegador: nada e enviado.
    P: perguntas, na ordem. `se` diz quando a pergunta aparece; `fala` e o comentario depois da resposta.
-   texto(): monta o rascunho com as respostas. Citacoes e paginas conferidas nos livros em dezembro de 2026. */
+   tabela(R): monta as linhas. Citacoes e paginas conferidas nos livros em dezembro de 2026. */
 (function(raiz){
 'use strict';
 const REF={
@@ -15,168 +16,104 @@ const REF={
  orlandi:'ORLANDI, Eni P. <b>Análise de discurso</b>: princípios e procedimentos. 6. ed. Campinas: Pontes, 2005.',
  sampieri:'SAMPIERI, Roberto Hernández; COLLADO, Carlos Fernández; LUCIO, María del Pilar Baptista. <b>Metodologia de pesquisa</b>. 5. ed. Porto Alegre: Penso, 2013.',
  severino:'SEVERINO, Antônio Joaquim. <b>Metodologia do trabalho científico</b>. 2. ed. São Paulo: Cortez, 2017. E-book.',
- thiollent:'THIOLLENT, Michel. <b>Metodologia da pesquisa-ação</b>. São Paulo: Cortez, 2022. E-book.'};
+ thiollent:'THIOLLENT, Michel. <b>Metodologia da pesquisa-ação</b>. São Paulo: Cortez, 2022. E-book.',
+ yin:'YIN, Robert K. <b>Estudo de caso</b>: planejamento e métodos. Tradução de Daniel Grassi. 2. ed. Porto Alegre: Bookman, 2001. E-book.',
+ flick:'FLICK, Uwe. <b>Uma introdução à pesquisa qualitativa</b>. Tradução de Sandra Netz. 2. ed. Porto Alegre: Bookman, 2004.'};
 
-const TIPOS={biblio:'bibliográfica',docum:'documental',oral:'história oral',campo:'pesquisa de campo',caso:'estudo de caso',etno:'etnografia',acao:'pesquisa-ação',levant:'levantamento',mista:'pesquisa mista'};
+const TIPOS={biblio:'Pesquisa bibliográfica',docum:'Pesquisa documental',oral:'História oral',campo:'Pesquisa de campo, com entrevistas',caso:'Estudo de caso',etno:'Etnografia',acao:'Pesquisa-ação',levant:'Levantamento',mista:'Pesquisa mista'};
 function tipo(R){switch(R.fonte){case'textos':return'biblio';case'docs':return'docum';case'muitos':return'levant';case'misto':return'mista';
- case'pessoas':return R.foco==='vida'?'oral':R.foco==='tema'?(R.mesmo==='sim'?'caso':R.mesmo==='nao'?'campo':''):'';
+ case'pessoas':return R.foco==='vida'?'oral':R.foco==='tema'?({sim:'caso',nao:'campo'}[R.mesmo]||''):'';
  case'lugar':return{longo:'etno',vezes:'caso',acao:'acao'}[R.convivio]||''}return''}
-const GENTE=['oral','campo','caso','etno','acao','levant','mista'],gente=R=>GENTE.includes(tipo(R));
-const abord=R=>R.abordagem||({levant:'quanti',mista:'mista'}[tipo(R)]||(tipo(R)?'quali':''));
-
+const e=(...l)=>R=>l.includes(tipo(R));
 const P=[
-{k:'trabalho',q:'Que trabalho você está escrevendo?',o:[['artigo','Artigo'],['tcc','TCC'],['dissertacao','Dissertação'],['tese','Tese'],['projeto','Projeto de pesquisa']],
- fala:(v)=>v==='projeto'?'Como é um projeto, vou escrever no futuro: “serão ouvidas”, “será analisado”.':'',
- ajuda:'Se você ainda vai começar a pesquisa e precisa de aprovação, escolha “Projeto de pesquisa”. Se já está escrevendo os resultados, escolha o tipo do trabalho.'},
-{k:'pergunta',livre:1,q:'Qual é a pergunta da sua pesquisa? Escreva do seu jeito, depois você melhora.',dica:'Ex.: Por que os livros emprestados não voltam?',
- fala:()=>'Boa. O método serve para responder a isso, então vamos olhar para ela o tempo todo.',
- ajuda:'Pense no que você quer descobrir e termine com um ponto de interrogação. “A leitura na escola” é um tema. “Por que os estudantes da noite quase não pegam livros?” é uma pergunta.'},
-{k:'fonte',q:'De onde vem o material que você vai analisar?',o:[['textos','De livros, artigos e teses','textos de quem já pesquisou'],['docs','De documentos','cartas, jornais, leis, fotos, vídeos'],['pessoas','De conversas com pessoas','entrevistas, grupos'],['lugar','De um lugar ou grupo','indo lá e observando'],['muitos','De um questionário','respostas de muita gente'],['misto','De questionário e conversas','números e falas juntos']],
- fala:v=>({textos:'Então a sua pesquisa é <b>bibliográfica</b>: você trabalha com o que outras pessoas já estudaram.',docs:'Então ela é <b>documental</b>: esse material ainda não foi analisado, e é você quem vai ler.',muitos:'Então é um <b>levantamento</b>: muita gente responde às mesmas perguntas.',misto:'Então é uma <b>pesquisa mista</b>: os números mostram o tamanho, e as conversas ajudam a explicar.'}[v]||''),
- ajuda:'Imagine a sua mesa no dia da análise. Se nela houver artigos e livros, é a primeira opção. Se houver cartas ou jornais antigos, é a segunda. Se houver gravações de conversas, é a terceira.'},
+{k:'fonte',q:'Imagine o dia da análise. O que vai estar na sua mesa?',o:[['textos','Livros, artigos e teses','de quem já pesquisou o assunto'],['docs','Documentos','cartas, jornais, leis, fotos, vídeos'],['pessoas','Conversas com pessoas','gravadas e transcritas'],['lugar','Anotações de um lugar ou grupo','que eu fui observar'],['muitos','Respostas de um questionário','de muita gente'],['misto','Questionário e conversas','números e falas juntos']],
+ fala:v=>({textos:'Você vai trabalhar com o que outras pessoas já estudaram.',docs:'Esse material ainda não foi analisado, e é você quem vai ler.',muitos:'Você quer saber quantos, e em que grupos.',misto:'Os números mostram o tamanho, e as conversas ajudam a explicar.'}[v]||''),
+ ajuda:'Pense no que responderia à sua dúvida. Se for “o que já se escreveu sobre isso”, são livros e artigos. Se for “o que essas pessoas acham”, são conversas. Se for “quantas pessoas fazem isso”, é um questionário.'},
 {k:'foco',se:R=>R.fonte==='pessoas',q:'O que você quer ouvir dessas pessoas?',o:[['vida','Lembranças','a vida delas ou algo que viveram'],['tema','O que pensam ou fazem hoje','sobre um assunto']],
- fala:v=>v==='vida'?'Então é <b>história oral</b>: a lembrança é o próprio material da pesquisa.':'',
+ fala:v=>v==='vida'?'Então a lembrança é o próprio material da pesquisa.':'',
  ajuda:'“Como era estudar aqui nos anos 1980?” pede lembranças. “Como você escolhe os livros para a turma?” pergunta sobre o presente.'},
 {k:'mesmo',se:R=>R.fonte==='pessoas'&&R.foco==='tema',q:'Essas pessoas são todas de um mesmo lugar, que você quer entender a fundo?',o:[['sim','Sim, de um lugar só','uma escola, um grupo, um coletivo'],['nao','Não, de vários lugares']],
- fala:v=>v==='sim'?'Então é um <b>estudo de caso</b>: um lugar, visto por muitos lados.':'Então é uma <b>pesquisa de campo</b> com entrevistas.',
- ajuda:'Se a pesquisa perderia o sentido ao trocar de escola, o lugar é o seu caso. Se qualquer professora da rede poderia participar, não é.'},
-{k:'convivio',se:R=>R.fonte==='lugar',q:'Como você vai estar nesse lugar?',o:[['longo','Convivendo por bastante tempo','para entender o modo de vida'],['vezes','Indo algumas vezes','e juntando conversas ou documentos'],['acao','Resolvendo algo junto com o grupo','para mudar uma situação']],
- fala:v=>({longo:'Então é uma <b>etnografia</b>. O tempo de convivência é o que mais conta nela.',vezes:'Então é um <b>estudo de caso</b>: um lugar, visto por muitos lados.',acao:'Então é uma <b>pesquisa-ação</b>: o grupo decide e age com você.'}[v]),
- ajuda:'Pergunte quanto tempo você tem. Com um ano ou mais, a convivência é possível. Com poucos meses, o estudo de caso costuma caber melhor.'},
-{k:'abordagem',oculta:1,q:'Qual é a abordagem?',o:[['quali','Qualitativa','sentidos, motivos, modos de fazer'],['quanti','Quantitativa','quantidades e porcentagens'],['mista','Mista','as duas juntas']],
- ajuda:'Se o resultado vai aparecer em trechos e interpretações, é qualitativa. Se vai aparecer em porcentagens, é quantitativa.'},
-{k:'objetivo',q:'O que você quer fazer com esse assunto?',o:[['exploratoria','Conhecer','quase não há estudos sobre ele'],['descritiva','Descrever','mostrar como acontece'],['explicativa','Explicar','mostrar por que acontece']],
- fala:v=>'O nome disso é pesquisa <b>'+{exploratoria:'exploratória',descritiva:'descritiva',explicativa:'explicativa'}[v]+'</b>.',
- ajuda:'Olhe o começo da sua pergunta. “Como” costuma pedir descrição. “Por que” costuma pedir explicação. Se quase ninguém estudou o assunto, comece por conhecer. Na dúvida, “descrever” é a escolha mais comum em Humanas.'},
-{k:'natureza',q:'Para que o resultado vai servir, principalmente?',o:[['basica','Para entender melhor o assunto'],['aplicada','Para ajudar a resolver um problema','ex.: mudar o horário da biblioteca']],
- fala:v=>v==='basica'?'Isso se chama pesquisa <b>básica</b>. Básica aqui não quer dizer simples.':'Isso se chama pesquisa <b>aplicada</b>.',
- ajuda:'Se alguém vai usar o resultado para mudar uma prática, é aplicada. Se ele ajuda a pensar o tema, sem uso imediato, é básica.'},
-{k:'material',livre:1,q:R=>({biblio:'Que textos você vai procurar?',docum:'Que documentos são?'}[tipo(R)]||'Quem participa da pesquisa?'),dica:R=>({biblio:'Ex.: artigos e teses sobre leitura no ensino noturno',docum:'Ex.: cartas de leitoras publicadas em uma revista',levant:'Ex.: estudantes do ensino médio noturno',mista:'Ex.: estudantes do ensino médio noturno',oral:'Ex.: antigas funcionárias da biblioteca',etno:'Ex.: frequentadores da biblioteca do bairro',acao:'Ex.: professoras e a responsável pela biblioteca'}[tipo(R)]||'Ex.: professoras de história da rede municipal'),
- ajuda:R=>({biblio:'Diga o tipo de texto e o assunto. “Artigos e teses sobre evasão escolar” já basta.',docum:'Diga o que é e de onde saiu. “Atas do conselho escolar” já basta.'}[tipo(R)]||'Diga quem são, sem nomes. “Estudantes do primeiro ano de Pedagogia” já basta.')},
-{k:'quantos',livre:1,q:R=>({biblio:'Quantos textos entram na análise? Se ainda não sabe, deixe para depois.',docum:'Quantos documentos são, mais ou menos?',levant:'Quantas pessoas respondem ao questionário?',mista:'Quantas pessoas respondem ao questionário e quantas dão entrevista?',etno:'Quantas visitas ou meses de convivência?'}[tipo(R)]||'Quantas pessoas são?'),dica:R=>({biblio:'Ex.: 22 textos',docum:'Ex.: 120 cartas',levant:'Ex.: 300 estudantes',mista:'Ex.: 300 no questionário e 8 nas entrevistas',etno:'Ex.: duas visitas por semana, durante um ano'}[tipo(R)]||'Ex.: 8 pessoas'),
- ajuda:R=>({levant:'Depende do tamanho do grupo todo. Para cerca de mil pessoas, com margem de erro de 5% e confiança de 95%, são perto de 278 respostas, escolhidas por sorteio.',biblio:'Só dá para saber depois da busca. Deixe em branco e volte quando terminar de escolher os textos.',docum:'Um número redondo ajuda. Se ainda não contou, deixe em branco e volte depois.',etno:'Conte quantas vezes por semana e por quanto tempo. Quem lê precisa ter ideia da convivência.'}[tipo(R)]||'Em pesquisa com conversas não há número certo. Muita gente para quando as respostas começam a se repetir. Deixe em branco se ainda não souber.')},
-{k:'selecao',q:R=>tipo(R)==='biblio'?'Como você escolhe os textos?':tipo(R)==='docum'?'Como você escolhe os documentos?':'Como essas pessoas são escolhidas?',
- se:R=>!['etno','acao'].includes(tipo(R)),
- o:R=>({biblio:[['criterios','Por critérios que eu defini','tema, período, idioma'],['todos','Leio todos os que encontrar','sobre o tema, na busca feita'],['classicos','Pelos mais citados da área']],docum:[['todos','Uso todos os do período'],['criterios','Por critérios que eu defini','assunto, tipo, estado do papel'],['amostra','Uma parte deles','por exemplo, um a cada dez']],levant:[['sorteio','Por sorteio'],['aceitou','Quem quiser responde'],['cotas','Por grupos','tantos de cada turma ou idade']],mista:[['sorteio','Sorteio no questionário','e convite para as entrevistas'],['aceitou','Quem quiser participa']]}[tipo(R)]||[['criterios','Por critérios que eu defini','tempo no lugar, função, idade'],['indicacao','Uma indica a outra'],['aceitou','Quem quiser participa']]),
- fala:(v,R)=>v==='sorteio'?'Com sorteio, você pode falar do grupo todo, com margem de erro.':v==='aceitou'&&['levant','mista'].includes(tipo(R))?'Tudo bem, e conte isso no texto: o resultado vale para quem respondeu.':v==='indicacao'?'Isso tem nome: <b>bola de neve</b>. Cuidado para não ouvir só um círculo de amigos.':'',
- ajuda:R=>tipo(R)==='levant'?'O sorteio pede uma lista com todo mundo. Sem essa lista, use “quem quiser responde” e avise no texto.':'Definir critérios é o caminho mais comum e o mais fácil de defender. Basta dizer por que esses, e não outros.'},
-{k:'local',livre:1,q:R=>({biblio:'Onde você vai buscar os textos?',docum:'Onde esses documentos estão?'}[tipo(R)]||'Onde a pesquisa acontece?'),dica:R=>({biblio:'Ex.: SciELO, Catálogo de Teses da Capes e Google Acadêmico',docum:'Ex.: Arquivo Público Mineiro'}[tipo(R)]||'Ex.: escola estadual de Belém'),
- ajuda:R=>({biblio:'Para Humanas no Brasil, a SciELO e o Catálogo de Teses da Capes são um bom começo.',docum:'Pode ser um arquivo, um museu, um site ou a casa de alguém. Diga o nome.'}[tipo(R)]||'Diga o tipo de lugar e a cidade. Se precisar proteger as pessoas, não escreva o nome da instituição.')},
-{k:'periodo',livre:1,q:R=>({biblio:'De que anos são os textos?',docum:'De que anos são os documentos?'}[tipo(R)]||'Em que período a pesquisa acontece?'),dica:R=>['biblio','docum'].includes(tipo(R))?'Ex.: de 2016 a 2026':'Ex.: de março a junho de 2027',
- ajuda:'Escolha um começo e um fim que você consiga explicar: uma lei nova, uma mudança na revista, o ano letivo.'},
-{k:'coleta',q:R=>({biblio:'Como você registra o que lê?',docum:'Como você registra o que encontra?'}[tipo(R)]||'Como você recolhe as informações?'),
- se:R=>!['levant','mista'].includes(tipo(R)),
- o:R=>({biblio:[['fichas','Com fichas de leitura'],['planilha','Com uma planilha','autor, método, resultado']],docum:[['ficha','Com uma ficha por documento'],['foto','Fotografando e transcrevendo'],['planilha','Com uma planilha']],etno:[['diario','Com diário de campo'],['diarioe','Diário de campo e entrevistas']],acao:[['atas','Encontros com registro em ata'],['atasd','Encontros, observação e documentos']],caso:[['entobs','Entrevistas e observação'],['entdoc','Entrevistas e documentos'],['tudo','Entrevistas, observação e documentos'],['ent','Só entrevistas']],oral:[['temas','Entrevista com roteiro de assuntos'],['livre','A pessoa conta livremente']]}[tipo(R)]||[['semi','Entrevista com roteiro flexível','semiestruturada'],['estr','As mesmas perguntas para todos','estruturada'],['grupo','Conversa em grupo','grupo focal']]),
- fala:(v)=>v==='semi'||v==='temas'?'Guarde o roteiro: ele entra no apêndice do trabalho.':'',
- ajuda:R=>tipo(R)==='caso'?'No estudo de caso, use mais de uma fonte. Assim uma confere a outra.':['biblio','docum'].includes(tipo(R))?'A planilha ajuda quando há muitos itens. A ficha é melhor para guardar trechos.':'O roteiro flexível é o mais usado em Humanas: você prepara os assuntos e deixa a conversa andar.'},
-{k:'ordem',se:R=>tipo(R)==='mista',q:'O que vem primeiro?',o:[['expl','O questionário','as conversas explicam os números'],['explor','As conversas','elas ajudam a criar o questionário'],['conv','Os dois ao mesmo tempo']],
- fala:v=>'Esse desenho se chama <b>'+{expl:'explanatório sequencial',explor:'exploratório sequencial',conv:'convergente'}[v]+'</b>.',
- ajuda:'Começar pelo questionário costuma ser mais simples: ele mostra o que falta entender, e as entrevistas vão atrás disso.'},
-{k:'analise',q:'Como você vai analisar tudo isso?',
- o:R=>({biblio:[['sintese','Comparando os textos por assunto'],['conteudo','Análise de conteúdo','trechos agrupados em categorias']],levant:[['estat','Contando e cruzando respostas','estatística descritiva']],mista:[['estatc','Números e análise de conteúdo'],['estatt','Números e análise temática']],docum:[['critica','Perguntando quem fez, para quem e quando','crítica do documento'],['conteudo','Análise de conteúdo','trechos agrupados em categorias'],['tematica','Análise temática','os temas que se repetem'],['discurso','Análise do discurso','como o texto produz sentido']]}[tipo(R)]||[['tematica','Análise temática','os temas que se repetem'],['conteudo','Análise de conteúdo','trechos agrupados em categorias'],['discurso','Análise do discurso','como o dizer produz sentido'],['narrativa','Análise narrativa','como cada pessoa conta']]),
- ajuda:R=>tipo(R)==='levant'?'Para começar, porcentagens e cruzamentos simples resolvem: quantos, e em que grupos.':tipo(R)==='mista'?'As duas servem. A temática é mais leve para quem está começando.':tipo(R)==='biblio'?'Comparar por assunto é o mais simples: junte os autores que concordam, os que discordam, e mostre o que falta.':'A análise temática é a mais flexível para quem está começando. Escolha a do discurso só se a sua orientação trabalha com ela.'},
-{k:'etica',q:R=>gente(R)?'A pesquisa já passou pelo Comitê de Ética?':'O acesso a esses documentos é livre?',se:R=>tipo(R)!=='biblio',
- o:R=>gente(R)?[['ok','Sim, foi aprovada'],['vai','Ainda vou enviar']]:[['livre','Sim, qualquer pessoa pode ver'],['pedido','Não, precisei pedir autorização']],
- fala:(v,R)=>v==='vai'?'Envie antes de começar a coleta. O comitê não costuma aprovar o que já foi feito.'+(R.trabalho==='projeto'?'':' Por isso passei o texto para o futuro.'):'',
- ajuda:R=>gente(R)?'Pesquisa com pessoas identificáveis costuma precisar de aprovação antes da coleta. Pergunte ao comitê da sua instituição, porque as regras para Humanas estão mudando.':'Se está em um site aberto ou em um arquivo público, é livre. Se veio de uma família ou de uma empresa, é preciso pedir.'},
-{k:'limite',q:'Última: o que a sua pesquisa não vai conseguir mostrar?',
- o:R=>({biblio:[['campo','Como isso acontece na prática'],['idioma','Estudos em outros idiomas']],docum:[['voz','O que ficou fora dos documentos'],['autoria','Quem de fato escreveu']],levant:[['motivo','Os motivos de cada pessoa'],['resto','Quem não respondeu']],mista:[['resto','Quem não respondeu'],['outros','Outros lugares']],oral:[['fato','O fato exato: é a lembrança dele'],['ausentes','Quem não foi encontrado']],etno:[['outros','Outros lugares'],['presenca','O que muda quando eu chego']],acao:[['outros','Outros lugares'],['depois','O que acontece depois que eu sair']]}[tipo(R)]||[['outros','Outros lugares'],['ausentes','Quem não quis participar'],['tempo','Mudanças ao longo dos anos']]),
- livre:1,dica:'Toque em uma opção ou escreva a sua',
- fala:()=>'Contar o limite não enfraquece o trabalho. A banca gosta de ver que você sabe até onde ele vai.',
- ajuda:'Pense em uma pergunta que alguém poderia fazer e que o seu material não responde.'}];
-const DE=Object.fromEntries(P.map(p=>[p.k,p]));
-const val=(x,R)=>typeof x==='function'?x(R):x;
-const vale=(p,R)=>!p.oculta&&(!p.se||p.se(R));
-const ops=(p,R)=>val(p.o,R)||[];
-/* fila das perguntas: antes de saber o tipo de pesquisa, o caminho ainda nao esta completo */
-function fila(R){const f=[];for(const p of P){if(!vale(p,R))continue;f.push(p.k);if(!(p.k in R)&&['fonte','foco','mesmo','convivio'].includes(p.k))break}return f}
-const proxima=R=>fila(R).find(k=>!(k in R)||(typeof R[k]==='string'&&R[k]&&!DE[k].livre&&!ops(DE[k],R).some(o=>o[0]===R[k])))||null;
+ ajuda:'Se a pesquisa perderia o sentido ao trocar de escola, o lugar é o centro dela. Se qualquer professora da rede poderia participar, não é.'},
+{k:'convivio',se:R=>R.fonte==='lugar',q:'Como você vai estar nesse lugar?',o:[['longo','Convivendo','para entender como as pessoas vivem ali'],['vezes','Fazendo algumas visitas','e juntando conversas ou documentos'],['acao','Resolvendo algo com o grupo','para mudar uma situação']],
+ ajuda:'Pense no que você quer levar de lá. Se for o modo de vida, é convivência. Se for a resposta a uma pergunta sobre aquele lugar, visitas bastam. Se for uma mudança, é com o grupo.'},
+{k:'busca',se:e('biblio'),q:'Como você quer procurar os textos?',o:[['narrativa','Lendo os principais autores','e puxando um texto pelo outro'],['sistematica','Com regras definidas antes','para outra pessoa conseguir repetir'],['estado','Vendo tudo o que saiu em um período','para mostrar o que falta estudar']],
+ fala:v=>'Isso tem nome: <b>'+{narrativa:'revisão narrativa',sistematica:'revisão sistemática',estado:'estado da arte'}[v]+'</b>.',
+ ajuda:'Para TCC e artigo, ler os principais autores costuma bastar. As regras definidas antes dão mais trabalho e pedem uma segunda pessoa para conferir.'},
+{k:'junto',se:e('caso'),q:'O que mais você consegue juntar sobre esse lugar?',o:[['obs','Visitas, para observar'],['doc','Documentos','atas, cartazes, registros'],['tudo','As duas coisas'],['so','Só as conversas mesmo']],
+ fala:v=>v==='so'?'Dá para fazer, mas tente mais uma fonte. Uma ajuda a conferir a outra.':'Ótimo: uma fonte ajuda a conferir a outra.',
+ ajuda:'Comece pelo que já existe: um mural, um livro de presença, as atas das reuniões. Quase todo lugar guarda algum papel.'},
+{k:'conversa',se:e('campo'),q:'Como você prefere conversar?',o:[['um','Com uma pessoa de cada vez'],['grupo','Com várias ao mesmo tempo','para ver como discutem']],
+ ajuda:'Se o assunto for íntimo, prefira uma pessoa de cada vez. Se você quer ver as pessoas concordando e discordando, o grupo é melhor.'},
+{k:'lista',se:e('levant','mista'),q:'Existe uma lista com todo mundo, para você sortear quem responde?',o:[['sim','Sim, tenho ou consigo'],['nao','Não']],
+ fala:v=>v==='sim'?'Com sorteio, você pode falar do grupo todo, com margem de erro.':'Tudo bem. O resultado vai valer para quem respondeu, e isso precisa estar no texto.',
+ ajuda:'Pode ser a lista de matrícula de uma escola ou o cadastro de uma associação. Um link espalhado nas redes não conta como sorteio.'},
+{k:'ordem',se:e('mista'),q:'O que vem primeiro?',o:[['expl','O questionário','as conversas explicam os números'],['explor','As conversas','elas ajudam a criar o questionário'],['conv','Os dois ao mesmo tempo']],
+ ajuda:'Começar pelo questionário costuma ser mais simples: ele mostra o que falta entender, e as conversas vão atrás disso.'},
+{k:'objetivo',q:'E o que você quer fazer com esse assunto?',o:[['exploratoria','Conhecer','quase não há estudos sobre ele'],['descritiva','Descrever','mostrar como acontece'],['explicativa','Explicar','mostrar por que acontece']],
+ ajuda:'Olhe o começo da sua dúvida. “Como” costuma pedir descrição. “Por que” costuma pedir explicação. Se quase ninguém estudou o assunto, comece por conhecer.'},
+{k:'natureza',se:R=>tipo(R)!=='acao',q:'Para que o resultado vai servir, principalmente?',o:[['basica','Para entender melhor o assunto'],['aplicada','Para ajudar a resolver um problema','ex.: mudar o horário da biblioteca']],
+ ajuda:'Se alguém vai usar o resultado para mudar uma prática, é a segunda. Se ele ajuda a pensar o tema, sem uso imediato, é a primeira.'},
+{k:'olhar',se:R=>!e('levant','biblio')(R),q:R=>tipo(R)==='mista'?'Ao ler as conversas, no que você vai prestar mais atenção?':'Ao ler esse material, no que você vai prestar mais atenção?',
+ o:R=>[['tematica','Nos assuntos que se repetem'],['conteudo','Em separar e agrupar trechos','em categorias, com regras claras'],...(tipo(R)==='docum'?[['critica','Em quem fez, para quem e quando']]:[['narrativa','Na história que cada pessoa conta']]),['discurso','No jeito de dizer','as palavras, o que ficou calado']],
+ ajuda:'Na dúvida, fique com os assuntos que se repetem: é a escolha mais flexível para quem está começando.'},
+{k:'tempo',q:'Última: quanto tempo você tem para fazer a pesquisa?',o:[['curto','Até 3 meses'],['medio','De 3 meses a 1 ano'],['longo','Mais de 1 ano']],
+ ajuda:'Conte só o tempo de recolher e analisar o material, sem a escrita. Se ainda não sabe, escolha o menor: é mais seguro.'}];
+const DE=Object.fromEntries(P.map(p=>[p.k,p])),RAMO=['fonte','foco','mesmo','convivio'];
+const val=(x,R)=>typeof x==='function'?x(R):x,ops=(p,R)=>val(p.o,R)||[];
+/* antes de saber o tipo de pesquisa, a fila ainda nao esta completa */
+function fila(R){const f=[];for(const p of P){if(p.se&&!p.se(R))continue;f.push(p.k);if(!(p.k in R)&&RAMO.includes(p.k))break}return f}
+const proxima=R=>fila(R).find(k=>!(k in R)||!ops(DE[k],R).some(o=>o[0]===R[k]))||null;
 
-/* ---- texto ---- */
-const limpa=s=>String(s).trim().replace(/\s+/g,' ').replace(/[.;,]+$/,'');
-const baixa=s=>/^[A-ZÀ-Ý][a-zà-ý]/.test(s)&&!/^\S+ (?:de |da |do |dos |das )?[A-ZÀ-Ý]/.test(s)?s[0].toLowerCase()+s.slice(1):s;
-const FEM='escola|biblioteca|universidade|faculdade|associação|comunidade|cidade|igreja|ocupação|aldeia|creche|rede|casa|feira|ong|empresa|fundação|secretaria',MAS='museu|arquivo|bairro|hospital|coletivo|grupo|centro|colégio|terreiro|quilombo|assentamento|instituto|teatro|sindicato|município|acervo|cursinho|cineclube|memorial';
-/* poe a preposicao: escola publica vira em uma escola publica, e Arquivo Publico vira no Arquivo Publico */
-const onde=s=>{if(/^(em|no|na|nos|nas) /i.test(s))return s[0].toLowerCase()+s.slice(1);const w=s.split(' ')[0],l=w.toLowerCase(),fe=FEM.split('|').includes(l),ma=MAS.split('|').includes(l),nome=/^[A-ZÀ-Ý]/.test(w)&&/^\S+ (?:de |da |do |dos |das )?[A-ZÀ-Ý]/.test(s);
- if(!fe&&!ma)return'em '+s;return nome?(fe?'na ':'no ')+s:(fe?'em uma ':'em um ')+s[0].toLowerCase()+s.slice(1)};
-const conta=u=>x=>/^\d+$/.test(x)?x+' '+(x==='1'?u.replace(/s$/,''):u):baixa(x);
-const quando=s=>{s=limpa(s).replace(/^(\d{4}) ?(?:-|–|a|até) ?(\d{4})$/i,'de $1 a $2');return/^(de|entre|em|desde|durante|no|na|nos|nas|ao|ano) /i.test(s)?s[0].toLowerCase()+s.slice(1):'em '+s};
-function texto(R,tudo){
- const t=tipo(R),fut=R.trabalho==='projeto'||(gente(R)&&R.etica==='vai'),v=(a,b)=>fut?b:a,usa=new Set(),par=[];
- const viu=k=>tudo||k in R;
- /* n: trecho respondido; z: lacuna. Os dois podem ser tocados para mudar */
- const n=(k,s)=>`<mark class="n" data-k="${k}">${s}</mark>`,z=(k,s)=>`<mark class="z" data-k="${k}">[${s}]</mark>`;
- const e=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const L=(k,s,f=x=>x)=>R[k]?n(k,e(f(limpa(R[k])))):z(k,s);
- const O=(k,m,s)=>R[k]&&m[R[k]]!==undefined?n(k,m[R[k]]):z(k,s);
- const c=(r,s)=>{usa.add(r);return s};
- const p=(...x)=>{const s=x.filter(Boolean).join(' ');if(s)par.push(s)};
- const nome={artigo:'Este artigo',tcc:'Este trabalho',dissertacao:'Esta dissertação',tese:'Esta tese',projeto:'Este projeto'}[R.trabalho]||'Este trabalho';
- if('trabalho'in R||viu('pergunta')){let q=R.pergunta?limpa(R.pergunta).replace(/[“”"]/g,''):'';if(q&&!/\?$/.test(q))q+='?';
-  if(viu('pergunta'))p(`${n('trabalho',nome)} parte da seguinte pergunta: ${q?n('pergunta',e(q)):z('pergunta','a pergunta da pesquisa')+'.'}`)}
- const cl=[];
- if(viu('natureza'))cl.push(R.natureza==='basica'?`Quanto à natureza, a pesquisa é ${n('natureza','básica')}, porque busca ampliar o conhecimento sobre o tema.`:R.natureza==='aplicada'?`Quanto à natureza, a pesquisa é ${n('natureza','aplicada')}, porque procura contribuir para a solução de um problema prático.`:`Quanto à natureza, a pesquisa é ${z('natureza','básica ou aplicada')}.`);
- if(t){const a=abord(R);cl.push({quali:`A abordagem é ${n('abordagem','qualitativa')}, voltada para sentidos, motivos e modos de fazer.`,quanti:`A abordagem é ${n('abordagem','quantitativa')}, e os resultados ${v('são apresentados','serão apresentados')} em números e porcentagens.`,mista:`A abordagem é ${n('abordagem','mista')}, com dados quantitativos e qualitativos.`}[a])}
- if(viu('objetivo'))cl.push({exploratoria:`Em relação aos objetivos, é ${n('objetivo','exploratória')}, pois há poucos estudos sobre o assunto. Pesquisas assim, segundo Sampieri, Collado e Lucio, “servem para preparar o terreno” (2013, p. 100).`,descritiva:`Em relação aos objetivos, é ${n('objetivo','descritiva')}, pois procura mostrar como a situação acontece.`,explicativa:`Em relação aos objetivos, é ${n('objetivo','explicativa')}, pois procura mostrar por que a situação acontece.`}[R.objetivo]||`Em relação aos objetivos, é ${z('objetivo','exploratória, descritiva ou explicativa')}.`);
- if(R.objetivo==='exploratoria')usa.add('sampieri');
- const k0={pessoas:R.foco==='vida'?'foco':'mesmo',lugar:'convivio'}[R.fonte]||'fonte',N=s=>n(k0,s);
- const pr={
-  biblio:()=>c('severino',`O procedimento é a pesquisa ${N('bibliográfica')}, feita a partir do “registro disponível, decorrente de pesquisas anteriores” (Severino, 2017, p. 93).`),
-  docum:()=>c('gil',`O procedimento é a pesquisa ${N('documental')}, que, segundo Gil, “vale-se de toda sorte de documentos, elaborados com finalidades diversas” (2017, n.p.).`),
-  oral:()=>c('alberti',`O procedimento é a ${N('história oral')}, método que, para Alberti, “privilegia a realização de entrevistas com pessoas que participaram de, ou testemunharam, acontecimentos” (2013, n.p.).`),
-  campo:()=>c('severino',`O procedimento é a ${N('pesquisa de campo')}, com entrevistas. Elas permitem, nas palavras de Severino, “apreender o que os sujeitos pensam, sabem, representam, fazem e argumentam” (2017, p. 95).`),
-  caso:()=>c('gil',`O procedimento é o ${N('estudo de caso')}, que Gil define como “estudo profundo e exaustivo de um ou poucos casos” (2017, n.p.).`),
-  etno:()=>c('angrosino',`O procedimento é a ${N('etnografia')}, definida por Angrosino como “a arte e a ciência de descrever um grupo humano” (2009, p. 30).`),
-  acao:()=>c('thiollent',`O procedimento é a ${N('pesquisa-ação')}, realizada, segundo Thiollent, em “estreita associação com uma ação ou com a resolução de um problema coletivo” (2022, p. 20).`),
-  levant:()=>c('gil',`O procedimento é o ${N('levantamento')}, que Gil descreve como a “interrogação direta das pessoas cujo comportamento se deseja conhecer” (2017, n.p.).`),
-  mista:()=>c('creswell',`O procedimento é a ${N('pesquisa mista')}, que reúne questionário e entrevistas em um mesmo estudo (Creswell; Creswell, 2021).`)}[t];
- if(cl.length)p(...cl);
- const m=[];if(pr)m.push(pr());
- if(t==='mista'&&viu('ordem'))m.push({expl:`O desenho é ${n('ordem','explanatório sequencial')}: quem pesquisa “primeiramente realiza a pesquisa quantitativa, analisa os resultados” (Creswell; Creswell, 2021, n.p.) e depois recorre às entrevistas para explicá-los.`,explor:`O desenho é ${n('ordem','exploratório sequencial')}: as entrevistas ${v('vieram','virão')} primeiro e ${v('ajudaram','ajudarão')} a construir o questionário.`,conv:`O desenho é ${n('ordem','convergente')}: questionário e entrevistas ${v('foram feitos','serão feitos')} no mesmo período, e os resultados ${v('foram comparados','serão comparados')}.`}[R.ordem]||`O desenho é ${z('ordem','o que vem primeiro')}.`);
- p(...m);
- /* material e pessoas */
- const s=[];
- const lo=(a,b)=>viu('local')?` ${a}${R.local?n('local',e((b||onde)(limpa(R.local)))):b?z('local','lugar'):'em '+z('local','lugar')}`:'',pe=(a='')=>viu('periodo')?`${a}${R.periodo?n('periodo',e(quando(R.periodo))):'em '+z('periodo','período')}`:'';
- if(t&&viu('material')){
-  if(t==='biblio'){s.push(`A busca${viu('local')?`, feita ${R.local?n('local',e(onde(limpa(R.local)))):'em '+z('local','bases de busca')},`:''} ${v('reuniu','vai reunir')} ${L('material','textos',baixa)}${viu('periodo')?`, com publicação ${pe()}`:''}.`);
-   if(viu('quantos'))s.push(`${v('Entraram','Entrarão')} na análise ${L('quantos','número de textos',conta('textos'))}.`)}
-  else if(t==='docum'){s.push(`O corpus é formado por ${L('material','documentos',baixa)}${viu('periodo')?`, com datas que vão ${R.periodo&&/^de /.test(quando(R.periodo))?n('periodo',e(quando(R.periodo))):R.periodo?'até '+n('periodo',e(quando(R.periodo).replace(/^em /,''))):'de '+z('periodo','ano')+' a '+z('periodo','ano')}`:''}.`);
-   if(viu('quantos'))s.push(`Ao todo, são ${L('quantos','número de documentos',conta('documentos'))}.`);if(viu('local'))s.push(`O material está disponível${lo('')}.`)}
-  else{s.push(`${v('Participaram','Participarão')} da pesquisa ${L('material','quem participa',baixa)}.`);
-   if(viu('quantos'))s.push(t==='etno'?`A convivência ${v('foi de','será de')} ${L('quantos','tempo e número de visitas',conta('visitas'))}.`:t==='mista'?`O número de participantes ${v('foi este','será este')}: ${L('quantos','questionário e entrevistas',baixa)}.`:`Ao todo, são ${L('quantos','número de pessoas',conta('pessoas'))}.`);
-   if(viu('local')||viu('periodo'))s.push(`O trabalho de campo ${v('aconteceu','acontecerá')}${lo('')}${pe(viu('local')?', ':' ')}.`)}}
- if(t&&viu('selecao')&&vale(DE.selecao,R)){const x='selecao',que=t==='biblio'?'os textos':'os documentos';
-  s.push(({biblio:{criterios:`A escolha dos textos ${v('seguiu','seguirá')} ${n(x,'critérios definidos antes da leitura')}: ${z(x,'tema, período e idioma')}.`,todos:`${v('Foram lidos','Serão lidos')} ${n(x,'todos os textos encontrados')} sobre o tema.`,classicos:`${v('Foram escolhidos','Serão escolhidos')} ${n(x,'os textos mais citados')} da área.`},docum:{todos:`${v('Foram lidos','Serão lidos')} ${n(x,'todos os documentos do período')}.`,criterios:`A escolha ${v('seguiu','seguirá')} ${n(x,'critérios definidos antes da leitura')}: ${z(x,'assunto e tipo de documento')}.`,amostra:`${v('Foi analisada','Será analisada')} ${n(x,'uma parte dos documentos')}, escolhida assim: ${z(x,'regra da escolha')}.`}}[t]||{criterios:`As pessoas ${v('foram convidadas','serão convidadas')} ${n(x,'conforme critérios definidos antes')}: ${z(x,'tempo no lugar, função ou idade')}.`,indicacao:`As primeiras participantes ${v('indicaram','indicarão')} as seguintes, na técnica conhecida como ${n(x,'bola de neve')}.`,aceitou:`${v('Participou','Participará')} ${n(x,'quem aceitou o convite')}, e por isso os resultados dizem respeito a esse grupo.`,sorteio:t==='mista'?`Quem ${v('respondeu','responder')} ao questionário ${v('foi escolhido','será escolhido')} ${n(x,'por sorteio')}, e as entrevistas ${v('foram feitas','serão feitas')} por convite.`:`As pessoas ${v('foram escolhidas','serão escolhidas')} ${n(x,'por sorteio')}, a partir da lista de ${z(x,'onde está a lista')}.`,cotas:`As pessoas ${v('foram escolhidas','serão escolhidas')} ${n(x,'por cotas')}, com número definido para cada ${z(x,'turma, idade ou turno')}.`})[R[x]]||(t==='biblio'||t==='docum'?`${v('Foram escolhidos','Serão escolhidos')} ${que} por ${z(x,'critérios')}.`:`As pessoas ${v('foram escolhidas','serão escolhidas')} por ${z(x,'critérios')}.`))}
- p(...s);
- /* coleta */
- const o=[],x='coleta';
- if(t&&viu(x)&&vale(DE[x],R)){const g=` As conversas ${v('foram gravadas','serão gravadas')} com autorização e transcritas.`;
-  o.push({fichas:`O conteúdo de cada texto ${v('foi registrado','será registrado')} em ${n(x,'fichas de leitura')}.`,planilha:`As informações ${v('foram registradas','serão registradas')} em ${n(x,'uma planilha')}, com ${t==='biblio'?'autoria, ano, método e resultado':'data, tipo, autoria e assunto'} de cada ${t==='biblio'?'texto':'documento'}.`,ficha:`Cada documento ${v('recebeu','receberá')} ${n(x,'uma ficha')}, com localização, autoria, data e assunto.`,foto:`Os documentos ${v('foram','serão')} ${n(x,'fotografados e transcritos')}, com a grafia original.`,
-   diario:`As observações ${v('foram registradas','serão registradas')} em ${n(x,'diário de campo')}, com data, horário e descrição das cenas.`,diarioe:`As observações ${v('foram registradas','serão registradas')} em ${n(x,'diário de campo')} e completadas por entrevistas.`+g,
-   atas:`O grupo se ${v('reuniu','reunirá')} em ${n(x,'encontros registrados em ata')}, nos quais o problema ${v('foi discutido','será discutido')} e as ações, decididas.`,atasd:`A coleta ${v('reuniu','reunirá')} ${n(x,'encontros registrados em ata, observação e documentos')}.`,
-   entobs:`${v('Foram feitas','Serão feitas')} ${n(x,'entrevistas e observação')}, de modo que uma fonte ajude a conferir a outra.`+g,entdoc:`${v('Foram usadas','Serão usadas')} ${n(x,'entrevistas e documentos')}, de modo que uma fonte ajude a conferir a outra.`+g,tudo:`${v('Foram usadas','Serão usadas')} ${n(x,'entrevistas, observação e documentos')}, de modo que uma fonte ajude a conferir a outra.`+g,ent:`${v('Foram feitas','Serão feitas')} ${n(x,'entrevistas semiestruturadas')}, com roteiro no Apêndice A.`+g,
-   temas:`As entrevistas ${v('seguiram','seguirão')} ${n(x,'um roteiro de assuntos')}, que está no Apêndice A.`+g,livre:`Nas entrevistas, cada pessoa ${v('contou','contará')} a sua história ${n(x,'livremente')}, a partir de uma pergunta inicial.`+g,
-   semi:`As entrevistas ${v('foram','serão')} ${n(x,'semiestruturadas')}, com roteiro no Apêndice A.`+g,estr:`As entrevistas ${v('foram','serão')} ${n(x,'estruturadas')}: todas as pessoas ${v('responderam','responderão')} às mesmas perguntas, na mesma ordem.`+g,grupo:`${v('Foram feitos','Serão feitos')} ${n(x,'grupos focais')}, com uma pessoa na condução e outra no registro.`+g}[R[x]]||`A coleta ${v('foi feita','será feita')} com ${z(x,'instrumento de coleta')}.`)}
- if((t==='levant'||t==='mista')&&viu('selecao')){usa.add('severino');o.push(`O questionário está no Apêndice A e ${v('passou','passará')} por um pré-teste, com “aplicação a um grupo pequeno” (Severino, 2017, p. 96).`+(t==='mista'?` As entrevistas ${v('foram gravadas','serão gravadas')} com autorização e transcritas.`:''))}
- p(...o);
- /* analise */
- if(t&&viu('analise')){const y='analise',te=()=>c('braun',`${n(y,'análise temática')}, conforme Braun e Clarke (2006): leitura do material, criação de códigos, busca e revisão dos temas`),co=()=>c('bardin',`${n(y,'análise de conteúdo')}, que Bardin apresenta como “um conjunto de técnicas de análise das comunicações” (1977, p. 31). Os trechos ${v('foram lidos, codificados e agrupados','serão lidos, codificados e agrupados')} em categorias`),me=t==='docum'?'Os documentos':t==='biblio'?'Os textos':'O material',pa=t==='docum'||t==='biblio'?v('passaram por','passarão por'):v('passou por','passará por');
-  const es=`As respostas ${v('foram contadas e cruzadas','serão contadas e cruzadas')} com ${n(y,'estatística descritiva')}, e os resultados aparecem em tabelas, com totais e porcentagens.`;
-  const A={sintese:()=>`Os textos ${v('foram comparados','serão comparados')} ${n(y,'por assunto')}, com atenção ao que os autores têm em comum, ao que discordam e ao que ainda falta estudar.`,conteudo:()=>`${me} ${pa} ${co()}.`,tematica:()=>`${me} ${pa} ${te()}.`,
-   discurso:()=>c('orlandi',`${me} ${pa} ${n(y,'análise do discurso')} de linha francesa. Para Orlandi, “o discurso é efeito de sentidos entre locutores” (2005, p. 21), e por isso a leitura considera quem fala, para quem e em que condições.`),
-   narrativa:()=>`O material ${pa} ${n(y,'análise narrativa')}, que observa como cada pessoa organiza o que conta: o começo, os personagens, as mudanças e o fim.`,
-   critica:()=>c('severino',`Os documentos ${v('foram tratados','serão tratados')} como “ainda matéria-prima” (Severino, 2017, p. 93) e ${pa} ${n(y,'crítica documental')}: quem produziu, para quem, quando e com que intenção.`),
-   estat:()=>es,estatc:()=>es+` As entrevistas ${v('passaram por','passarão por')} ${co()}. No fim, um quadro ${v('reuniu','reunirá')} números e falas sobre cada assunto.`,estatt:()=>es+` As entrevistas ${v('passaram por','passarão por')} ${te()}. No fim, um quadro ${v('reuniu','reunirá')} números e falas sobre cada assunto.`};
-  p(A[R[y]]?A[R[y]]():`O material ${pa} ${z(y,'tipo de análise')}.`)}
- /* etica e limites */
- const h=[];
- if(t&&t!=='biblio'&&viu('etica')){const w='etica';
-  if(gente(R)){usa.add('cns');h.push(R[w]==='ok'?`A pesquisa ${n(w,'foi aprovada pelo Comitê de Ética em Pesquisa')}, com parecer nº ${z(w,'número')}, e segue a Resolução nº 510 (Brasil, 2016).`:R[w]==='vai'?`A pesquisa ${n(w,'será enviada ao Comitê de Ética em Pesquisa')} antes da coleta e segue a Resolução nº 510 (Brasil, 2016).`:`Em relação à ética, a pesquisa ${z(w,'situação no Comitê de Ética')} e segue a Resolução nº 510 (Brasil, 2016).`,`Quem ${v('participou','participar')} ${v('recebeu','receberá')} um termo de consentimento, ${t==='oral'?`e os nomes só ${v('aparecem','aparecerão')} com autorização`:`e os nomes ${v('foram trocados','serão trocados')} por códigos`}.`)}
-  else h.push(R[w]==='livre'?`O material é ${n(w,'de acesso público')}, e a fonte de cada documento está indicada.`:R[w]==='pedido'?`O uso dos documentos ${n(w,'foi autorizado')} por ${z(w,'quem autorizou')}.`:`O acesso aos documentos é ${z(w,'livre ou autorizado')}.`)}
- if(t&&viu('limite')){const g='limite',lm={campo:'mostrar como a situação acontece na prática, porque trabalha com o que já foi escrito',idioma:'alcançar estudos publicados em outros idiomas',voz:'mostrar o que ficou fora dos documentos',autoria:'confirmar quem escreveu cada documento',motivo:'mostrar os motivos de cada pessoa, porque o questionário recolhe respostas curtas',resto:'falar por quem não respondeu',outros:'falar por outros lugares, embora ajude a pensar situações parecidas',fato:'reconstituir o fato exato, porque trabalha com a lembrança dele',ausentes:'incluir quem não foi encontrado ou não quis participar',presenca:'separar por inteiro o que acontece ali do que muda com a presença de quem pesquisa',depois:'acompanhar o que acontece depois do fim do trabalho',tempo:'acompanhar mudanças ao longo dos anos'};
-  h.push(R[g]?lm[R[g]]?`Como limite, a pesquisa não ${v('consegue','conseguirá')} ${n(g,lm[R[g]])}.`:`Como limite, a pesquisa não ${v('mostra','mostrará')} ${n(g,e(baixa(limpa(R[g]))))}.`:`Como limite, a pesquisa não mostra ${z(g,'o que fica de fora')}.`)}
- p(...h);
- return{par,refs:[...usa].sort((a,b)=>REF[a].localeCompare(REF[b],'pt')).map(r=>REF[r]),faltam:(par.join(' ').match(/class="z"/g)||[]).length}}
+/* ---- tabela: [item, resposta, explicacao] ---- */
+function tabela(R){const t=tipo(R),L=[],usa=new Set(),c=(...r)=>r.forEach(x=>usa.add(x)),li=(a,b,d)=>L.push([a,b,d]);
+ const[tq,td]={
+  biblio:['Pesquisa bibliográfica: '+{narrativa:'revisão narrativa',sistematica:'revisão sistemática',estado:'estado da arte'}[R.busca],'Parte do “registro disponível, decorrente de pesquisas anteriores” (Severino, 2017, p. 93).'],
+  docum:['Pesquisa documental','Para Gil, ela “vale-se de toda sorte de documentos, elaborados com finalidades diversas” (2017, n.p.).'],
+  oral:['História oral','Para Alberti, “privilegia a realização de entrevistas com pessoas que participaram de, ou testemunharam, acontecimentos” (2013, n.p.).'],
+  campo:['Pesquisa de campo, com '+(R.conversa==='grupo'?'grupo focal':'entrevistas'),'Serve para “apreender o que os sujeitos pensam, sabem, representam, fazem e argumentam” (Severino, 2017, p. 95).'],
+  caso:['Estudo de caso','Para Gil, é o “estudo profundo e exaustivo de um ou poucos casos” (2017, n.p.).'],
+  etno:['Etnografia','Para Angrosino, é “a arte e a ciência de descrever um grupo humano” (2009, p. 30).'],
+  acao:['Pesquisa-ação','Acontece em “estreita associação com uma ação ou com a resolução de um problema coletivo” (Thiollent, 2022, p. 20).'],
+  levant:['Levantamento','Para Gil, é a “interrogação direta das pessoas cujo comportamento se deseja conhecer” (2017, n.p.).'],
+  mista:['Pesquisa mista, com desenho '+{expl:'explanatório sequencial',explor:'exploratório sequencial',conv:'convergente'}[R.ordem],{expl:'O questionário vem primeiro, e as conversas explicam os números.',explor:'As conversas vêm primeiro e ajudam a criar o questionário.',conv:'Questionário e conversas acontecem juntos, e depois você compara.'}[R.ordem]]}[t];
+ ({docum:()=>c('gil'),oral:()=>c('alberti'),campo:()=>c('severino',...(R.conversa==='grupo'?['flick']:[])),caso:()=>c('gil','yin'),etno:()=>c('angrosino'),acao:()=>c('thiollent'),levant:()=>c('gil'),mista:()=>c('creswell'),biblio:()=>c('severino','gil',...(R.busca==='sistematica'?['costa']:[]))})[t]();
+ li('Tipo de pesquisa',tq,td);
+ li('Natureza',R.natureza==='basica'&&t!=='acao'?'Básica':'Aplicada',R.natureza==='basica'&&t!=='acao'?'Procura entender melhor o assunto. Básica não quer dizer simples.':'Procura ajudar a resolver um problema prático.');
+ li('Abordagem',{levant:'Quantitativa',mista:'Mista'}[t]||'Qualitativa',{levant:'O resultado aparece em números e porcentagens.',mista:'O resultado junta números e falas.'}[t]||'O resultado aparece em trechos e interpretações.');
+ li('Objetivo',{exploratoria:'Exploratório',descritiva:'Descritivo',explicativa:'Explicativo'}[R.objetivo],{exploratoria:'Há poucos estudos. Pesquisas assim “servem para preparar o terreno” (Sampieri; Collado; Lucio, 2013, p. 100).',descritiva:'Mostra como a situação acontece.',explicativa:'Mostra por que a situação acontece.'}[R.objetivo]);
+ if(R.objetivo==='exploratoria')c('sampieri');
+ const mt={biblio:['Artigos, teses e livros',{narrativa:'Comece por três ou quatro autores centrais e siga as referências deles.',sistematica:'Defina antes as bases, as palavras de busca e o que entra ou sai.',estado:'Escolha um período, como os últimos dez anos, e explique por quê.'}[R.busca]],
+  docum:['Um conjunto de documentos','Diga de onde vêm, de que anos são e por que esses, e não outros.'],oral:['Pessoas que viveram o que você estuda','Não há número certo. Muita gente para quando as histórias começam a se repetir.'],
+  campo:[R.conversa==='grupo'?'Um ou mais grupos pequenos':'Pessoas escolhidas por critérios','Tempo na função, idade ou turno, por exemplo. Escreva o motivo da escolha.'],caso:['Quem conhece bem o lugar','Ouça pessoas com funções diferentes, para não ficar com uma versão só.'],
+  etno:['Quem vive ou frequenta o lugar','Diga como você chegou e quem abriu a porta.'],acao:['O próprio grupo','As pessoas ajudam a definir o problema e decidem com você.'],
+  levant:R.lista==='sim'?['Pessoas sorteadas','Para um grupo de mil, com erro de 5% e confiança de 95%, são cerca de 278 respostas.']:['Quem aceitar responder','O resultado fala dessas pessoas, e não de todo mundo. Não informe margem de erro.'],
+  mista:R.lista==='sim'?['Sorteio no questionário e convite nas conversas','As conversas podem ser com oito ou dez pessoas que responderam.']:['Quem aceitar responder e conversar','O resultado fala dessas pessoas, e não de todo mundo.']}[t];
+ li(t==='biblio'||t==='docum'?'Material':'Quem participa',...mt);
+ const co={biblio:R.busca==='narrativa'?['Leitura com fichas','Anote a ideia principal, um trecho com a página e o que você pensou.']:['Busca registrada em planilha','Anote base, data, palavras usadas e quantos textos apareceram.'],
+  docum:['Uma ficha para cada documento','Localização, autoria, data, assunto e um trecho copiado como está.'],oral:['Entrevista gravada, com roteiro de assuntos','Comece com uma pergunta aberta e deixe a pessoa contar.'],
+  campo:R.conversa==='grupo'?['Grupo focal','De seis a dez pessoas, uma para conduzir e outra para anotar.']:['Entrevista semiestruturada','Um roteiro de assuntos, com liberdade para mudar a ordem.'],
+  caso:[{obs:'Entrevistas e observação',doc:'Entrevistas e documentos',tudo:'Entrevistas, observação e documentos',so:'Entrevistas semiestruturadas'}[R.junto],R.junto==='so'?'Yin recomenda usar mais de uma fonte. Tente juntar ao menos uma.':'Compare as fontes entre si e conte quando elas discordarem.'],
+  etno:['Observação participante, com diário de campo','Anote data, lugar e hora, e separe o que viu do que achou.'],acao:['Encontros com registro em ata','Anote o que foi discutido, o que foi decidido e quem ficou de fazer.'],
+  levant:['Questionário curto','Teste antes com umas dez pessoas parecidas com as que vão responder.'],mista:['Questionário e entrevista semiestruturada','Use os mesmos assuntos nos dois, para conseguir comparar.']}[t];
+ li('Coleta',...co);
+ const an={tematica:['Análise temática','Leia tudo, marque códigos, junte em temas e dê nome a cada um.','braun'],conteudo:['Análise de conteúdo','Separe trechos e agrupe em categorias com definição escrita.','bardin'],discurso:['Análise do discurso','Pergunte quem fala, para quem, em que condições e o que ficou calado.','orlandi'],narrativa:['Análise narrativa','Observe o começo, os personagens, as mudanças e o fim de cada relato.'],critica:['Crítica documental','Pergunte quem produziu, para quem, quando e com que intenção.']}[R.olhar];
+ if(t==='levant')li('Análise','Estatística descritiva','Porcentagens e cruzamentos simples: quantos, e em que grupos.');
+ else if(t==='biblio')li('Análise','Síntese por assunto','Junte quem concorda, quem discorda, e mostre o que falta.');
+ else{li('Análise',(t==='mista'?'Estatística descritiva e '+an[0].toLowerCase():an[0]),an[1]);if(an[2])c(an[2])}
+ if(t==='biblio')li('Ética','Sem comitê','Basta citar corretamente tudo o que você usar.');
+ else if(t==='docum')li('Ética','Depende do acesso','Material público, basta indicar a fonte. Acervo de família ou de empresa pede autorização por escrito.');
+ else{li('Ética','Comitê de Ética e termo de consentimento','Consulte o comitê da sua instituição antes da coleta. Para Humanas existe a Resolução nº 510 (Brasil, 2016), e as regras estão mudando.');c('cns')}
+ const cu=R.tempo==='curto';
+ li('Tempo',{curto:'Até 3 meses',medio:'De 3 meses a 1 ano',longo:'Mais de 1 ano'}[R.tempo],{
+  etno:{curto:'Pouco para uma etnografia. Pense em um estudo de caso com observação.',medio:'Apertado. Vá toda semana e escreva “de inspiração etnográfica”.',longo:'Combina com a convivência que a etnografia pede.'},
+  acao:{curto:'Pouco para agir e avaliar. Combine uma ação só, bem pequena.',medio:'Dá para uma ação, com avaliação no fim.',longo:'Dá para repetir a ação depois de avaliar.'},
+  oral:{curto:'Fique com poucas entrevistas: transcrever leva muitas horas.',medio:'Dá para entrevistar, transcrever e devolver o texto às pessoas.',longo:'Dá para mais de um encontro com cada pessoa.'},
+  mista:{curto:'Pouco para as duas partes. Pense em fazer só uma delas.',medio:'Dá, com questionário curto e poucas conversas.',longo:'Dá para fazer as duas partes com calma.'},
+  levant:{curto:'Dá, com um questionário de dez minutos. Conte também o tempo do Comitê de Ética.',medio:'Dá para testar, aplicar e insistir com quem não respondeu.',longo:'Dá para repetir o questionário e comparar.'},
+  biblio:{curto:R.busca==='narrativa'?'Dá, se o assunto estiver bem recortado.':'Pouco para esse tipo de busca. Reduza o período ou as bases.',medio:'Dá para buscar, escolher e ler com calma.',longo:'Dá para ampliar o período ou os idiomas.'}}[t]?.[R.tempo]||{curto:t==='docum'?'Dá, com um conjunto pequeno e já localizado.':'Dá, com pouca gente. Conte também o tempo do Comitê de Ética.',medio:t==='docum'?'Dá para visitar o acervo e voltar quando faltar algo.':'Combina bem. Separe algumas semanas para o Comitê de Ética.',longo:'Sobra tempo para voltar ao campo ou ao acervo, se faltar algo.'}[R.tempo]);
+ li('Cuidado',...{biblio:['Não virar resumo de autores','Faça os textos conversarem entre si.'],docum:['O documento tem um lado','Ele foi escrito por alguém, com um motivo.'],oral:['Lembrança não é prova','Quando ela não combinar com outra fonte, mostre a diferença.'],campo:['Não falar por todo mundo','O que você ouviu vale para quem participou.'],caso:['Não concluir além do caso','Ele ajuda a pensar outros parecidos, sem provar como são.'],etno:['Você também muda o lugar','Conte no texto quem você era ali.'],acao:['Registrar o que deu errado','Sem isso, parece relato de projeto.'],levant:['Número não explica motivo','Ele mostra quantos, e não por quê.'],mista:['Não deixar as partes separadas','Termine com um quadro que junte números e falas.']}[t]);
+ const ou={biblio:'Se quiser material que ninguém analisou, a pesquisa documental.',docum:'Se quiser ouvir quem viveu aquilo, a história oral.',oral:'Se o que importa for o que pensam hoje, a pesquisa de campo com entrevistas.',campo:'Se escolher um lugar só, o estudo de caso.',caso:'Se puder conviver por mais de um ano, a etnografia.',etno:'Se o tempo encurtar, o estudo de caso.',acao:'Se for só para entender, sem mudar nada, o estudo de caso.',levant:'Se quiser saber os motivos, junte entrevistas e faça uma pesquisa mista.',mista:'Se faltar tempo, fique só com o levantamento ou só com as entrevistas.'}[t];
+ return{t,linhas:L,outro:ou,refs:[...usa].sort((a,b)=>REF[a].localeCompare(REF[b],'pt')).map(r=>REF[r])}}
 
 const BANCA={
  biblio:['Por que você não foi a campo?','Porque a pergunta é sobre o que já se estudou. O trabalho mostra o que falta, e isso prepara uma pesquisa de campo.'],
@@ -196,69 +133,53 @@ function zip(arqs){const en=new TextEncoder(),P=[],C=[];let o=0;const u=(a,...l)
  for(const[nm,s]of arqs){const n=en.encode(nm),d=en.encode(s),k=crc(d),h=[],c=[];const m=[[20,2],[0x800,2],[0,2],[0,2],[0x5A21,2],[k,4],[d.length,4],[d.length,4],[n.length,2],[0,2]];
   u(h,[0x04034b50,4],...m);u(c,[0x02014b50,4],[20,2],...m,[0,2],[0,2],[0,2],[0,4],[o,4]);P.push(Uint8Array.from(h),n,d);C.push(Uint8Array.from(c),n);o+=h.length+n.length+d.length}
  const cd=C.reduce((a,b)=>a+b.length,0),f=[];u(f,[0x06054b50,4],[0,2],[0,2],[arqs.length,2],[arqs.length,2],[cd,4],[o,4],[0,2]);return[...P,...C,Uint8Array.from(f)]}
-function word(d){const X=s=>s.replace(/&(?!(amp|lt|gt|quot);)/g,'&amp;');
- const runs=h=>{let r='',b=0,i=0,z=0;for(const p of h.split(/(<[^>]+>)/)){if(!p)continue;if(p[0]==='<'){if(p==='<b>')b=1;else if(p==='</b>')b=0;else if(p==='<i>')i=1;else if(p==='</i>')i=0;else if(/class="z"/.test(p))z=1;else if(p==='</mark>')z=0;continue}
-  r+=`<w:r><w:rPr>${b?'<w:b/>':''}${i?'<w:i/>':''}${z?'<w:color w:val="C62828"/>':''}</w:rPr><w:t xml:space="preserve">${X(p)}</w:t></w:r>`}return r};
- const pr=(h,x)=>`<w:p><w:pPr>${x}</w:pPr>${runs(h)}</w:p>`;
- const body=pr('<b>METODOLOGIA</b>','<w:spacing w:after="240" w:line="360" w:lineRule="auto"/>')+d.par.map(h=>pr(h,'<w:spacing w:after="0" w:line="360" w:lineRule="auto"/><w:ind w:firstLine="709"/><w:jc w:val="both"/>')).join('')+(d.refs.length?pr('<b>REFERÊNCIAS</b>','<w:spacing w:before="480" w:after="240"/>')+d.refs.map(h=>pr(h,'<w:spacing w:after="240"/>')).join(''):'');
+const X=s=>s.replace(/&(?!(amp|lt|gt|quot);)/g,'&amp;');
+function word(d){const run=(s,m='')=>`<w:r><w:rPr>${m}</w:rPr><w:t xml:space="preserve">${X(s)}</w:t></w:r>`,rico=h=>{let r='',m='';for(const p of h.split(/(<[^>]+>)/)){if(p==='<b>')m='<w:b/>';else if(p==='<i>')m='<w:i/>';else if(p[0]==='<')m='';else if(p)r+=run(p,m)}return r},par=(r,x='')=>`<w:p><w:pPr>${x}</w:pPr>${r}</w:p>`;
+ const cel=(l,w,f)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${f?`<w:shd w:val="clear" w:color="auto" w:fill="${f}"/>`:''}</w:tcPr>${l.join('')}</w:tc>`,b=n=>`<w:${n} w:val="single" w:sz="6" w:space="0" w:color="1A1530"/>`;
+ const T=`<w:tbl><w:tblPr><w:tblW w:w="9070" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(b).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="80" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="2270"/><w:gridCol w:w="6800"/></w:tblGrid>${d.linhas.map(([a,c,x])=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cel([par(run(a,'<w:b/>'))],2270,'E3DBFD')}${cel([par(run(c,'<w:b/>')),par(run(x))],6800)}</w:tr>`).join('')}</w:tbl>`;
+ const body=par(run('Minha metodologia','<w:b/><w:sz w:val="32"/>'),'<w:spacing w:after="200"/>')+T+par(run('Outra possibilidade: ','<w:b/>')+run(d.outro),'<w:spacing w:before="240" w:after="240"/>')+par(run('Para ler','<w:b/>'),'<w:spacing w:after="120"/>')+d.refs.map(h=>par(rico(h),'<w:spacing w:after="120"/>')).join('')+par(run('Feito em ondesubmeter.com.br. Confira a tabela com a sua orientação.','<w:sz w:val="18"/>'),'<w:spacing w:before="240"/>');
  const w='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"',H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',pk='http://schemas.openxmlformats.org/package/2006/',of='http://schemas.openxmlformats.org/officeDocument/2006/relationships/',ct='application/vnd.openxmlformats-officedocument.wordprocessingml.';
  return zip([['[Content_Types].xml',`${H}<Types xmlns="${pk}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${ct}document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${ct}styles+xml"/></Types>`],
   ['_rels/.rels',`${H}<Relationships xmlns="${pk}relationships"><Relationship Id="r1" Type="${of}officeDocument" Target="word/document.xml"/></Relationships>`],
   ['word/_rels/document.xml.rels',`${H}<Relationships xmlns="${pk}relationships"><Relationship Id="r1" Type="${of}styles" Target="styles.xml"/></Relationships>`],
-  ['word/styles.xml',`${H}<w:styles ${w}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Times New Roman"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="pt-BR"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`],
-  ['word/document.xml',`${H}<w:document ${w}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1701" w:right="1134" w:bottom="1134" w:left="1701" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
-raiz.Metodologia={P,DE,TIPOS,tipo,fila,proxima,texto,word,ops,val,BANCA,REF};
+  ['word/styles.xml',`${H}<w:styles ${w}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="22"/><w:szCs w:val="22"/><w:lang w:val="pt-BR"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>`],
+  ['word/document.xml',`${H}<w:document ${w}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1418" w:right="1418" w:bottom="1134" w:left="1418" w:header="709" w:footer="709" w:gutter="0"/></w:sectPr></w:body></w:document>`]])}
+raiz.Metodologia={P,DE,TIPOS,tipo,fila,proxima,tabela,word,ops,val,BANCA,REF};
 if(typeof document==='undefined')return;
 
 /* ---- tela ---- */
 const $=i=>document.getElementById(i),log=$('mlog');if(!log)return;
-const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,plano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
-const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-let R={},H=[],at=null,aj=false,fimd=false,tm=0;
-const guarda=()=>{try{localStorage.setItem('metodologia',JSON.stringify({R,H}))}catch{}};
+const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,rolar={behavior:calmo?'auto':'smooth'};
+let R={},H=[],at=null,aj=false,tm=0;
+const guarda=()=>{try{localStorage.setItem('metodologia2',JSON.stringify({R,H}))}catch{}};
 function balao(q,h,novo){const d=document.createElement('p');d.className=q;d.innerHTML=h;log.append(d);if(novo&&!calmo)d.classList.add('ch');log.scrollTop=log.scrollHeight}
 const diz=(q,h)=>{if(!h)return;H.push([q,h]);balao(q,h,1)};
-const saida=()=>{const d=texto(R,fimd);return d};
-function desenha(k){const d=saida(),tem=d.par.length>0;$('mvaz').hidden=tem;$('mdoc').hidden=$('mbs').hidden=!tem;if(!tem)return;
- $('mdoc').innerHTML=d.par.map(h=>`<p>${h}</p>`).join('')+(d.refs.length?'<h3>Referências</h3>'+d.refs.map(h=>`<p class="rf">${h}</p>`).join(''):'');
- for(const m of $('mdoc').querySelectorAll('mark')){m.tabIndex=0;m.setAttribute('role','button');m.title='Toque para mudar esta parte'}
- $('mfal').textContent=d.faltam?(d.faltam===1?'Falta completar 1 parte em vermelho.':`Faltam completar ${d.faltam} partes em vermelho.`):fimd?'Tudo preenchido. Agora troque pelas suas palavras.':'';if(!k)$('mdoc').scrollTop=0;
- const a=k&&$('mdoc').querySelector(`mark[data-k="${k}"]`);if(a&&innerWidth>900)$('mdoc').scrollTop=a.offsetTop-$('mdoc').offsetTop-120}
-function barra(){const f=fila(R),ok=f.filter(k=>k in R).length,tt=tipo(R)?f.length:Math.max(14,f.length);$('mbar').innerHTML='<i></i>'.repeat(tt);[...$('mbar').children].forEach((e,i)=>e.className=i<ok||fimd?'f':'');$('mbar').setAttribute('aria-label',`${ok} de ${tt} perguntas respondidas`)}
-function botoes(l){$('mop').replaceChildren(...l.map(([t,s,f,c])=>{const b=document.createElement('button');b.type='button';if(c)b.className=c;b.innerHTML=s?`${t}<small>${s}</small>`:t;b.onclick=f;return b}))}
-function campo(p){const c=$('mtx');$('mform').hidden=!p;if(p){c.placeholder=p.livre?val(p.dica,R)||'Escreva aqui':'Toque em uma resposta ou escreva';c.value=''}}
+function desenha(){const fim=!proxima(R);$('mvaz').hidden=fim;$('mdoc').hidden=$('mbs').hidden=$('mtit').hidden=!fim;if(!fim)return;const d=tabela(R);
+ $('mdoc').innerHTML='<table>'+d.linhas.map(([a,b,x])=>`<tr><th scope="row">${a}</th><td><b>${b}</b>${x}</td></tr>`).join('')+`</table><p><b>Outra possibilidade.</b> ${d.outro}</p><h3>Para ler</h3>`+d.refs.map(h=>`<p class="rf">${h}</p>`).join('');$('mdoc').scrollTop=0}
+function barra(){const f=fila(R),ok=f.filter(k=>k in R).length,tt=tipo(R)?f.length:7;$('mbar').innerHTML='<i></i>'.repeat(tt);[...$('mbar').children].forEach((x,i)=>x.className=i<ok?'f':'');$('mbar').setAttribute('aria-label',`${ok} de ${tt} perguntas respondidas`)}
+function botoes(l){$('mop').replaceChildren(...l.map(([t,s,f,c])=>{const b=document.createElement('button');b.type='button';if(c)b.className=c;b.innerHTML=s?`${t}<small>${s}</small>`:t;b.onclick=f;return b}));log.scrollTop=log.scrollHeight}
 function opcoes(){const p=DE[at],l=ops(p,R).map(([v,t,s])=>[t,s,()=>responde(v,t)]);
- l.push(aj?['Deixar para depois','',()=>responde('','Vou deixar para depois'),'ns']:['Não sei, me ajude','',()=>{aj=true;diz('eu','Não sei');bot([val(p.ajuda,R)],opcoes)},'ns']);
- if(H.filter(h=>h[0]==='eu').length&&!fimd)l.push(['Voltar','',volta,'ns']);botoes(l);campo(p);if(p.livre&&!ops(p,R).length&&innerWidth>900&&document.activeElement&&$('met').contains(document.activeElement))$('mtx').focus({preventScroll:true});log.scrollTop=log.scrollHeight}
-function bot(fs,depois){clearTimeout(tm);botoes([]);$('mform').hidden=true;fs=fs.filter(Boolean);const pa=()=>{if(!fs.length){guarda();depois();return}const f=fs.shift();if(calmo){diz('bo',f);pa();return}
+ if(!aj)l.push(['Não sei, me ajude','',()=>{aj=true;diz('eu','Não sei');bot([val(p.ajuda,R)],opcoes)},'ns']);
+ if(fila(R).some(k=>k in R))l.push(['Voltar','',volta,'ns']);botoes(l)}
+function bot(fs,depois){clearTimeout(tm);botoes([]);fs=fs.filter(Boolean);const pa=()=>{if(!fs.length){guarda();depois();return}const f=fs.shift();if(calmo){diz('bo',f);pa();return}
   balao('bo pt','<i></i><i></i><i></i>');tm=setTimeout(()=>{log.lastChild.remove();diz('bo',f);tm=setTimeout(pa,180)},Math.min(900,320+f.length*5))};pa()}
 function pergunta(k,antes=[]){at=k;aj=false;bot([...antes,val(DE[k].q,R)],opcoes)}
-function segue(antes){const k=proxima(R);barra();desenha(at);if(k){pergunta(k,antes);return}acaba(antes)}
-function responde(v,t){const p=DE[at],era=tipo(R);R[at]=v;diz('eu',esc(t));if(!v&&!p.livre&&['fonte','foco','mesmo','convivio'].includes(at)){delete R[at];bot(['Esta eu preciso saber para continuar, porque ela muda todas as outras. Escolha a mais parecida: dá para trocar depois.'],opcoes);return}
- const f=v&&p.fala?p.fala(v,R):'';if(era&&era!==tipo(R)&&tipo(R)){for(const k of['material','quantos','selecao','local','periodo','coleta','ordem','analise','etica','limite','abordagem'])delete R[k];fimd=false;segue([f,'Como o tipo de pesquisa mudou, vou refazer as perguntas seguintes.']);return}
- segue([f])}
-function volta(){const f=fila(R).filter(k=>k in R&&k!==at);if(!f.length)return;const k=f[f.length-1];delete R[k];fimd=false;barra();desenha(k);diz('eu','Quero voltar');pergunta(k)}
-function muda(k){if(k==='trabalho'||DE[k]){fimd=fimd&&true;const p=DE[k];diz('eu','Quero mudar uma parte');at=k;aj=false;bot(['Vamos mudar esta parte. '+val(p.q,R)],opcoes);if(innerWidth<901)$('met').scrollIntoView({behavior:calmo?'auto':'smooth'})}}
-function acaba(antes){const d0=fimd;fimd=true;at=null;barra();desenha();const d=saida();
- bot([...antes,d0?'Pronto, mudei no texto.':'Terminamos! O rascunho está '+(innerWidth>900?'ao lado':'aqui embaixo')+'. Toque em qualquer parte colorida para mudar.',d0?'':d.faltam?'O que está em vermelho só você sabe completar. E troque as minhas frases pelas suas: a metodologia precisa ter a sua voz.':'Agora troque as minhas frases pelas suas: a metodologia precisa ter a sua voz.'],final)}
-function final(){campo(null);const b=BANCA[tipo(R)];const desce=()=>{log.scrollTop=log.scrollHeight};botoes([...(innerWidth<901?[['Ver o meu texto','',()=>$('met2').scrollIntoView({behavior:calmo?'auto':'smooth'})]]:[]),['Treinar uma pergunta da banca','',()=>{diz('eu','Quero treinar uma pergunta da banca');bot(['A banca pode perguntar: “'+b[0]+'” Pense na sua resposta.'],()=>{botoes([['Ver uma resposta possível','',()=>{diz('eu','Quero ver uma resposta possível');bot(['“'+b[1]+'”'],final)}]]);log.scrollTop=log.scrollHeight})}],
-  ['Quero me aprofundar','',()=>{diz('eu','Quero me aprofundar');bot(['O <a href="livro/checklist-da-metodologia.pdf" download="Checklist da metodologia - Onde Submeter.pdf">Checklist da metodologia</a> é gratuito e mostra item por item o que não pode faltar.','O <a href="https://go.hotmart.com/N109204945P?dp=1" target="_blank" rel="noopener">Metodologia lado a lado</a> (R$ 19,90) compara os métodos em tabelas, com um capítulo para cada um.'],final)}],['Começar de novo','',zera,'ns']]);desce()}
-function zera(){clearTimeout(tm);R={};H=[];fimd=false;log.replaceChildren();guarda();comeca()}
-function comeca(){barra();desenha();pergunta('trabalho',['Oi! Vou fazer umas perguntas simples e, com as suas respostas, monto um rascunho da sua metodologia.'])}
-$('mform').onsubmit=e=>{e.preventDefault();const p=DE[at],s=$('mtx').value.trim();if(!s||!p)return;const l=ops(p,R),b=plano(s);
- if(/^(nao sei|sei la|nao entendi|me ajude|ajuda)$/.test(b)){$('mop').querySelector('.ns').click();return}
- const a=l.find(o=>plano(o[1])===b)||(b.length>3&&l.find(o=>plano(o[1]+' '+(o[2]||'')).includes(b)))||l.find(o=>{const w=plano(o[1]).split(' ').filter(x=>x.length>4);return w.length&&w.some(x=>b.split(' ').includes(x))});
- if(l.length&&!(p.livre&&!(a&&plano(a[1])===b))){if(a)responde(a[0],s);else{diz('eu',esc(s));bot(['Não consegui ligar isso a uma das respostas. Toque na mais parecida, e depois você ajusta no texto.'],opcoes)}return}
- responde(s.slice(0,400),s.slice(0,400))};
-$('mdoc').addEventListener('click',e=>{const m=e.target.closest('mark');if(m)muda(m.dataset.k)});
-$('mdoc').addEventListener('keydown',e=>{const m=e.target.closest('mark');if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();muda(m.dataset.k)}});
-const pinta=h=>h.replace(/<mark class="z"[^>]*>/g,'<span style="color:#C62828">').replace(/<mark class="n"[^>]*>/g,'<span>').replace(/<\/mark>/g,'</span>'),cru=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
-$('mcop').onclick=async e=>{const b=e.currentTarget,d=saida(),h=d.par.map(x=>`<p>${pinta(x)}</p>`).join('')+(d.refs.length?'<p><b>REFERÊNCIAS</b></p>'+d.refs.map(x=>`<p>${x}</p>`).join(''):''),t=d.par.map(cru).join('\n\n')+(d.refs.length?'\n\nREFERÊNCIAS\n\n'+d.refs.map(cru).join('\n\n'):'');let ok=true;
+function responde(v,t){const p=DE[at];R[at]=v;diz('eu',t);const f=p.fala?p.fala(v,R):'',k=proxima(R);barra();if(k)pergunta(k,[f]);else acaba([f])}
+function volta(){const f=fila(R).filter(k=>k in R),k=f[f.length-1];if(!k)return;delete R[k];barra();desenha();diz('eu','Quero voltar');pergunta(k)}
+function acaba(antes){at=null;const d=tabela(R);bot([...antes,'Descobrimos! A sua pesquisa combina com: <b>'+TIPOS[d.t].toLowerCase()+'</b>.','A tabela completa está '+(innerWidth>900?'ao lado':'aqui embaixo')+'. Leve para a sua orientação antes de decidir.'],()=>{desenha();final()})}
+function final(){const b=BANCA[tipo(R)];botoes([...(innerWidth<901?[['Ver a tabela','',()=>$('met2').scrollIntoView(rolar)]]:[]),
+  ['Treinar uma pergunta da banca','',()=>{diz('eu','Quero treinar uma pergunta da banca');bot(['A banca pode perguntar: “'+b[0]+'” Pense na sua resposta.'],()=>botoes([['Ver uma resposta possível','',()=>{diz('eu','Quero ver uma resposta possível');bot(['“'+b[1]+'”'],final)}]]))}],
+  ['Quero me aprofundar','',()=>{diz('eu','Quero me aprofundar');bot(['O <a href="livro/checklist-da-metodologia.pdf" download="Checklist da metodologia - Onde Submeter.pdf">Checklist da metodologia</a> é gratuito e mostra item por item o que não pode faltar.','O <a href="https://go.hotmart.com/N109204945P?dp=1" target="_blank" rel="noopener">Metodologia lado a lado</a> (R$ 19,90) compara os métodos em tabelas e mostra textos prontos.'],final)}],
+  ['Voltar','',volta,'ns'],['Começar de novo','',zera,'ns']])}
+function zera(){clearTimeout(tm);R={};H=[];log.replaceChildren();guarda();comeca()}
+function comeca(){barra();desenha();pergunta('fonte',['Oi! Respondendo a umas perguntas simples, você descobre qual metodologia combina com a sua pesquisa.'])}
+const cru=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent};
+$('mcop').onclick=async ev=>{const b=ev.currentTarget,d=tabela(R),cs='border:1px solid #1A1530;padding:6px 9px;vertical-align:top;text-align:left',h='<table style="border-collapse:collapse">'+d.linhas.map(([a,c,x])=>`<tr><th style="${cs};background:#E3DBFD">${a}</th><td style="${cs}"><b>${c}</b><br>${x}</td></tr>`).join('')+`</table><p><b>Outra possibilidade.</b> ${d.outro}</p><p><b>Para ler</b></p>`+d.refs.map(x=>`<p>${x}</p>`).join(''),t=d.linhas.map(([a,c,x])=>`${a}: ${c}. ${x}`).join('\n')+'\n\nOutra possibilidade. '+d.outro+'\n\nPara ler\n'+d.refs.map(cru).join('\n');let ok=true;
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})])}catch{const f=v=>{v.preventDefault();v.clipboardData.setData('text/html',h);v.clipboardData.setData('text/plain',t)};document.addEventListener('copy',f);try{ok=document.execCommand('copy')}catch{ok=false}document.removeEventListener('copy',f)}
- b.textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>b.textContent='Copiar o texto',1800)};
-$('mwd').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(word(saida()),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));a.download='Minha metodologia.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
-/* comeca so quando a pagina e aberta */
-let ja=false;const abre=()=>{if(ja||$('met').hidden)return;ja=true;let s=null;try{s=JSON.parse(localStorage.getItem('metodologia'))}catch{}
- if(s&&s.R&&Object.keys(s.R).length&&Array.isArray(s.H)){R=s.R;H=s.H.slice(-60);for(const[q,h]of H)balao(q==='eu'?'eu':'bo',h);fimd=!proxima(R);barra();desenha();const k=proxima(R);if(k){at=k;aj=false;bot(['Você parou aqui. '+val(DE[k].q,R)],opcoes)}else final()}else comeca()};
+ b.textContent=ok?'Copiada':'Não deu para copiar';setTimeout(()=>b.textContent='Copiar a tabela',1800)};
+$('mwd').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(word(tabela(R)),{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));a.download='Minha metodologia.docx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+/* a conversa comeca so quando a pagina e aberta */
+let ja=false;const abre=()=>{if(ja||$('met').hidden)return;ja=true;let s=null;try{s=JSON.parse(localStorage.getItem('metodologia2'))}catch{}
+ if(s&&s.R&&Object.keys(s.R).length&&Array.isArray(s.H)){R=s.R;H=s.H.slice(-60);for(const[q,h]of H)balao(q==='eu'?'eu':'bo',h);barra();desenha();const k=proxima(R);if(k)pergunta(k,['Você parou aqui.']);else final()}else comeca()};
 new MutationObserver(abre).observe($('met'),{attributes:true,attributeFilter:['hidden']});abre();
 })(typeof window==='undefined'?module.exports:window);
