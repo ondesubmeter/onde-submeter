@@ -131,6 +131,7 @@ const R = [
   [/(,\s*)(?:n[º°]|nº\.|no|num|núm|número|N)\.?\s*(?=\d)/, '$1n. ', 'erro', 'O número se abrevia “n.”, em minúscula.', 'artigo'],
   [/(,\s*)n(?:\.(?=\d)|\s?(?=\d))/, '$1n. ', 'erro', 'O número se escreve “n. 2”, com ponto e espaço.', 'artigo'],
   [/(,\s*)(?:v\.\s)?(\d{1,4})\s?\((\d{1,3})\)/, (m, a, v, n) => `${a}v. ${v}, n. ${n}`, 'erro', 'Volume e número vão separados: “v. 10, n. 2”.', 'artigo'],
+  [/([,.]\s*)(?:pp?|pgs?|págs?)\.?\s*(?=e-?\d{3,})/, '$1', 'erro', 'O código eletrônico do artigo entra sem “p.”: “v. 52, e03304, 2018”.'],
   [/([,.]\s*)(?:pp|pgs?|págs?|paginas?|páginas?|P)\.?\s*(?=\d)/, '$1p. ', 'erro', 'As páginas se indicam com “p.”.'],
   [/([,.]\s*)p(?:\.(?=\d)|\s?(?=\d))/, '$1p. ', 'erro', 'As páginas se escrevem “p. 10-20”, com ponto e espaço.'],
   [/(\bp\. \d+)\s?(?:\s[-–—]\s?|[–—]\s?|-\s|\sa\s|\saté\s)(\d+)/, '$1-$2', 'erro', 'As páginas inicial e final se ligam por hífen, sem espaços: “p. 10-20”.'],
