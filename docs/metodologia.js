@@ -165,7 +165,7 @@ const diz=(q,h)=>{if(!h)return;H.push([q,h]);balao(q,h,1)};
 function desenha(){const fim=!proxima(R);$('mvaz').hidden=fim;$('mdoc').hidden=$('mbs').hidden=$('mtit').hidden=!fim;if(!fim)return;const d=tabela(R);
  $('mdoc').innerHTML='<table>'+d.linhas.map(([a,b,x])=>`<tr><th scope="row">${a}</th><td><b>${b}</b>${x}</td></tr>`).join('')+`</table><p><b>Outra possibilidade.</b> ${d.outro}</p><h3>Para ler</h3>`+d.refs.map(h=>`<p class="rf">${h}</p>`).join('');$('mdoc').scrollTop=0}
 function barra(){const f=fila(R),ok=f.filter(k=>k in R).length,tt=tipo(R)?f.length:7;$('mbar').innerHTML='<i></i>'.repeat(tt);[...$('mbar').children].forEach((x,i)=>x.className=i<ok?'f':'');$('mbar').setAttribute('aria-label',`${ok} de ${tt} perguntas respondidas`)}
-function botoes(l){$('mop').replaceChildren(...l.map(([t,s,f,c])=>{const b=document.createElement('button');b.type='button';if(c)b.className=c;b.innerHTML=s?`${t}<small>${s}</small>`:t;b.onclick=f;return b}));log.scrollTop=log.scrollHeight}
+function botoes(l){$('mop').replaceChildren(...l.map(([t,s,f,c])=>{const b=document.createElement('button');b.type='button';if(c)b.className=c;b.innerHTML=s?`${t}<small>${s}</small>`:t;b.onclick=f;return b}));const p=$('mop').querySelector('.ns');if(p&&p.previousSibling){const q=document.createElement('i');q.className='qb';p.before(q)}log.scrollTop=log.scrollHeight}
 function opcoes(){const p=DE[at],O=ops(p,R),fim=[];
  if(!aj)fim.push(['Não sei, me ajude','',()=>{aj=true;diz('eu','Não sei');bot([val(p.ajuda,R)],opcoes)},'ns']);
  if(fila(R).some(k=>k in R))fim.push(['Voltar','',volta,'ns']);
