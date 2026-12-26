@@ -39,4 +39,6 @@ $('vex').onclick=()=>{cx.innerHTML='Freire, Paulo. <b>Pedagogia do oprimido</b>.
 $('vtodas').onclick=e=>copiar(e.currentTarget,V.lista(vs).ordem.map(k=>vs[k].corrigida));
 $('vls').addEventListener('click',e=>{const b=e.target.closest('.cp');if(b)copiar(b,[vs[b.closest('.r').dataset.k].corrigida])});
 $('vls').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;const a=s.closest('.r'),k=+a.dataset.k;vs[k]=V.verificar(refs[k],s.value);a.outerHTML=cartao(vs[k],k);resumo();document.querySelector(`.r[data-k="${k}"] select`).focus()});
+$('vsaiba').onclick=()=>$('vjan').showModal();$('vfecha').onclick=()=>$('vjan').close();
+$('vjan').onclick=e=>{if(e.target===$('vjan')){const r=$('vjan').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('vjan').close()}};
 })();
