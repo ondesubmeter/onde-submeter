@@ -17,21 +17,20 @@ cx.addEventListener('paste',e=>{const h=e.clipboardData.getData('text/html'),t=e
   if(/\n/.test(t)===false&&t)d=d.map(x=>x.c==='\n'?{...x,c:' '}:x);else{const p2=new DOMParser().parseFromString(h.replace(/\r?\n/g,' '),'text/html');d=ler(p2.body)}}else d=V.doc(t.replace(/\r/g,''));
  while(d.length&&/\s/.test(d[d.length-1].c))d.pop();while(d.length&&/\s/.test(d[0].c))d.shift();document.execCommand('insertHTML',false,html(d))});
 let refs=[],vs=[];
-const nome=r=>r.erros?(r.erros===1?'1 erro':r.erros+' erros'):r.avisos?'Para conferir':'Nada a corrigir';
-const cla=r=>r.erros?'erro':r.avisos?'ver':'certa';
-function cartao(r,k){const falta=r.problemas.some(p=>/^(Falta|A norma pede|A norma não aceita|O ano aparece|Não encontrei|A referência começa|O tipo de trabalho)/.test(p.m));
- return `<article class="r ${cla(r)}" data-k="${k}"><header><b>${k+1}. ${nome(r)}</b><label>Tipo: <select aria-label="Tipo da referência ${k+1}">${Object.entries(V.TIPOS).map(([a,b])=>`<option value="${a}"${a===r.tipo?' selected':''}>${b}</option>`).join('')}</select></label></header><div class="c"><p class="or">${html(r.original)}</p>`+
- (r.problemas.length?`<ul>${r.problemas.map(p=>`<li>${p.g==='erro'?'':p.g==='aviso'?'<b>Confira:</b> ':'<b>Dica:</b> '}${esc(p.m)}${p.trecho?`<q>${esc(p.trecho)}</q>`:''}</li>`).join('')}</ul>`:'')+
- (r.problemas.length||r.destaque&&!r.original.some(x=>x.b||x.i)?`<div class="co"><strong class="k">${falta?'Versão corrigida, com partes para você completar':'Versão corrigida'}</strong><p>${html(r.corrigida)}</p><button type="button" class="cp">Copiar</button></div>`:'')+'</div></article>'}
+/* o que continua faltando depois da correcao: so quem escreveu a referencia sabe completar */
+const resta=r=>r.resta||(r.resta=V.verificar(r.corrigida,r.tipo).problemas.filter(p=>p.g!=='dica'));
+const falta=r=>resta(r).some(p=>p.g==='erro');
+const igual=r=>html(r.original)===html(r.corrigida);
+function cartao(r,k){const l=resta(r),f=falta(r),t=f?'Falta completar':igual(r)?'Já estava certa':'Corrigida';
+ return `<article class="r ${f?'ver':'certa'}" data-k="${k}"><header><b>${k+1}. ${t}</b><label>Tipo: <select aria-label="Tipo da referência ${k+1}">${Object.entries(V.TIPOS).map(([a,b])=>`<option value="${a}"${a===r.tipo?' selected':''}>${b}</option>`).join('')}</select></label></header><div class="c"><p>${html(r.corrigida)}</p>`+
+ (l.length?`<details><summary>${f?'Ver o que falta':'Ver o que conferir'}</summary><ul>${l.map(p=>`<li>${esc(p.m)}</li>`).join('')}</ul></details>`:'')+'<button type="button" class="cp">Copiar</button></div></article>'}
 async function copiar(bt,ds){const h=ds.map(d=>'<p>'+html(d)+'</p>').join(''),t=ds.map(V.txt).join('\n\n');let ok=true;
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})])}catch(e){
   const f=ev=>{ev.preventDefault();ev.clipboardData.setData('text/html',h);ev.clipboardData.setData('text/plain',t)};document.addEventListener('copy',f);try{ok=document.execCommand('copy')}catch(_){ok=false}document.removeEventListener('copy',f)}
  const a=bt.dataset.a||(bt.dataset.a=bt.textContent);bt.textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>bt.textContent=a,1800)}
-function resumo(){const c=vs.filter(r=>cla(r)==='certa').length,e=vs.filter(r=>r.erros).length,v=vs.length-c-e,l=V.lista(vs),p=[];
- if(e)p.push(e===1?'1 com erro':e+' com erros');if(v)p.push(v+' para conferir');if(c)p.push(c===1?'1 certa':c+' certas');
- $('vsum').textContent=(vs.length===1?'1 referência: ':vs.length+' referências: ')+p.join(', ').replace(/, ([^,]*)$/,' e $1');
- const g=l.avisos.slice();if(!refs.some(d=>d.some(x=>x.b||x.i)))g.push({g:'aviso',m:'O texto veio sem negrito, então não deu para conferir o destaque. Na versão corrigida, o título certo já está em negrito.'});
- $('vger').innerHTML=g.map(x=>`<li>${esc(x.m)}</li>`).join('');$('vger').hidden=!g.length;$('vtodas').hidden=vs.length<2;return l}
+function resumo(){const f=vs.filter(falta).length,n=vs.length;
+ $('vsum').textContent=n===1?(f?'1 referência para completar':igual(vs[0])?'1 referência certa':'1 referência corrigida'):f===n?n+' referências para completar':(n-f)+(n-f===1?' referência pronta':' referências prontas')+(f?' e '+f+' para completar':'');
+ $('vtodas').hidden=n<2}
 function verificar(){refs=V.separar(ler(cx)).filter(d=>V.txt(d).trim().length>7).slice(0,300);$('vav').textContent='';
  if(!refs.length){$('vres').hidden=true;$('vav').textContent='Cole pelo menos uma referência para verificar.';cx.focus();return}
  vs=refs.map(d=>V.verificar(d));resumo();$('vls').innerHTML=vs.map(cartao).join('');$('vres').hidden=false;const p=$('abnt2');p.scrollTop=0;if(innerWidth<901)p.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
