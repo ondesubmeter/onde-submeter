@@ -24,7 +24,7 @@ const igual=r=>html(r.original)===html(r.corrigida);
 function cartao(r,k){const l=resta(r),f=falta(r),t=f?'Falta completar':igual(r)?'Já estava certa':'Corrigida';
  return `<article class="r ${f?'ver':'certa'}" data-k="${k}"><header><b>${k+1}. ${t}</b><label>Tipo: <select aria-label="Tipo da referência ${k+1}">${Object.entries(V.TIPOS).map(([a,b])=>`<option value="${a}"${a===r.tipo?' selected':''}>${b}</option>`).join('')}</select></label></header><div class="c"><p>${html(r.corrigida)}</p>`+
  (l.length?`<details><summary>${f?'Ver o que falta':'Ver o que conferir'}</summary><ul>${l.map(p=>`<li>${esc(p.m)}</li>`).join('')}</ul></details>`:'')+'<button type="button" class="cp">Copiar</button></div></article>'}
-async function copiar(bt,ds){const h=ds.map(d=>'<p>'+html(d)+'</p>').join(''),t=ds.map(V.txt).join('\n\n');let ok=true;
+async function copiar(bt,ds){bt=bt.querySelector('span')||bt;const h=ds.map(d=>'<p>'+html(d)+'</p>').join(''),t=ds.map(V.txt).join('\n\n');let ok=true;
  try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h],{type:'text/html'}),'text/plain':new Blob([t],{type:'text/plain'})})])}catch(e){
   const f=ev=>{ev.preventDefault();ev.clipboardData.setData('text/html',h);ev.clipboardData.setData('text/plain',t)};document.addEventListener('copy',f);try{ok=document.execCommand('copy')}catch(_){ok=false}document.removeEventListener('copy',f)}
  const a=bt.dataset.a||(bt.dataset.a=bt.textContent);bt.textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>bt.textContent=a,1800)}
