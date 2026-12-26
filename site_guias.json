@@ -1,5 +1,15 @@
 [
  {
+  "id": "metodologia",
+  "nome": "Metodologia lado a lado",
+  "linha": "Como escolher, justificar e defender",
+  "para": "Para quem está escrevendo a metodologia.",
+  "tabelas": 103,
+  "paginas": 139,
+  "preco": "19,90",
+  "link": "https://go.hotmart.com/N109204945P?dp=1"
+ },
+ {
   "id": "artigo",
   "nome": "Guia do artigo",
   "linha": "Da ideia à revista",
