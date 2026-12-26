@@ -95,6 +95,10 @@ def ficha(c):
     )
 
 
+NOTA_GUIAS = ("<p>Algumas dicas aparecem em mais de um guia, então escolha o da sua etapa. A venda dos guias é feita pela Hotmart, "
+              "com 7 dias para pedir reembolso. O livro “Agora eu faço” e as chamadas do site são gratuitos.</p>")
+
+
 def guias():
     """Livros em PDF (site_guias.json). So aparecem quando todos tem o link da Hotmart."""
     lista = json.loads((RAIZ / "site_guias.json").read_text(encoding="utf-8"))
@@ -105,10 +109,7 @@ def guias():
         f'<p>{g["linha"]}<br>{g["dicas"]} dicas, {g["paginas"]} páginas</p><div><b>R$ {g["preco"]}</b>'
         f'<a class="bt" href="{html.escape(g["link"] or "#guias")}" target="_blank" rel="noopener" aria-label="Ver o {g["nome"]} na Hotmart">Ver</a></div></li>'
         for g in lista)
-    return (
-        '<section id="guias" aria-label="Guias ilustrados"><div><h2>Guias ilustrados</h2><p>Livros em PDF para cada etapa da pesquisa em Humanas.</p></div>'
-        f"<ul>{cartoes}</ul><p>Algumas dicas aparecem em mais de um guia, então escolha o da sua etapa. A venda é feita pela Hotmart, com 7 dias para pedir reembolso. As chamadas do site continuam gratuitas.</p></section>"
-    )
+    return cartoes
 
 
 def main():
@@ -119,7 +120,9 @@ def main():
     vitrine = guias()
     pagina = (RAIZ / MODELO).read_text(encoding="utf-8")
     for marca, valor in (("areas", areas), ("lista", fichas), ("data", hoje.strftime("%d/%m/%Y")),
-                         ("guias", vitrine), ("classe", "" if vitrine else " sem-guias")):
+                         ("guias", vitrine),
+                         ("guias_linha", "Um gratuito e quatro guias para cada etapa da pesquisa em Humanas." if vitrine else "Para baixar agora, sem cadastro."),
+                         ("guias_nota", NOTA_GUIAS if vitrine else ""), ("classe", "" if vitrine else " sem-guias")):
         pagina = pagina.replace("{{%s}}" % marca, valor)
     (SAIDA / "fontes").mkdir(parents=True, exist_ok=True)
     for fonte in (RAIZ / "fontes").iterdir():
