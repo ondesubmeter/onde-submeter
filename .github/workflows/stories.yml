@@ -7,6 +7,9 @@ on:
     - cron: "23 11 * * *"
     # 31/12, as 18h: story de Ano Novo (stories/avisos/2026-12-31-ano-novo).
     - cron: "41 20 31 12 *"
+    # Quartas, as 20h: "Onde isso entra no Lattes?". Na quinta, nova tentativa se nao saiu.
+    - cron: "41 22 * * 3"
+    - cron: "41 22 * * 4"
   # O botao "Run workflow" so testa (nada e publicado), a menos que se escolha "publicar".
   workflow_dispatch:
     inputs:
@@ -25,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HORA: ${{ github.event.schedule == '41 20 31 12 *' && '18' || '9' }}
+  HORA: ${{ github.event.schedule == '41 20 31 12 *' && '18' || startsWith(github.event.schedule, '41 22') && '20' || '9' }}
 
 jobs:
   stories:
