@@ -1,40 +1,46 @@
-"""Paginas fixas do site: Sobre, Fale conosco, Artigos, mapa do site e robots.txt.
+"""Paginas fixas do site: Sobre, Fale conosco, Privacidade, Artigos, mapa do site e robots.txt.
 
 gerar_site.py chama paginas() e grava tudo em docs/. Artigo novo: acrescente em ARTIGOS,
-com a ilustracao (1200 px de largura, .webp) em docs/artigos/img/, e atualize a data.
+com a ilustracao (1200 px de largura, .webp) em docs/artigos/img/, e o assunto em TEMA.
 """
+import hashlib
 import html
 import json
 import re
 
 URL = "https://ondesubmeter.com.br/"
-MAIL = "ondesubmeter@gmail.com"
 MESES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 
-LOGO = ('<svg viewBox="0 0 100 130" aria-hidden="true"><path d="M50 127C40 105 5 84 5 49A45 45 0 0 1 95 49C95 84 60 105 50 127Z" fill="#B8A6F5"/>'
-        '<path d="M31 21H56L70 35V76H31Z" fill="#1A1530"/><path d="M56 21V35H70Z" fill="#FF7A45"/>'
-        '<path d="M39 47H62M39 56H62M39 65H53" stroke="#B8A6F5" stroke-width="4"/></svg>')
-
 CSS = """
-@font-face{font-family:'Young Serif';font-display:swap;src:url(/fontes/young-serif-latin-400-normal.woff2)}
-@font-face{font-family:'Instrument Sans';font-display:swap;font-weight:400;src:url(/fontes/instrument-sans-latin-400-normal.woff2)}
-@font-face{font-family:'Instrument Sans';font-display:swap;font-weight:600;src:url(/fontes/instrument-sans-latin-600-normal.woff2)}
-:root{color-scheme:light dark;--ink:light-dark(#1A1530,#F3EFFF);--papel:light-dark(#FCFBFF,#2E2650);--linha:light-dark(#1A1530,#B8A6F5);--claro:light-dark(#E3DBFD,#3A3163)}*{box-sizing:border-box}
-body{margin:0;background:light-dark(#B8A6F5,#1A1530);color:var(--ink);font:18px/1.65 'Instrument Sans',system-ui,sans-serif;padding:26px 16px 48px}
-.capa{max-width:920px;margin:auto;background:#1A1530;border-radius:18px;padding:16px 18px 18px;box-shadow:12px 14px 0 light-dark(#8A70DE,#0E0A1E)}
-header{display:flex;flex-wrap:wrap;align-items:center;gap:2px 22px;margin:0 4px 12px}header a{color:#fff;text-decoration:none;font-size:15px;line-height:40px}header a:hover,header [aria-current]{text-decoration:underline #FF7A45 3px;text-underline-offset:7px}
-header .m{font:400 21px/40px 'Young Serif',serif;display:flex;align-items:center;gap:10px;margin-right:auto}header .m:hover{text-decoration:none}header svg{width:26px}
-main{background:var(--papel);border-radius:8px;padding:clamp(22px,6vw,56px)}main>*{max-width:66ch}main>.l,main>figure,main>ul.c{max-width:none}
-h1,h2,h3{font-family:'Young Serif',serif;font-weight:400;line-height:1.18;margin:0;text-wrap:balance}h1{font-size:clamp(32px,6vw,46px)}h2{font-size:26px;margin:38px 0 10px}h3{font-size:20px}p{margin:0 0 16px}
-main a{color:inherit;text-underline-offset:3px;overflow-wrap:anywhere}:focus-visible{outline:3px solid #FF7A45;outline-offset:3px}
-.d{font-size:15px;opacity:.8;margin:12px 0 22px}.ld{font-size:20px;line-height:1.5;margin-top:14px}figure{margin:0 0 26px}figure img{display:block;width:100%;height:auto;border:3px solid var(--linha);border-radius:12px}
-main ul:not(.c),main ol{padding-left:22px;margin:0 0 16px}main li{margin-bottom:6px}
-.ex{background:var(--claro);border:3px solid var(--linha);border-radius:12px;padding:18px 22px;margin:0 0 18px}.ex>:last-child{margin:0}.ex b{display:block}
-.t{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}th,td{text-align:left;vertical-align:top;border:2px solid var(--linha);padding:10px 12px}th{background:var(--claro)}
-.bt{display:inline-block;background:#FF7A45;color:#1A1530!important;border:3px solid #1A1530;border-radius:10px;font-weight:600;text-decoration:none;padding:9px 20px;margin:0 8px 10px 0}.bt:hover{background:#FFC15E}
-.f{font-size:15px;line-height:1.5}ul.c{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}ul.c li{margin:0}ul.c a{display:block;height:100%;text-decoration:none;border:3px solid var(--linha);border-radius:14px;overflow:hidden;background:var(--claro)}ul.c a:hover h2{text-decoration:underline #FF7A45 3px;text-underline-offset:5px}ul.c img{display:block;width:100%;height:auto;border-bottom:3px solid var(--linha)}ul.c div{padding:16px 18px 18px}ul.c :is(h2,h3){font-size:21px;margin:0 0 6px}ul.c p{font-size:16px;line-height:1.45;margin:0}
-footer{color:#fff;font-size:15px;padding:14px 4px 0;display:flex;flex-wrap:wrap;gap:4px 20px}footer a{color:#fff;line-height:32px}
-@media(max-width:560px){header{gap:0 18px}header .m{flex-basis:100%}body{font-size:17px}table,tbody,tr,td,tr>th:first-child{display:block}table{font-size:16px}tr:first-child{display:none}tr{border:2px solid var(--linha);border-radius:10px;margin:0 0 12px;overflow:hidden}th,td{border:0;padding:8px 14px}tr>:first-child{background:var(--claro);font-weight:600}td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600}.ex{padding:16px}}
+@view-transition{navigation:auto}
+#a1,#a2{flex:1;min-height:0;overflow:auto;font-size:17px;line-height:1.55;outline-offset:-3px}#a1{padding:0 8px 20px 0}#a2{padding:26px 30px 16px 46px}
+.qd h1{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:32px}.qd h2{font-size:24px;margin:28px 0 8px;text-wrap:balance}#a1>:is(h1,h2):first-child,#a2>h2:first-child{font-size:32px;margin:0 0 6px}.qd p{margin:0 0 14px}.n{font-weight:600}.pq{font-size:15px}
+.gd{list-style:none;margin:0;padding:0 0 4px;display:grid;grid-template-columns:1fr 1fr;gap:14px}.gd a{display:block;height:100%;color:inherit;text-decoration:none;border:3px solid var(--linha);border-radius:10px;overflow:hidden;background:var(--claro)}.gd a[aria-current]{background:#FFC15E;color:#1A1530}.gd a:hover span{text-decoration:underline #FF7A45 3px;text-underline-offset:4px}.gd img{display:block;width:100%;height:62px;object-fit:cover;border-bottom:3px solid var(--linha)}.gd span{display:block;padding:8px 11px 11px;font:400 16.5px/1.18 'Young Serif',serif}
+.tp2{background:var(--claro);margin:-26px -30px 18px -46px;padding:18px 26px 16px 46px;border-radius:0 8px 0 0}.tp2 p{font-size:14px;margin:6px 0 0}.tp2 :is(h1,h2){font-size:31px;line-height:1.12;margin:0}
+.cp{display:block;width:100%;height:auto;border:3px solid var(--linha);border-radius:10px;margin:0 0 16px}
+.qd .ld{font-size:19px;line-height:1.42;font-weight:600;background:var(--claro);padding:16px 18px}.qd :is(#a1,#a2) ul:not(.gd){padding-left:20px;margin:0 0 14px}.qd li{margin-bottom:6px}.gd li{margin:0!important}
+.qd :is(#a1,#a2) a:not(.bt){text-underline-offset:3px;overflow-wrap:anywhere}.qd .bt{min-height:44px;padding:7px 18px;margin:2px 8px 8px 0}.qd .bt:hover{background:#FFC15E}
+.ex{background:var(--claro);border:2px solid var(--linha);border-radius:8px;padding:14px 16px;margin:0 0 16px}.ex b{display:block}.ex>:last-child{margin:0}
+.qd .t{overflow:auto;margin:0 0 16px}.qd table{border-collapse:collapse;font-size:15px;line-height:1.4;width:100%}.qd td,.qd th{border:2px solid var(--linha);padding:7px 9px;text-align:left;vertical-align:top}.qd th{background:var(--claro)}.f{font-size:14.5px;line-height:1.5}
+.pp{display:flex;justify-content:space-between;gap:10px;border-top:2px solid light-dark(#CFC6EE,#4B4078);margin:0 30px 8px 46px;font-size:15px;line-height:44px}.pp a{text-decoration:none}.pp a:hover{text-decoration:underline;text-underline-offset:3px}.pp .x{opacity:.4}
+.vb{display:none}.qd #menu{padding-bottom:12px}nav.pp{padding:0;flex-wrap:nowrap}.qd h1+.ld{margin-top:14px}.fixa #abas button{height:96px}.qd #rodape{margin-top:0!important}.qd dl{margin-top:8px}.qd dl a{font-size:15px;overflow-wrap:normal!important}.qd .us{list-style:none;padding:0!important;margin-top:16px!important}
+@media(max-width:900px){#a1,#a2{overflow:visible}#a1{padding:0 0 22px}.qd #esq.pg{max-height:none!important}.pp{margin:0 18px 6px 38px}.lista #dir{display:none}.lista .gd a[aria-current]{background:var(--claro);color:inherit}.fixa #abas button{height:46px}.lista #esq{border-radius:0 0 8px 8px}.vb{display:inline-block;font-weight:600;font-size:15px;line-height:40px;margin:-10px 0 6px}.tp2{border-radius:0}.gd img{height:92px}}
+@media(max-width:560px){#a2{padding:22px 18px 16px 38px}.tp2{margin:-22px -18px 16px -38px;padding:16px 18px 14px 38px}.tp2 :is(h1,h2){font-size:28px}.gd{gap:12px}.gd img{height:76px}.gd span{font-size:15.5px;padding:8px 9px 10px}.qd table,.qd tbody,.qd tr,.qd :is(td,th){display:block}.qd tr:first-child{display:none}.qd tr{border:2px solid var(--linha);border-radius:8px;margin:0 0 10px;overflow:hidden}.qd td,.qd th{border:0}.qd tr>:first-child{background:var(--claro);font-weight:600}.qd td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600}}
+"""
+
+TEMAS = {"Publicar": "#E3DBFD", "Escrever": "#DDBDF2", "Seleção": "#CBA9EE", "Orientar": "#A48BEC", "Banca": "#FFC15E"}
+TEMA = {"como-ler-uma-chamada-de-artigos": "Publicar", "dossie-chamada-geral-ou-fluxo-continuo": "Publicar",
+        "qualis-ainda-serve": "Publicar", "citacao-direta-parafrase-e-apud": "Escrever",
+        "como-classificar-a-pesquisa-na-metodologia": "Escrever", "entrevista-da-selecao-de-mestrado": "Seleção",
+        "como-escolher-quem-vai-orientar": "Orientar", "qualificacao-para-que-serve": "Banca"}
+
+# As abas filtram as capas; no artigo aberto pelo celular, levam a lista ja filtrada.
+JS = """
+const A=[...document.querySelectorAll('#abas button')],G=[...document.querySelectorAll('.gd li')],L=document.body.classList.contains('lista');
+const por=t=>{for(const b of A)b.setAttribute('aria-pressed',b.dataset.t===t);for(const l of G)l.hidden=!!t&&l.dataset.t!==t;const n=G.filter(l=>!l.hidden).length;document.querySelector('.n').textContent=n+(n>1?' textos':' texto')+' para ler'};
+for(const b of A)b.onclick=()=>{if(L||innerWidth>900)por(b.dataset.t);else location.href='/artigos/#'+encodeURIComponent(b.dataset.t)};
+const v=()=>{const h=decodeURIComponent(location.hash.slice(1));if(L&&A.some(b=>b.dataset.t===h))por(h)};v();addEventListener('hashchange',v);
+const c=document.querySelector('.gd [aria-current]'),q=document.getElementById('a1');if(c&&innerWidth>900)q.scrollTop=c.offsetTop+c.offsetHeight-q.offsetTop-q.clientHeight+20;
 """
 
 # (endereco, titulo, resumo, ilustracao, texto alternativo, texto)
@@ -134,27 +140,36 @@ ARTIGOS = [
 DATA = "2026-12-28"
 
 SOBRE = """<h1>Sobre o Onde Submeter</h1>
-<p class="ld">O Onde Submeter é um projeto independente que reúne chamadas abertas de revistas acadêmicas de Humanas em um só lugar, com prazo, exigência de titulação e link.</p>
-<h2>Por que ele existe</h2><p>As chamadas ficam espalhadas pelos sites dos periódicos, e muita gente só descobre uma depois que o prazo passou. Aqui, cada uma vira uma ficha que pode ser filtrada por área, Qualis e data. O projeto é feito de pesquisadores para pesquisadores, e consultar as chamadas é gratuito, sem cadastro.</p>
-<h2>Como as chamadas são escolhidas</h2><p>Procuramos revistas acadêmicas que aceitem trabalhos de Humanas e buscamos o prazo e as condições nas páginas delas. Quando um dado não aparece, a ficha avisa. E cada ficha leva você à página da revista. As chamadas vencidas saem da lista todos os dias.</p><p>Não recebemos pagamento das revistas para divulgar uma chamada, nem participamos da avaliação dos artigos. As datas podem mudar depois da publicação, então confira a página da revista antes de enviar.</p>
-<h2>O que mais você encontra</h2><ul><li><a href="/artigos/">Artigos</a> sobre publicação, escrita e vida na pós-graduação.</li><li>Um <a href="/#abnt">verificador de referências</a> pelas regras da ABNT e uma ferramenta para <a href="/#metodologia">descobrir a metodologia da pesquisa</a>.</li><li>Oito <a href="/#guias">livros gratuitos</a> em PDF.</li><li>Dicas e avisos de prazo no Instagram, em <a href="https://www.instagram.com/ondesubmeter/">@ondesubmeter</a>.</li></ul>
-<h2>Como o projeto se mantém</h2><p>Vendemos cinco guias ilustrados, pela Hotmart, e o site pode exibir anúncios do Google. Nenhum dos dois influencia as chamadas divulgadas. A página de <a href="/privacidade.html">privacidade</a> explica como funcionam os cookies dos anúncios.</p>
-<h2>Erros e correções</h2><p>Se você encontrar um prazo errado, um link quebrado ou uma informação desatualizada, escreva para nós. A correção é feita na própria ficha.</p>
-<p><a class="bt" href="/contato.html">Fale conosco</a><a class="bt" href="/">Ver as chamadas</a></p>"""
+<p class="ld">De pesquisadores para pesquisadores, o Onde Submeter é um projeto independente que reúne chamadas abertas de revistas acadêmicas de Humanas em um só lugar.</p>
+<h2>Por que ele existe</h2><p>As chamadas ficam espalhadas pelos sites dos periódicos, e é fácil perder um prazo. Aqui, cada uma vira uma ficha com a data de envio e o link da revista. Consultar é gratuito e não pede cadastro.</p>
+<h2>Como as chamadas são escolhidas</h2><p>Procuramos revistas que aceitem trabalhos de Humanas e buscamos o prazo e as condições nas páginas delas. Quando um dado não aparece, a ficha avisa. As chamadas vencidas saem da lista todos os dias.</p><p>Não recebemos pagamento das revistas para divulgar uma chamada, nem participamos da avaliação dos artigos. As datas podem mudar, então confira a página da revista antes de enviar.</p>
+{{vira}}<h2>Fale conosco</h2>
+<dl><dt>E-mail</dt><dd><a href="mailto:ondesubmeter@gmail.com">ondesubmeter@gmail.com</a></dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/ondesubmeter/">@ondesubmeter</a></dd></dl>
+<h2>Quer divulgar uma chamada?</h2><p>É gratuito. Mande o link da chamada, o prazo de envio e a titulação exigida.</p><p><a class="bt" href="mailto:ondesubmeter@gmail.com?subject=Divulgar%20uma%20chamada">Enviar uma chamada</a><a class="bt" href="mailto:ondesubmeter@gmail.com?subject=Corre%C3%A7%C3%A3o%20no%20site">Avisar de um erro</a></p>
+<h2>Comprou um guia?</h2><p>O pagamento, a entrega e o reembolso são feitos pela Hotmart, com prazo de 7 dias para desistir da compra. Para dúvidas sobre o conteúdo do guia, escreva para nós.</p>
+<h2>Como o projeto se mantém</h2><p>Vendemos cinco <a href="/#guias">guias ilustrados</a>, e o site pode exibir anúncios do Google. Nenhum dos dois influencia as chamadas divulgadas.</p><p class="pq">Usamos o seu e-mail apenas para responder à mensagem. Veja a página de <a href="/privacidade.html">privacidade</a>.</p>"""
+
+AJUDA = """<h1>Antes de enviar seu artigo</h1><dl><dt>Normas</dt><dd>Leia as regras da revista antes de preparar o arquivo.</dd><dt>Prazo</dt><dd>Confira a data na página da revista, porque ela pode mudar.</dd><dt>Qualis</dt><dd>“Confirmar” indica que a informação não foi encontrada na revista.</dd><dt>Taxa</dt><dd>Algumas revistas cobram para publicar. Isso também está nas normas.</dd></dl>
+{{vira}}<h2>Os botões das fichas</h2><ul class="us"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zM12 6v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>Revista</b>Abre a chamada no site da revista.</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l7 3 3 8zM21 3 10 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>Enviar</b>Manda a chamada para outra pessoa.</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 22h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>Lembrar</b>Cria um aviso no Google Agenda, 7 dias antes.</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>Salvar</b>Guarda a ficha neste aparelho.</div></li></ul>"""
 
 CONTATO = """<h1>Fale conosco</h1>
 <p class="ld">Escreva para <a href="mailto:ondesubmeter@gmail.com">ondesubmeter@gmail.com</a> ou mande mensagem no Instagram, em <a href="https://www.instagram.com/ondesubmeter/">@ondesubmeter</a>.</p>
 <h2>Quer divulgar uma chamada?</h2><p>A divulgação é gratuita. Mande o link da chamada na página da revista, o prazo de envio e a titulação exigida. Se houver ementa, inclua também. O site divulga só chamadas de Humanas ou abertas a elas.</p><p><a class="bt" href="mailto:ondesubmeter@gmail.com?subject=Divulgar%20uma%20chamada">Enviar uma chamada</a></p>
 <h2>Encontrou um erro?</h2><p>Diga o nome da revista e o que está errado, com o link em que você viu a informação certa. O mesmo vale para os livros e os artigos do site: conte em que página está o problema.</p><p><a class="bt" href="mailto:ondesubmeter@gmail.com?subject=Corre%C3%A7%C3%A3o%20no%20site">Avisar de um erro</a></p>
-<h2>Comprou um guia?</h2><p>O pagamento e a entrega são feitos pela Hotmart, que também cuida do reembolso, com prazo de 7 dias. Para dúvidas sobre o conteúdo do guia, fale conosco pelo e-mail.</p>
+{{vira}}<h2>Comprou um guia?</h2><p>O pagamento e a entrega são feitos pela Hotmart, que também cuida do reembolso, com prazo de 7 dias. Para dúvidas sobre o conteúdo do guia, fale conosco pelo e-mail.</p>
 <h2>O que não conseguimos fazer</h2><p>Não representamos as revistas. Dúvidas sobre o andamento de uma submissão, aceite ou parecer devem ir à equipe editorial de cada uma, pelo contato que aparece no site dela. Também não avaliamos nem corrigimos artigos.</p>
 <h2>Seus dados</h2><p>Usamos o seu e-mail apenas para responder à mensagem. Os detalhes estão na página de <a href="/privacidade.html">privacidade</a>.</p>"""
 
 
-def _menu(atual):
-    itens = (("/", "Chamadas"), ("/artigos/", "Artigos"), ("/sobre.html", "Sobre"), ("/contato.html", "Fale conosco"))
-    aqui = ' aria-current="page"'
-    return "".join(f'<a href="{e}"{aqui if e == atual else ""}>{n}</a>' for e, n in itens)
+PRIVACIDADE = """<h1>Privacidade</h1><p class="pq">Atualizada em 23/12/2026.</p>
+<p>O Onde Submeter divulga chamadas abertas de revistas acadêmicas. Para consultar o site, você não precisa criar conta nem informar seus dados.</p>
+<h2>O que fica no seu aparelho</h2><p>As fichas que você salva ficam guardadas no seu próprio navegador. Nós não recebemos essa lista. Para apagá-la, desmarque as fichas ou limpe os dados do site no navegador.</p>
+<h2>Anúncios e cookies</h2><p>O site usa o Google AdSense, serviço de anúncios do Google. O Google e outros fornecedores usam cookies para exibir anúncios com base em visitas anteriores a este e a outros sites. Eles também podem usar o endereço IP e identificadores do navegador para exibir os anúncios e medir seus resultados.</p>
+<p>Você pode desativar os anúncios personalizados nas <a href="https://adssettings.google.com/">configurações de anúncios do Google</a>. Para outros fornecedores, use a página <a href="https://www.aboutads.info/choices/">aboutads.info</a>. Também é possível bloquear ou apagar cookies no seu navegador.</p>
+<p>O Google explica <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">como usa os dados de sites parceiros</a>.</p>
+{{vira}}<h2>Hospedagem e outros sites</h2><p>O site fica hospedado no GitHub Pages, que pode registrar dados técnicos de acesso, como o endereço IP, por segurança. A <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">política do GitHub</a> trata desses registros.</p><p>Os botões das fichas levam a páginas de revistas e a serviços como Google Agenda, WhatsApp e Instagram. Cada um segue a própria política de privacidade.</p>
+<h2>Se você escrever para nós</h2><p>Usamos seu e-mail apenas para responder à mensagem. Você pode pedir acesso aos seus dados ou a exclusão deles, como prevê a Lei Geral de Proteção de Dados, pelo endereço <a href="mailto:ondesubmeter@gmail.com">ondesubmeter@gmail.com</a>.</p>
+<h2>Mudanças nesta página</h2><p>Quando algo mudar, atualizaremos o texto e a data no início desta página.</p>"""
 
 
 def _rotulos(texto):
@@ -169,9 +184,25 @@ def _rotulos(texto):
     return re.sub(r"<table>.*?</table>", tabela, texto, flags=re.S)
 
 
-def _pagina(caminho, titulo, resumo, corpo, atual, imagem="capa.png", dados=None):
+def _molde(modelo):
+    """Tira do modelo da pagina inicial o estilo e o menu, para as paginas ficarem iguais."""
+    antes = modelo[:modelo.index('<main id="chamadas">')]
+    estilo = "".join(re.findall(r"<style>(.*?)</style>", antes, re.S)) + re.search(r"<style>(\s*#menu\{.*?)</style>", modelo, re.S)[1]
+    estilo += re.search(r"#rodape\{.*?(?=@media)", modelo, re.S)[0].replace("var(--m)", "max(16px,calc(50vw - 600px))")
+    menu = re.search(r'<nav id="menu".*?</nav>', modelo, re.S)[0]
+    menu = menu.replace('href="#chamadas"', 'href="/"').replace('href="#"', 'href="/"').replace('href="#', 'href="/#')
+    return estilo.replace("url(fontes/", "url(/fontes/") + CSS, menu
+
+
+def _abas(itens):
+    return "".join(f'<button type="button" style="--c:{cor}" aria-pressed="{str(on).lower()}" {acao}>{nome}</button>' for nome, cor, on, acao in itens)
+
+
+def _pagina(molde, caminho, titulo, resumo, esq, dir_, abas, atual, classe="", imagem="capa.png", dados=None, pe=""):
     e = html.escape
     ld = f'\n<script type="application/ld+json">{json.dumps(dados, ensure_ascii=False)}</script>' if dados else ""
+    menu = molde[1].replace(f'href="{atual}"', f'href="{atual}" aria-current="page"')
+    script = f"<script>{JS}</script>" if atual == "/artigos/" else ""
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)} | Onde Submeter</title>
@@ -180,10 +211,22 @@ def _pagina(caminho, titulo, resumo, corpo, atual, imagem="capa.png", dados=None
 <meta property="og:type" content="{'article' if dados else 'website'}"><meta property="og:url" content="{URL}{caminho}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(resumo)}"><meta property="og:image" content="{URL}{imagem}"><meta name="twitter:card" content="summary_large_image">{ld}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7957388668655623"
      crossorigin="anonymous"></script>
-<style>{CSS}</style></head><body><div class="capa"><header><a class="m" href="/">{LOGO}Onde Submeter</a>{_menu(atual)}</header>
-<main>{_rotulos(corpo)}</main>
-<footer><a href="/">Chamadas abertas</a><a href="/artigos/">Artigos</a><a href="/sobre.html">Sobre</a><a href="/contato.html">Fale conosco</a><a href="/privacidade.html">Privacidade</a><a href="https://www.instagram.com/ondesubmeter/">Instagram</a></footer></div></body></html>
+<link rel="stylesheet" href="/quadro.css?v={hashlib.md5(molde[0].encode()).hexdigest()[:8]}"></head><body class="sem-anuncio qd {classe}">
+<main><div class="b" id="barra">{menu}</div><div class="b" id="fichario"><div id="capa"{' class="info"' if classe else ''}>
+<div class="pg" id="esq"><div id="a1" tabindex="0">{_rotulos(esq)}</div></div>
+<div class="pg" id="dir"><div id="a2" tabindex="0">{_rotulos(dir_)}</div>{pe}</div>
+<div id="aneis"></div><div id="abas" role="group" aria-label="Divisórias">{abas}</div></div></div></main>
+<footer id="rodape"><a href="/artigos/">Artigos</a><a href="/sobre.html">Sobre o projeto</a><a href="/contato.html">Fale conosco</a><a href="/ajuda.html">Ajuda</a><a href="/privacidade.html">Privacidade</a><a href="https://www.instagram.com/ondesubmeter/">Instagram</a></footer>{script}</body></html>
 """
+
+
+def _capas(atual=""):
+    return '<ul class="gd">' + "".join(
+        f'<li data-t="{TEMA[a[0]]}"><a href="/artigos/{a[0]}.html"{ATUAL if a[0] == atual else ""}><img src="/artigos/img/{a[3]}.webp" width="1200" height="570" alt=""><span>{a[1]}</span></a></li>'
+        for a in ARTIGOS) + "</ul>"
+
+
+ATUAL = ' aria-current="page"'
 
 
 def _cartao(a, nivel="h2"):
@@ -196,25 +239,44 @@ def cartoes(n=4):
     return "".join(_cartao(a, "h3") for a in ARTIGOS[:n])
 
 
-def paginas(saida, hoje):
+def paginas(saida, hoje, modelo):
     a, m, d = DATA.split("-")
     data = f"{int(d)} de {MESES[int(m) - 1]} de {a}"
-    feitas = {"": hoje.isoformat(), "sobre.html": DATA, "contato.html": DATA, "privacidade.html": DATA, "artigos/": DATA}
+    molde = _molde(modelo)
+    (saida / "quadro.css").write_text(molde[0], encoding="utf-8")
     (saida / "artigos").mkdir(exist_ok=True)
-    (saida / "sobre.html").write_text(_pagina("sobre.html", "Sobre o projeto", "Quem somos, como as chamadas são escolhidas e conferidas e como o Onde Submeter se mantém.", SOBRE, "/sobre.html"), encoding="utf-8")
-    (saida / "contato.html").write_text(_pagina("contato.html", "Fale conosco", "E-mail e Instagram do Onde Submeter, para divulgar uma chamada, avisar de um erro ou tirar dúvidas.", CONTATO, "/contato.html"), encoding="utf-8")
-    lista = "".join(_cartao(x) for x in ARTIGOS)
-    (saida / "artigos" / "index.html").write_text(_pagina("artigos/", "Artigos", "Textos sobre publicação de artigos, metodologia, seleção e orientação para quem pesquisa em Humanas.", f'<h1>Artigos</h1><p class="ld">Textos curtos sobre publicação, escrita e vida na pós-graduação, com exemplos para adaptar.</p><ul class="c">{lista}</ul>', "/artigos/"), encoding="utf-8")
-    for i, x in enumerate(ARTIGOS):
-        slug, titulo, resumo, img, alt, texto = x
-        outros = "".join(_cartao(ARTIGOS[(i + k) % len(ARTIGOS)], "h3") for k in (1, 2))
-        corpo = (f'<h1>{titulo}</h1><p class="d">Equipe do Onde Submeter, {data}</p>'
-                 f'<figure><img src="/artigos/img/{img}.webp" width="1200" height="570" alt="{alt}"></figure>{texto}'
-                 f'<h2>Leia também</h2><ul class="c">{outros}</ul>')
-        autor = {"@type": "Organization", "name": "Onde Submeter", "url": URL}
+    feitas = {"": hoje.isoformat(), "artigos/": DATA}
+
+    fixas = (("sobre.html", "Sobre", "Sobre o projeto", "Quem somos, como as chamadas são escolhidas e como o Onde Submeter se mantém.", SOBRE, "#E3DBFD"),
+             ("contato.html", "Contato", "Fale conosco", "E-mail e Instagram do Onde Submeter, para divulgar uma chamada, avisar de um erro ou tirar dúvidas.", CONTATO, "#DDBDF2"),
+             ("privacidade.html", "Privacidade", "Privacidade", "Quais dados o site Onde Submeter usa, como funcionam os cookies dos anúncios do Google e como desativar a personalização.", PRIVACIDADE, "#CBA9EE"),
+             ("ajuda.html", "Ajuda", "Antes de enviar seu artigo", "O que conferir antes do envio e para que serve cada botão das fichas do Onde Submeter.", AJUDA, "#FFC15E"))
+    for arq, _, titulo, resumo, texto, _ in fixas:
+        esq, dir_ = texto.split("{{vira}}")
+        abas = _abas((n, c, x == arq, f"onclick=\"location.href='/{x}'\"") for x, n, _, _, _, c in fixas)
+        (saida / arq).write_text(_pagina(molde, arq, titulo, resumo, esq, dir_, abas, "/sobre.html", "fixa"), encoding="utf-8")
+        feitas[arq] = DATA
+
+    abas = _abas([("Todos", "#FCFBFF", True, 'data-t=""')] + [(n, c, False, f'data-t="{n}"') for n, c in TEMAS.items()])
+    autor = {"@type": "Organization", "name": "Onde Submeter", "url": URL}
+    n = len(ARTIGOS)
+    for i, (slug, titulo, resumo, img, alt, texto) in enumerate(ARTIGOS):
+        figura = f'<img class="cp" src="/artigos/img/{img}.webp" width="1200" height="570" alt="{alt}">'
+
+        def lado(k, nome):
+            return f'<a href="/artigos/{ARTIGOS[k][0]}.html">{nome}</a>' if 0 <= k < n else f'<span class="x">{nome}</span>'
+        pe = f'<nav class="pp" aria-label="Outros artigos">{lado(i - 1, "← Anterior")}<span>{i + 1} de {n}</span>{lado(i + 1, "Próxima →")}</nav>'
+        volta = '<a class="vb" href="/artigos/">← Todos os artigos</a>'
+        cab = lambda h: f'<div class="tp2">{volta}<{h}>{titulo}</{h}><p>Equipe do Onde Submeter, {data}</p></div>'
+        if not i:
+            (saida / "artigos" / "index.html").write_text(_pagina(
+                molde, "artigos/", "Artigos", "Textos sobre publicação de artigos, metodologia, seleção e orientação para quem pesquisa em Humanas.",
+                f'<h1>Artigos</h1><p class="n">{n} textos para ler</p>{_capas(slug)}', cab("h2") + figura + texto, abas, "/artigos/", "lista", pe=pe), encoding="utf-8")
         dados = {"@context": "https://schema.org", "@type": "Article", "headline": titulo, "description": resumo, "image": f"{URL}artigos/img/{img}.webp",
                  "datePublished": DATA, "dateModified": DATA, "inLanguage": "pt-BR", "author": autor, "publisher": autor, "mainEntityOfPage": f"{URL}artigos/{slug}.html"}
-        (saida / "artigos" / f"{slug}.html").write_text(_pagina(f"artigos/{slug}.html", titulo, resumo, corpo, "/artigos/", f"artigos/img/{img}.webp", dados), encoding="utf-8")
+        (saida / "artigos" / f"{slug}.html").write_text(_pagina(
+            molde, f"artigos/{slug}.html", titulo, resumo, f'<h2>Artigos</h2><p class="n">{n} textos para ler</p>{_capas(slug)}',
+            cab("h1") + figura + texto, abas, "/artigos/", imagem=f"artigos/img/{img}.webp", dados=dados, pe=pe), encoding="utf-8")
         feitas[f"artigos/{slug}.html"] = DATA
     mapa = "".join(f"<url><loc>{URL}{c}</loc><lastmod>{q}</lastmod></url>\n" for c, q in feitas.items())
     (saida / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{mapa}</urlset>\n', encoding="utf-8")
