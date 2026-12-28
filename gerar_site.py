@@ -96,7 +96,7 @@ def ficha(c):
 
 
 NOTA_GUIAS = ("<p>Algumas dicas aparecem em mais de um guia, então escolha o da sua etapa. A venda dos guias é feita pela Hotmart, "
-              "com 7 dias para pedir reembolso. Os livros “Agora eu faço”, “Dicionário da vida acadêmica”, “Checklist da metodologia” e “Onde isso entra no Lattes?” são gratuitos, assim como as chamadas do site.</p>")
+              "com 7 dias para pedir reembolso. Os livros “Agora eu faço”, “Dicionário da vida acadêmica”, “Checklist da metodologia”, “Onde isso entra no Lattes?”, “Quem vai me orientar?”, “Diante da banca, de seleção” e “Diante da banca, de defesa” são gratuitos, assim como as chamadas do site.</p>")
 
 
 def guias():
