@@ -13,3 +13,5 @@ docs/ajuda.html
 stories/artigos/_*
 stories/artigos/previa.png
 __pycache__/
+stories/editorias/_*
+stories/editorias/previa.png
