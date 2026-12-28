@@ -3,3 +3,5 @@ stories/avisos/2026-12-28-dica-cisnes/1.jpg
 stories/avisos/2026-12-28-dica-cisnes/2.jpg
 stories/avisos/2026-12-28-dica-cisnes/3.jpg
 stories/avisos/2026-12-28-dica-cisnes/4.jpg
+stories/avisos/2026-12-28-gratis-estante/1.mp4
+stories/avisos/2026-12-28-guias-estante/1.mp4
