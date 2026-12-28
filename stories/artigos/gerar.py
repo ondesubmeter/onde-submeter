@@ -31,7 +31,7 @@ with sync_playwright() as p:
         f=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-c:v','mjpeg','-framerate','30','-i','-','-i','_t.wav','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-crf','23','-preset','medium','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','128k','-shortest','-movflags','+faststart','_v.mp4'],stdin=-1)
         for k in range(round(d['dur']*30)):g.evaluate('t=>seek(t)',k/30);f.stdin.write(g.screenshot(type='jpeg',quality=92))
         f.stdin.close();assert f.wait()==0;os.rename('_v.mp4',q/'1.mp4')
-        (q/'ate.txt').write_text(str(date.fromisoformat(d['data'])+timedelta(1))+'\n');(q/'hora.txt').write_text('18\n');g.close();print(q.name,flush=True)
+        (q/'ate.txt').write_text(str(date.fromisoformat(d['data'])+timedelta(1))+'\n');(q/'hora.txt').write_text('20\n');g.close();print(q.name,flush=True)
     if L:
         W=Image.new('RGB',(9*368,-(-len(L)//9)*648),'#777')
         for i,f in enumerate(L):W.paste(f,(i%9*368+4,i//9*648+4))
