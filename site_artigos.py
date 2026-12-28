@@ -229,16 +229,6 @@ def _capas(atual=""):
 ATUAL = ' aria-current="page"'
 
 
-def _cartao(a, nivel="h2"):
-    return (f'<li><a href="/artigos/{a[0]}.html"><img src="/artigos/img/{a[3]}.webp" width="1200" height="570" loading="lazy" alt="">'
-            f'<div><{nivel}>{a[1]}</{nivel}><p>{a[2]}</p></div></a></li>')
-
-
-def cartoes(n=4):
-    """Cartoes que aparecem na pagina inicial."""
-    return "".join(_cartao(a, "h3") for a in ARTIGOS[:n])
-
-
 def paginas(saida, hoje, modelo):
     a, m, d = DATA.split("-")
     data = f"{int(d)} de {MESES[int(m) - 1]} de {a}"
