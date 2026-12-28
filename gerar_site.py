@@ -134,7 +134,7 @@ def main():
             shutil.copy(fonte, SAIDA / "fontes" / fonte.name)
     (SAIDA / ".nojekyll").touch()
     (SAIDA / "index.html").write_text(pagina, encoding="utf-8")
-    site_artigos.paginas(SAIDA, hoje)
+    site_artigos.paginas(SAIDA, hoje, (RAIZ / MODELO).read_text(encoding="utf-8"))
     print(f"Site gerado com {len(lista)} chamadas.")
 
 
