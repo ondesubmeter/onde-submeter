@@ -2,3 +2,8 @@ __pycache__/
 .arte.html
 docs/index.html
 docs/fontes/
+docs/artigos/*.html
+docs/sobre.html
+docs/contato.html
+docs/sitemap.xml
+docs/robots.txt
