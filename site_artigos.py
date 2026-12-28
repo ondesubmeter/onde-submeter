@@ -8,6 +8,8 @@ import html
 import json
 import re
 
+from site_artigos_novos import NOVOS
+
 URL = "https://ondesubmeter.com.br/"
 MESES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
 
@@ -33,6 +35,9 @@ TEMA = {"como-ler-uma-chamada-de-artigos": "Publicar", "dossie-chamada-geral-ou-
         "qualis-ainda-serve": "Publicar", "citacao-direta-parafrase-e-apud": "Escrever",
         "como-classificar-a-pesquisa-na-metodologia": "Escrever", "entrevista-da-selecao-de-mestrado": "Seleção",
         "como-escolher-quem-vai-orientar": "Orientar", "qualificacao-para-que-serve": "Banca"}
+
+DATAS = {a[2]: a[0] for a in NOVOS}
+TEMA.update({a[2]: a[1] for a in NOVOS})
 
 # As abas filtram as capas; no artigo aberto pelo celular, levam a lista ja filtrada.
 JS = """
@@ -241,22 +246,23 @@ def _pagina(molde, caminho, titulo, resumo, esq, dir_, abas, atual, classe="", i
 """
 
 
-def _capas(atual=""):
+def _capas(artigos, atual=""):
     return '<ul class="gd">' + "".join(
         f'<li data-t="{TEMA[a[0]]}"><a href="/artigos/{a[0]}.html"{ATUAL if a[0] == atual else ""}><img src="/artigos/img/{a[3]}.webp" width="1200" height="570" alt=""><span>{a[1]}</span></a></li>'
-        for a in ARTIGOS) + "</ul>"
+        for a in artigos) + "</ul>"
 
 
 ATUAL = ' aria-current="page"'
 
 
 def paginas(saida, hoje, modelo):
-    a, m, d = DATA.split("-")
-    data = f"{int(d)} de {MESES[int(m) - 1]} de {a}"
+    # Os semanais entram na sua data, e o mais recente fica em primeiro.
+    ARTIGOS_HOJE = [a[2:] for a in sorted(NOVOS, reverse=True) if a[0] <= hoje.isoformat()] + ARTIGOS
+    ultima = DATAS.get(ARTIGOS_HOJE[0][0], DATA)
     molde = _molde(modelo)
     (saida / "quadro.css").write_text(molde[0], encoding="utf-8")
     (saida / "artigos").mkdir(exist_ok=True)
-    feitas = {"": hoje.isoformat(), "artigos/": DATA}
+    feitas = {"": hoje.isoformat(), "artigos/": ultima}
 
     fixas = (("sobre.html", "Sobre", "Sobre o projeto", "Quem somos, como as chamadas são escolhidas e como o Onde Submeter se mantém.", SOBRE, "#E3DBFD"),
              ("contato.html", "Contato", "Fale conosco", "E-mail e Instagram do Onde Submeter, para divulgar uma chamada, avisar de um erro ou tirar dúvidas.", CONTATO, "#DDBDF2"),
@@ -270,26 +276,29 @@ def paginas(saida, hoje, modelo):
 
     abas = _abas([("Todos", "#FCFBFF", True, 'data-t=""')] + [(n, c, False, f'data-t="{n}"') for n, c in TEMAS.items()])
     autor = {"@type": "Organization", "name": "Onde Submeter", "url": URL}
-    n = len(ARTIGOS)
-    for i, (slug, titulo, resumo, img, alt, texto) in enumerate(ARTIGOS):
+    n = len(ARTIGOS_HOJE)
+    for i, (slug, titulo, resumo, img, alt, texto) in enumerate(ARTIGOS_HOJE):
+        publicado = DATAS.get(slug, DATA)
+        a, m, d = publicado.split("-")
+        data = f"{int(d)} de {MESES[int(m) - 1]} de {a}"
         texto = _com_anuncios(texto)
         figura = f'<img class="cp" src="/artigos/img/{img}.webp" width="1200" height="570" alt="{alt}">'
 
         def lado(k, nome):
-            return f'<a href="/artigos/{ARTIGOS[k][0]}.html">{nome}</a>' if 0 <= k < n else f'<span class="x">{nome}</span>'
+            return f'<a href="/artigos/{ARTIGOS_HOJE[k][0]}.html">{nome}</a>' if 0 <= k < n else f'<span class="x">{nome}</span>'
         pe = f'<nav class="pp" aria-label="Outros artigos">{lado(i - 1, "← Anterior")}<span>{i + 1} de {n}</span>{lado(i + 1, "Próxima →")}</nav>'
         volta = '<a class="vb" href="/artigos/">← Todos os artigos</a>'
         cab = lambda h: f'<div class="tp2">{volta}<{h}>{titulo}</{h}><p>Equipe do Onde Submeter, {data}</p></div>'
         if not i:
             (saida / "artigos" / "index.html").write_text(_pagina(
                 molde, "artigos/", "Artigos", "Textos sobre publicação de artigos, metodologia, seleção e orientação para quem pesquisa em Humanas.",
-                f'<h1>Artigos</h1><p class="n">{n} textos para ler</p>{_capas(slug)}', cab("h2") + figura + ARTIGOS[0][5], abas, "/artigos/", "lista", pe=pe), encoding="utf-8")
+                f'<h1>Artigos</h1><p class="n">{n} textos para ler</p>{_capas(ARTIGOS_HOJE, slug)}', cab("h2") + figura + ARTIGOS_HOJE[0][5], abas, "/artigos/", "lista", pe=pe), encoding="utf-8")
         dados = {"@context": "https://schema.org", "@type": "Article", "headline": titulo, "description": resumo, "image": f"{URL}artigos/img/{img}.webp",
-                 "datePublished": DATA, "dateModified": DATA, "inLanguage": "pt-BR", "author": autor, "publisher": autor, "mainEntityOfPage": f"{URL}artigos/{slug}.html"}
+                 "datePublished": publicado, "dateModified": publicado, "inLanguage": "pt-BR", "author": autor, "publisher": autor, "mainEntityOfPage": f"{URL}artigos/{slug}.html"}
         (saida / "artigos" / f"{slug}.html").write_text(_pagina(
-            molde, f"artigos/{slug}.html", titulo, resumo, f'<h2>Artigos</h2><p class="n">{n} textos para ler</p>{_capas(slug)}',
+            molde, f"artigos/{slug}.html", titulo, resumo, f'<h2>Artigos</h2><p class="n">{n} textos para ler</p>{_capas(ARTIGOS_HOJE, slug)}',
             cab("h1") + figura + texto, abas, "/artigos/", imagem=f"artigos/img/{img}.webp", dados=dados, pe=pe), encoding="utf-8")
-        feitas[f"artigos/{slug}.html"] = DATA
+        feitas[f"artigos/{slug}.html"] = publicado
     mapa = "".join(f"<url><loc>{URL}{c}</loc><lastmod>{q}</lastmod></url>\n" for c, q in feitas.items())
     (saida / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{mapa}</urlset>\n', encoding="utf-8")
     (saida / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n", encoding="utf-8")

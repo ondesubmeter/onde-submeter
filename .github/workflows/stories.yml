@@ -7,6 +7,9 @@ on:
     - cron: "23 11 * * *"
     # 31/12, as 18h: story de Ano Novo (stories/avisos/2026-12-31-ano-novo).
     - cron: "41 20 31 12 *"
+    # Segundas, as 18h: artigo novo no site. Na terca, nova tentativa se nao saiu.
+    - cron: "41 20 * * 1"
+    - cron: "41 20 * * 2"
     # Quartas, as 20h: "Onde isso entra no Lattes?". Na quinta, nova tentativa se nao saiu.
     - cron: "41 22 * * 3"
     - cron: "41 22 * * 4"
@@ -28,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HORA: ${{ github.event.schedule == '41 20 31 12 *' && '18' || startsWith(github.event.schedule, '41 22') && '20' || '9' }}
+  HORA: ${{ startsWith(github.event.schedule, '41 20') && '18' || startsWith(github.event.schedule, '41 22') && '20' || '9' }}
 
 jobs:
   stories:

@@ -1,0 +1,41 @@
+<!DOCTYPE html><meta charset=utf-8><style>
+@font-face{font-family:YS;src:url(../../fontes/young-serif-latin-400-normal.woff2)}
+@font-face{font-family:IS;font-weight:400;src:url(../../fontes/instrument-sans-latin-400-normal.woff2)}
+@font-face{font-family:IS;font-weight:600;src:url(../../fontes/instrument-sans-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0}html,body{width:1080px;height:1920px;overflow:hidden}body{font:600 46px/1.32 IS;color:#1A1530;background:#1A1530}
+.c{position:absolute;inset:0;overflow:hidden}.a{position:absolute}h1{position:absolute;left:90px;width:900px;font:400 92px/1.1 YS;text-wrap:balance}
+.lv{position:absolute;border:7px solid #1A1530;border-radius:8px;display:block;background:#fff}
+.sb{box-shadow:18px 20px 0 #1A1530}
+.bt{position:absolute;left:90px;width:900px;background:#FF7A45;border:7px solid #1A1530;border-radius:24px;box-shadow:16px 18px 0 #1A1530;text-align:center;padding:38px 20px 42px;font:400 66px/1.15 YS}.bt span{display:block;font:600 42px/1.3 IS;margin-top:12px}
+.tb{position:absolute;left:0;width:1080px;height:40px;background:#C98A66;border:solid #1A1530;border-width:7px 0}
+.et{display:inline-block;background:#1A1530;color:#FFC15E;font:400 54px/1 YS;padding:18px 28px 26px;border-radius:14px}
+.k{position:absolute;left:90px;width:900px;border:7px solid #1A1530;border-radius:26px;padding:34px 42px 42px;box-shadow:14px 16px 0 #1A1530}.k i{display:block;font:600 38px/1 IS;margin-bottom:18px;color:#3B2590}.k p{font:400 52px/1.28 IS;text-wrap:pretty}
+</style><body><script>
+const T='#1A1530',P='#FCFBFF',O='#FF7A45',R='../../docs/artigos/img/',$=i=>document.getElementById(i);
+const LG=(c=T)=>`<div class=a style="left:90px;top:196px;display:flex;align-items:center;gap:20px;font:400 60px/1 YS;color:${c}"><svg viewBox="0 0 100 130" width=57 height=74><path d="M50 127C40 105 5 84 5 49A45 45 0 0 1 95 49C95 84 60 105 50 127Z" fill="${T}"/><path d="M31 21H56L70 35V76H31Z" fill="${P}"/><path d="M56 21V35H70Z" fill="${O}"/><path d="M39 47H62M39 56H62M39 65H53" stroke="${T}" stroke-width=4 /></svg>Onde Submeter</div>`;
+const cl=x=>Math.max(0,Math.min(1,x)),u=(t,a,d)=>cl((t-a)/d),eo=x=>1-(1-x)**3,io=x=>x<.5?4*x**3:1-(2-2*x)**3/2,bk=x=>x<=0?0:x>=1?1:1+2.2*(x-1)**3+1.2*(x-1)**2;
+const S=(e,o,tr)=>{e=typeof e==='string'?$(e):e;e.style.opacity=o;e.style.transform=tr};
+const sobe=(id,t,a,d=.6,y=40)=>{const x=eo(u(t,a,d));S(id,x,`translateY(${(1-x)*y}px)`)};
+let v,B;
+const B0=[];
+const prat=(id,y0)=>[0,1].map(l=>B.slice(l*4,l*4+4).map((b,i)=>`<img class=lv id=${id}${l*4+i} src="${R+b[0]}.png" style="left:${62+i*244}px;top:${y0+l*430}px;width:224px;height:318px;border-width:6px;transform-origin:0 100%">`).join('')+`<div class=tb style="top:${y0+312+l*430}px"></div>`).join('');
+function pronto(x){v=x;const gi=v.gira||0;B=B0.map((_,i)=>B0[(i+gi)%8]);let h='';
+ if(v.tipo==='artigo'){const[a,b,c]=v.cor,I=(x,i,y,k=900)=>`<img class="lv sb" id=${x} src="${R}${i}.webp" style="left:90px;top:${y}px;width:${k}px;height:${k*.475+14}px;border-radius:26px">`;
+  h+=`<div class=c id=s1 style="background:${a}">${LG()}<div class=a id=e1 style="left:90px;top:318px"><span class=et style="font-size:50px">${v.rot}</span></div><h1 id=t1 style="top:455px">${v.titulo}</h1>${I('cp',v.img,1010)}</div>`;
+  h+=`<div class=c id=s2 style="background:${b}"><div class=a id=e2 style="left:90px;top:205px;font:600 42px/1 IS;color:#3B2590">${v.rot2}</div><h1 id=t2 style="top:280px;font-size:92px">${v.perg}</h1><div class=k id=k1 style="background:#FCFBFF"><i>${v.A[0]}</i><p>${v.A[1]}</p></div><div class=k id=k2 style="background:#FFC15E"><i>${v.B[0]}</i><p>${v.B[1]}</p></div></div>`;
+  h+=`<div class=c id=s4 style="background:${c}"><h1 id=t4 style="top:230px;text-align:center">${v.fim}</h1>${I('c4',v.img,600)}<div class=bt id=bt style="top:1230px">ondesubmeter.com.br<span>No menu, toque em Artigos</span></div></div>`;
+ }
+ document.querySelectorAll('.c').forEach(e=>e.remove());document.body.insertAdjacentHTML('beforeend',h);
+ {cabe($('t1'),v.tipo==='artigo'?430:320);cabe($('t2'),320);if($('t3'))cabe($('t3'),310);let y=280+$('t2').offsetHeight+56;const H=$('k1').offsetHeight+46+$('k2').offsetHeight;y+=Math.max(0,(1640-y-H)*.3);$('k1').style.top=y+'px';$('k2').style.top=y+$('k1').offsetHeight+46+'px';if(y+H>1650)return['passa '+(y+H)]}
+ return[]}
+function cena(id,t,a,b,fx){const e=$(id),on=t>=a-.001&&t<b+.4;e.style.visibility=on?'visible':'hidden';if(on&&a>0){const x=io(u(t,a,.5));e.style.clipPath=fx===1?`inset(${(1-x)*100}% 0 0 0)`:fx===2?`inset(0 0 0 ${(1-x)*100}%)`:`circle(${x*115}% at 50% 62%)`}return on}
+/* livro caindo na prateleira: cai, bate e tomba de leve para o lado antes de assentar */
+const cai=(id,t,a)=>{const x=u(t,a,.38),k=u(t,a+.38,.55);S(id,t>=a?1:0,`translateX(${(1-eo(x))*1100}px) rotate(${-9*(1-k)*(x<1?1:1)+Math.sin(k*Math.PI*2)*4*(1-k)}deg)`)};
+const cabe=(e,h)=>{let z=parseFloat(getComputedStyle(e).fontSize);while(e.offsetHeight>h&&z>50){z-=2;e.style.fontSize=z+'px'}};const D=1.4,I0=5;
+function seek(t){
+ if(v.tipo==='artigo'){
+  if(cena('s1',t,0,5.2)){sobe('e1',t,-.3,.6);sobe('t1',t,0,.7);const x=bk(u(t,.8,.7));S('cp',1,`translateY(${(1-x)*1000}px) rotate(${(1-x)*-7+Math.sin(t*1.6)*.9}deg)`)}
+  if(cena('s2',t,5.2,12,1)){sobe('e2',t,5.45);sobe('t2',t,5.6);let x=bk(u(t,6.6,.5));S('k1',u(t,6.6,.12),`translateX(${(1-x)*-500}px)`);x=bk(u(t,8.4,.5));S('k2',u(t,8.4,.12),`translateX(${(1-x)*500}px)`)}
+  if(cena('s4',t,12,99,0)){sobe('t4',t,12.2);let x=bk(u(t,12.35,.6));S('c4',1,`translateY(${(1-x)*1300}px) rotate(${Math.sin(t*1.6)*.9}deg)`);x=bk(u(t,13,.5));S('bt',u(t,13,.12),`scale(${x})`)}
+ }}
+</script>
