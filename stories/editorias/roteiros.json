@@ -1,0 +1,350 @@
+[
+ {
+  "tipo": "parecer",
+  "data": "2027-01-05",
+  "nome": "dialogo",
+  "hora": 20,
+  "frase": "O artigo precisa dialogar mais com a literatura da área.",
+  "cor": [
+   "#DDBDF2",
+   "#E3DBFD",
+   "#FFD9A8"
+  ],
+  "dur": 16.5,
+  "icone": "estante",
+  "A": "Faltam autores recentes ou que pensam diferente de você.",
+  "B": "Escolha de três a cinco estudos. Diga em que o seu concorda com eles e em que se afasta.",
+  "fim": "Mostre a conversa entre os autores"
+ },
+ {
+  "tipo": "mito",
+  "data": "2027-01-07",
+  "nome": "duas-revistas",
+  "hora": 20,
+  "frase": "Posso enviar o mesmo artigo a duas revistas ao mesmo tempo.",
+  "cor": [
+   "#B8A6F5",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "carta",
+  "r": "Mito",
+  "A": "As revistas costumam pedir uma declaração de que o texto não está em avaliação em outro lugar. Envie a uma e espere a resposta.",
+  "fim": "Uma revista de cada vez"
+ },
+ {
+  "tipo": "palavra",
+  "data": "2027-01-08",
+  "nome": "escopo",
+  "hora": 20,
+  "frase": "Escopo",
+  "cor": [
+   "#FFD9A8",
+   "#E3DBFD",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "livro": "capa-dicionario",
+  "fim": "São 86 palavras no dicionário grátis",
+  "img": "escopo",
+  "A": "É a declaração do que a revista publica: os temas, as áreas e os tipos de texto.",
+  "B": "Abra os dois últimos números e olhe os títulos. Se nenhum se parece com o seu, procure outra revista."
+ },
+ {
+  "tipo": "antes",
+  "data": "2027-01-09",
+  "nome": "objetivo",
+  "hora": 20,
+  "frase": "O presente trabalho tem por objetivo a realização de uma análise acerca da evasão.",
+  "cor": [
+   "#FFB79B",
+   "#C9E4D6",
+   "#E3DBFD"
+  ],
+  "dur": 16.5,
+  "icone": "lapis",
+  "A": "Este artigo analisa a evasão no ensino médio noturno.",
+  "B": "“Analisa” fez o trabalho de meia frase, e o leitor já sabe de qual evasão você fala.",
+  "fim": "Troque o nome pelo verbo"
+ },
+ {
+  "tipo": "banca",
+  "data": "2027-01-10",
+  "nome": "prazo",
+  "hora": 12,
+  "frase": "Isso cabe em 24 meses?",
+  "cor": [
+   "#FFC15E",
+   "#E3DBFD",
+   "#B8A6F5"
+  ],
+  "dur": 16.5,
+  "icone": "calendario",
+  "A": "“Cabe, sim, eu me esforço bastante.”",
+  "B": "“Cabe, porque fechei em uma revista e uma década. São cerca de 120 cartas. Se o tempo apertar, fico com os cinco primeiros anos.”",
+  "livro": "capa-banca-selecao",
+  "fim": "31 perguntas no livro grátis para a seleção"
+ },
+ {
+  "tipo": "parecer",
+  "data": "2027-01-12",
+  "nome": "metodologia",
+  "hora": 20,
+  "frase": "A metodologia não está clara.",
+  "cor": [
+   "#FFB79B",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "regua",
+  "A": "Quem leu não conseguiria repetir o que você fez.",
+  "B": "Conte o que analisou, quanto material reuniu, de que período e em quais passos.",
+  "fim": "Escreva como uma receita que outra pessoa vai seguir"
+ },
+ {
+  "tipo": "mito",
+  "data": "2027-01-14",
+  "nome": "correcoes",
+  "hora": 20,
+  "frase": "Parecer cheio de correções quer dizer que o artigo foi recusado.",
+  "cor": [
+   "#C9E4D6",
+   "#E3DBFD",
+   "#FFC15E"
+  ],
+  "dur": 16.5,
+  "icone": "balao",
+  "r": "Mito",
+  "A": "Pedido de correção é um convite para reenviar. A decisão vem na mensagem da revista, e o parecer explica os motivos.",
+  "fim": "Leia primeiro a decisão, depois os comentários"
+ },
+ {
+  "tipo": "palavra",
+  "data": "2027-01-15",
+  "nome": "dossie",
+  "hora": 20,
+  "frase": "Dossiê temático",
+  "cor": [
+   "#C9E4D6",
+   "#FFB79B",
+   "#DDBDF2"
+  ],
+  "dur": 16.5,
+  "livro": "capa-dicionario",
+  "fim": "São 86 palavras no dicionário grátis",
+  "img": "dossie",
+  "A": "Parte de uma edição dedicada a um único tema. A revista abre uma chamada e publica juntos os artigos escolhidos.",
+  "B": "Copie da ementa as palavras que se repetem. Se duas ou três já estão no seu artigo, vale ajustar e enviar."
+ },
+ {
+  "tipo": "antes",
+  "data": "2027-01-16",
+  "nome": "autores",
+  "hora": 20,
+  "frase": "Diversos autores afirmam que a leitura é importante.",
+  "cor": [
+   "#E3DBFD",
+   "#C9E4D6",
+   "#FFC15E"
+  ],
+  "dur": 16.5,
+  "icone": "estante",
+  "A": "Para Silva (2019), ler em voz alta aproxima a turma do texto.",
+  "B": "Agora dá para saber quem disse e o que foi dito.",
+  "fim": "Dê nome a quem você cita"
+ },
+ {
+  "tipo": "banca",
+  "data": "2027-01-17",
+  "nome": "amanha",
+  "hora": 12,
+  "frase": "O que você escreve amanhã?",
+  "cor": [
+   "#B8A6F5",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "lapis",
+  "A": "“Vou continuar a escrita.”",
+  "B": "“A parte do uniforme, no capítulo 3. São oito cartas já copiadas. Quero ter cinco páginas em duas semanas.”",
+  "livro": "capa-banca-qualificacao",
+  "fim": "40 perguntas no livro grátis para a qualificação"
+ },
+ {
+  "tipo": "parecer",
+  "data": "2027-01-19",
+  "nome": "conclusoes",
+  "hora": 20,
+  "frase": "As conclusões extrapolam os dados.",
+  "cor": [
+   "#DDBDF2",
+   "#E3DBFD",
+   "#FFD9A8"
+  ],
+  "dur": 16.5,
+  "icone": "lupa",
+  "A": "O texto afirma mais do que o material permite.",
+  "B": "Troque “as escolas” por “as três escolas visitadas” e diga o que ficou de fora.",
+  "fim": "Conclua só o que o seu material mostra"
+ },
+ {
+  "tipo": "mito",
+  "data": "2027-01-21",
+  "nome": "tcc",
+  "hora": 20,
+  "frase": "O TCC pode virar artigo.",
+  "cor": [
+   "#B8A6F5",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "caderno",
+  "r": "Verdade",
+  "A": "Pode, com cortes. Fique com uma pergunta só, siga o tamanho que a revista pede e combine a autoria com quem orientou.",
+  "fim": "Comece pelo capítulo de que você mais gosta"
+ },
+ {
+  "tipo": "palavra",
+  "data": "2027-01-22",
+  "nome": "corpus",
+  "hora": 20,
+  "frase": "Corpus",
+  "cor": [
+   "#FFD9A8",
+   "#E3DBFD",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "livro": "capa-dicionario",
+  "fim": "São 86 palavras no dicionário grátis",
+  "img": "corpus",
+  "A": "É o conjunto de materiais que você vai analisar, como cartas, notícias, filmes ou entrevistas.",
+  "B": "Escreva a regra antes de recolher: que tipo de texto, de que período, de quais fontes."
+ },
+ {
+  "tipo": "antes",
+  "data": "2027-01-23",
+  "nome": "entrevistas",
+  "hora": 20,
+  "frase": "Foram realizadas entrevistas com alguns professores.",
+  "cor": [
+   "#FFB79B",
+   "#C9E4D6",
+   "#E3DBFD"
+  ],
+  "dur": 16.5,
+  "icone": "mic",
+  "A": "Entrevistei oito professoras de duas escolas, entre março e maio de 2025.",
+  "B": "O leitor sabe quantas, onde e quando. Se a revista preferir, use “foram entrevistadas”.",
+  "fim": "Troque “alguns” por um número"
+ },
+ {
+  "tipo": "banca",
+  "data": "2027-01-24",
+  "nome": "leitor",
+  "hora": 12,
+  "frase": "Para quem você escreveu?",
+  "cor": [
+   "#FFC15E",
+   "#E3DBFD",
+   "#B8A6F5"
+  ],
+  "dur": 16.5,
+  "icone": "livro",
+  "A": "“Para todo mundo que se interessa.”",
+  "B": "“Para quem estuda história da educação. Por isso não expliquei o que é imprensa pedagógica. Se virar livro, preciso acrescentar isso.”",
+  "livro": "capa-banca-defesa",
+  "fim": "48 perguntas no livro grátis para a defesa"
+ },
+ {
+  "tipo": "parecer",
+  "data": "2027-01-26",
+  "nome": "revisao",
+  "hora": 20,
+  "frase": "O texto carece de revisão.",
+  "cor": [
+   "#FFB79B",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "lapis",
+  "A": "Erros de língua ou de norma estão atrapalhando a leitura.",
+  "B": "Leia em voz alta, confira as referências e peça outro olhar. Na resposta, conte que revisou.",
+  "fim": "Deixe o texto descansar um dia antes de revisar"
+ },
+ {
+  "tipo": "mito",
+  "data": "2027-01-28",
+  "nome": "taxa",
+  "hora": 20,
+  "frase": "Toda revista cobra para publicar.",
+  "cor": [
+   "#C9E4D6",
+   "#E3DBFD",
+   "#FFC15E"
+  ],
+  "dur": 16.5,
+  "icone": "moeda",
+  "r": "Mito",
+  "A": "Muitas revistas brasileiras de Humanas não cobram nada. A informação fica na página “Sobre” ou nas diretrizes para autores.",
+  "fim": "Procure a palavra “taxa” antes de enviar"
+ },
+ {
+  "tipo": "palavra",
+  "data": "2027-01-29",
+  "nome": "sic",
+  "hora": 20,
+  "frase": "Sic",
+  "cor": [
+   "#C9E4D6",
+   "#FFB79B",
+   "#DDBDF2"
+  ],
+  "dur": 16.5,
+  "livro": "capa-dicionario",
+  "fim": "São 86 palavras no dicionário grátis",
+  "img": "sic",
+  "A": "Palavra latina que quer dizer “assim”. Avisa que o termo estranho estava desse jeito no original.",
+  "B": "Em documento antigo, explique em uma nota que a grafia foi mantida. Usado demais, o [sic] vira deboche."
+ },
+ {
+  "tipo": "antes",
+  "data": "2027-01-30",
+  "nome": "abertura",
+  "hora": 20,
+  "frase": "Desde os primórdios da humanidade, o homem se comunica.",
+  "cor": [
+   "#E3DBFD",
+   "#C9E4D6",
+   "#FFC15E"
+  ],
+  "dur": 16.5,
+  "icone": "carta",
+  "A": "Em 1952, a revista recebia trinta cartas de leitoras por mês.",
+  "B": "A primeira frase já entra no assunto da pesquisa, com data e lugar.",
+  "fim": "Comece perto do seu tema"
+ },
+ {
+  "tipo": "banca",
+  "data": "2027-01-31",
+  "nome": "original",
+  "hora": 12,
+  "frase": "Qual é a contribuição original?",
+  "cor": [
+   "#B8A6F5",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "estrela",
+  "A": "“Ninguém fez isso antes.”",
+  "B": "“Reúno pela primeira vez as cartas de quatro revistas e proponho uma forma de classificá-las que outras pesquisas podem usar.”",
+  "livro": "capa-banca-selecao",
+  "fim": "31 perguntas no livro grátis para a seleção"
+ }
+]
