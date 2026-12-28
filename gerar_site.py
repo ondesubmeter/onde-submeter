@@ -95,8 +95,8 @@ def ficha(c):
     )
 
 
-NOTA_GUIAS = ("<p>Algumas dicas aparecem em mais de um guia, então escolha o da sua etapa. A venda dos guias é feita pela Hotmart, "
-              "com 7 dias para pedir reembolso. Os livros “Agora eu faço”, “Dicionário da vida acadêmica”, “Checklist da metodologia”, “Onde isso entra no Lattes?”, “Quem vai me orientar?”, “Diante da banca, de seleção”, “Diante da banca, de qualificação” e “Diante da banca, de defesa” são gratuitos, assim como as chamadas do site.</p>")
+NOTA_GUIAS = ('<p class="nota">Algumas dicas aparecem em mais de um guia, então escolha o da sua etapa. '
+              "A venda é feita pela Hotmart, com 7 dias para pedir reembolso.</p>")
 
 
 def guias():
@@ -104,6 +104,7 @@ def guias():
     lista = json.loads((RAIZ / "site_guias.json").read_text(encoding="utf-8"))
     if "previa" not in sys.argv and not all(g["link"] for g in lista):
         return ""
+    lista.sort(key=lambda g: float(g["preco"].replace(",", ".")))  # do menor preco para o maior
     cartoes = "".join(
         f'<li><img src="guias/{g["id"]}.jpg" width="400" height="600" loading="lazy" alt="Capa: {g["nome"]}"><h3>{g["nome"]}</h3>'
         f'<p>{g["linha"]}<br>{str(g["dicas"])+" dicas" if "dicas" in g else str(g["tabelas"])+" tabelas"}, {g["paginas"]} páginas</p><div><b>R$ {g["preco"]}</b>'
