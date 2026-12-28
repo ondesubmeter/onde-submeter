@@ -1,18 +1,15 @@
 name: Publicar stories
 
 on:
-  # Todo dia as 9h de Brasilia: chamadas do dia. Nas segundas, tambem os prazos
-  # chegando ao fim. Comeca antes e espera a hora, porque o GitHub atrasa.
+  # Tres rodadas por dia, no horario de Brasilia: 9h (chamadas do dia, prazos e datas),
+  # 12h (editoria do dia) e 20h (editoria da noite). Comeca antes e espera a hora,
+  # porque o GitHub atrasa. O que falhar sai na mesma rodada do dia seguinte.
   schedule:
     - cron: "23 11 * * *"
-    # 31/12, as 18h: story de Ano Novo (stories/avisos/2026-12-31-ano-novo).
-    - cron: "41 20 31 12 *"
-    # Segundas, as 18h: artigo novo no site. Na terca, nova tentativa se nao saiu.
-    - cron: "41 20 * * 1"
-    - cron: "41 20 * * 2"
-    # Quartas, as 20h: "Onde isso entra no Lattes?". Na quinta, nova tentativa se nao saiu.
-    - cron: "41 22 * * 3"
-    - cron: "41 22 * * 4"
+    - cron: "7 14 * * *"
+    - cron: "7 22 * * *"
+    # 29 e 31/12, as 18h: secao de artigos (2026) e Ano Novo.
+    - cron: "41 20 29,31 12 *"
   # O botao "Run workflow" so testa (nada e publicado), a menos que se escolha "publicar".
   workflow_dispatch:
     inputs:
@@ -31,12 +28,12 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  HORA: ${{ startsWith(github.event.schedule, '41 20') && '18' || startsWith(github.event.schedule, '41 22') && '20' || '9' }}
+  HORA: ${{ startsWith(github.event.schedule, '41 20') && '18' || startsWith(github.event.schedule, '7 14') && '12' || startsWith(github.event.schedule, '7 22') && '20' || '9' }}
 
 jobs:
   stories:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 110
     steps:
       - name: Esperar a hora
         if: github.event_name == 'schedule'

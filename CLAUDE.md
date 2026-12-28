@@ -4,6 +4,11 @@ Posts do Instagram @ondesubmeter. O merge de uma proposta na `main` aprova os po
 
 **No feed e nos Reels, só chamadas abertas.** Todo o resto (livros, guias, ferramentas, dicas, datas) sai apenas nos stories (pedido no chat em 27/12/2026).
 
+- **Editorias dos stories** (pedido no chat em 28/12/2026; valem no lugar dos horários citados nos itens abaixo). Três rodadas por dia em `stories.yml`: 9h (chamadas do dia, prazos às segundas, datas comemorativas e avisos), 12h (editoria do dia) e 20h (editoria da noite). A hora de cada pasta fica em `hora.txt`; sem ele, sai às 9h.
+  - 12h: segunda, Método (dicas de metodologia); terça, Referência (Verificador ABNT); quarta, Escrita (dicas); quinta, Metodologia na prática (“Descubra” e “Lado a lado”); sexta, Leitura e publicação (dicas); sábado, Estante (livros gratuitos).
+  - 20h: segunda, Para ler no site (artigo novo); quarta, Lattes; domingo, Agora eu faço. Terça, quinta, sexta e sábado à noite estão livres.
+  - O dia de cada dica fica em `stories/dicas/datas.json`, que vale sobre as datas de `trimestre1.py` a `trimestre4.py`. Conteúdo novo entra na editoria do assunto.
+  - O feed continua com as chamadas às 8h, 13h e 18h.
 - A ação do GitHub publica um post da fila às segundas, quartas e sextas, às 8h, do prazo mais curto ao mais longo, e pula os vencidos. Nos períodos de `dois_por_dia` em `agenda.json`, publica todo dia às 8h e às 18h; nos de `tres_por_dia`, às 8h, às 13h e às 18h. `dias_sem_post` suspende o dia. A opção `lote` da ação publica vários posts em sequência: só use quando a pessoa pedir no chat. `dados.json` precisa ter `envio` em DD/MM/AAAA ou exatamente `Fluxo contínuo`, que fica no fim da fila.
 - Para montar um lote, siga `PREPARAR_LOTE.md`.
 - Comandos `gh pr ...` não funcionam nas sessões do Claude. Use a API REST:
