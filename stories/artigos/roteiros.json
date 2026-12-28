@@ -1,0 +1,227 @@
+[
+ {
+  "data": "2026-12-29",
+  "nome": "artigos-no-site",
+  "titulo": "Agora você também encontra artigos no nosso site",
+  "rot": "Novidade",
+  "img": "chamada",
+  "rot2": "São textos curtos, com exemplos",
+  "perg": "Para quem pesquisa e quer publicar",
+  "A": [
+   "Já no site",
+   "Oito artigos sobre publicação, escrita e pós-graduação."
+  ],
+  "B": [
+   "Toda segunda",
+   "Um artigo novo a partir de 4 de janeiro."
+  ],
+  "fim": "Leia de graça, sem cadastro",
+  "dur": 16.5,
+  "cor": [
+   "#DDBDF2",
+   "#E3DBFD",
+   "#FFD9A8"
+  ],
+  "tipo": "artigo"
+ },
+ {
+  "data": "2027-01-04",
+  "nome": "do-capitulo-ao-artigo",
+  "titulo": "Do capítulo da dissertação ao artigo",
+  "rot": "Artigo novo no site",
+  "img": "recorte",
+  "rot2": "No artigo desta semana",
+  "perg": "O capítulo já está pronto. Basta copiar?",
+  "A": [
+   "No capítulo",
+   "A introdução retoma o que veio antes."
+  ],
+  "B": [
+   "No artigo",
+   "Ela apresenta tema, pergunta e material do zero."
+  ],
+  "fim": "Leia o artigo no nosso site",
+  "dur": 16.5,
+  "cor": [
+   "#C9E4D6",
+   "#FFD9A8",
+   "#B8A6F5"
+  ],
+  "tipo": "artigo"
+ },
+ {
+  "data": "2027-01-11",
+  "nome": "como-responder-ao-parecer",
+  "titulo": "Como responder ao parecer da revista",
+  "rot": "Artigo novo no site",
+  "img": "parecer",
+  "rot2": "No artigo desta semana",
+  "perg": "A revista pediu mudanças. E agora?",
+  "A": [
+   "Primeiro",
+   "Copie cada comentário em uma tabela."
+  ],
+  "B": [
+   "Ao lado",
+   "Escreva o que você fez e em que página."
+  ],
+  "fim": "Leia o artigo no nosso site",
+  "dur": 16.5,
+  "cor": [
+   "#E3DBFD",
+   "#C9E4D6",
+   "#DDBDF2"
+  ],
+  "tipo": "artigo"
+ },
+ {
+  "data": "2027-01-18",
+  "nome": "como-escrever-o-resumo",
+  "titulo": "Como escrever o resumo de um artigo",
+  "rot": "Artigo novo no site",
+  "img": "resumo",
+  "rot2": "No artigo desta semana",
+  "perg": "O seu resumo conta o final?",
+  "A": [
+   "Não informa",
+   "“Os resultados serão discutidos.”"
+  ],
+  "B": [
+   "Informa",
+   "“Em 31 das 74 cartas, o tema é o custo da escola.”"
+  ],
+  "fim": "Leia o artigo no nosso site",
+  "dur": 16.5,
+  "cor": [
+   "#FFD9A8",
+   "#DDBDF2",
+   "#C9E4D6"
+  ],
+  "tipo": "artigo"
+ },
+ {
+  "data": "2027-01-25",
+  "nome": "preprint-ahead-of-print-e-versao-final",
+  "titulo": "Preprint, ahead of print e versão final",
+  "rot": "Artigo novo no site",
+  "img": "preprint",
+  "rot2": "No artigo desta semana",
+  "perg": "O artigo que você achou já foi avaliado?",
+  "A": [
+   "Preprint",
+   "Ainda não passou por avaliação."
+  ],
+  "B": [
+   "Ahead of print",
+   "Já foi aprovado e espera o número da revista."
+  ],
+  "fim": "Leia o artigo no nosso site",
+  "dur": 16.5,
+  "cor": [
+   "#DDBDF2",
+   "#E3DBFD",
+   "#FFD9A8"
+  ],
+  "tipo": "artigo"
+ },
+ {
+  "data": "2027-02-01",
+  "nome": "como-recortar-o-tema-do-projeto",
+  "titulo": "Como recortar o tema do projeto de pesquisa",
+  "rot": "Artigo novo no site",
+  "img": "projeto",
+  "rot2": "No artigo desta semana",
+  "perg": "O seu tema cabe em dois anos?",
+  "A": [
+   "Ainda é tema",
+   "Bibliotecas escolares"
+  ],
+  "B": [
+   "Já é problema",
+   "Como os estudantes escolhem os livros em uma biblioteca escolar?"
+  ],
+  "fim": "Leia o artigo no nosso site",
+  "dur": 16.5,
+  "cor": [
+   "#C9E4D6",
+   "#FFD9A8",
+   "#B8A6F5"
+  ],
+  "tipo": "artigo"
+ },
+ {
+  "data": "2027-02-08",
+  "nome": "artigo-no-lattes",
+  "titulo": "Artigo enviado, aceito ou publicado: o que vai para o Lattes",
+  "rot": "Artigo novo no site",
+  "img": "lattes",
+  "rot2": "No artigo desta semana",
+  "perg": "Enviei um artigo. Já ponho no Lattes?",
+  "A": [
+   "Só enviado",
+   "Ainda não entra."
+  ],
+  "B": [
+   "Aceito",
+   "Entra em “Artigos aceitos para publicação”."
+  ],
+  "fim": "Leia o artigo no nosso site",
+  "dur": 16.5,
+  "cor": [
+   "#E3DBFD",
+   "#C9E4D6",
+   "#DDBDF2"
+  ],
+  "tipo": "artigo"
+ },
+ {
+  "data": "2027-02-15",
+  "nome": "fichamento-que-ajuda-a-escrever",
+  "titulo": "Fichamento que ajuda a escrever",
+  "rot": "Artigo novo no site",
+  "img": "fichamento",
+  "rot2": "No artigo desta semana",
+  "perg": "De quem é a frase que você anotou?",
+  "A": [
+   "Cópia",
+   "Entre aspas, com a página ao lado."
+  ],
+  "B": [
+   "Ideia sua",
+   "Com uma cor ou a palavra “eu”."
+  ],
+  "fim": "Leia o artigo no nosso site",
+  "dur": 16.5,
+  "cor": [
+   "#FFD9A8",
+   "#DDBDF2",
+   "#C9E4D6"
+  ],
+  "tipo": "artigo"
+ },
+ {
+  "data": "2027-02-22",
+  "nome": "o-que-fazer-antes-da-defesa",
+  "titulo": "O que fazer nas semanas antes da defesa",
+  "rot": "Artigo novo no site",
+  "img": "defesa",
+  "rot2": "No artigo desta semana",
+  "perg": "Achou um erro depois de entregar?",
+  "A": [
+   "Vai na errata",
+   "Número errado ou nome trocado."
+  ],
+  "B": [
+   "Fica para a versão final",
+   "Vírgula e digitação."
+  ],
+  "fim": "Leia o artigo no nosso site",
+  "dur": 16.5,
+  "cor": [
+   "#DDBDF2",
+   "#E3DBFD",
+   "#FFD9A8"
+  ],
+  "tipo": "artigo"
+ }
+]

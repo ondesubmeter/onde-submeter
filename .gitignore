@@ -10,3 +10,6 @@ docs/robots.txt
 docs/privacidade.html
 docs/quadro.css
 docs/ajuda.html
+stories/artigos/_*
+stories/artigos/previa.png
+__pycache__/
