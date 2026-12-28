@@ -97,7 +97,7 @@ def ficha(c):
     )
 
 
-NOTA_GUIAS = ('<p class="nota">Algumas dicas aparecem em mais de um guia, então escolha o da sua etapa. '
+NOTA_GUIAS = ('<p class="nota"><b>Guias à venda.</b> Algumas dicas aparecem em mais de um guia, então escolha o da sua etapa. '
               "A venda é feita pela Hotmart, com 7 dias para pedir reembolso. "
               "Os guias são um direcionamento para a sua pesquisa e não devem ser usados como fonte principal: "
               "consulte os autores citados e as normas do seu curso.</p>")
