@@ -346,5 +346,718 @@
   "B": "“Reúno pela primeira vez as cartas de quatro revistas e proponho uma forma de classificá-las que outras pesquisas podem usar.”",
   "livro": "capa-banca-selecao",
   "fim": "31 perguntas no livro grátis para a seleção"
+ },
+ {
+  "tipo": "parecer",
+  "data": "2027-02-02",
+  "nome": "objetivo",
+  "hora": 20,
+  "frase": "O objetivo do artigo não está claro.",
+  "cor": [
+   "#DDBDF2",
+   "#E3DBFD",
+   "#FFD9A8"
+  ],
+  "dur": 16.5,
+  "icone": "lupa",
+  "A": "Quem leu chegou ao fim da introdução sem saber o que você queria descobrir.",
+  "B": "Escreva uma frase que comece com “Este artigo analisa” e ponha antes da terceira página.",
+  "fim": "Uma frase só, logo na introdução"
+ },
+ {
+  "tipo": "mito",
+  "data": "2027-02-04",
+  "nome": "coautoria",
+  "hora": 20,
+  "frase": "Quem orienta assina todo artigo de quem é orientado.",
+  "cor": [
+   "#B8A6F5",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "chapeu",
+  "r": "Mito",
+  "A": "Assina quem contribuiu com a pesquisa ou com a escrita e responde pelo resultado. Conversem sobre isso antes de começar.",
+  "fim": "Combinem a autoria no primeiro dia"
+ },
+ {
+  "tipo": "palavra",
+  "data": "2027-02-05",
+  "nome": "resenha",
+  "hora": 20,
+  "frase": "Resenha",
+  "cor": [
+   "#FFD9A8",
+   "#E3DBFD",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "livro": "capa-dicionario",
+  "fim": "São 86 palavras no dicionário grátis",
+  "img": "resenha",
+  "A": "Texto que apresenta uma obra e a avalia: o que ela traz, para quem serve e onde deixa a desejar.",
+  "B": "É uma boa primeira publicação. Escolha um livro recente e confirme se a revista aceita resenhas de quem ainda está no curso."
+ },
+ {
+  "tipo": "antes",
+  "data": "2027-02-06",
+  "nome": "revisao",
+  "hora": 20,
+  "frase": "A pesquisa foi feita com base em vários livros e artigos.",
+  "cor": [
+   "#FFB79B",
+   "#C9E4D6",
+   "#E3DBFD"
+  ],
+  "dur": 16.5,
+  "icone": "livro",
+  "A": "A revisão reúne 32 artigos sobre leitura na escola, publicados entre 2015 e 2025.",
+  "B": "O leitor sabe quantos textos, sobre o quê e de que período.",
+  "fim": "Conte o que você leu"
+ },
+ {
+  "tipo": "banca",
+  "data": "2027-02-07",
+  "nome": "problema",
+  "hora": 12,
+  "frase": "Qual é o seu problema de pesquisa?",
+  "cor": [
+   "#FFC15E",
+   "#E3DBFD",
+   "#B8A6F5"
+  ],
+  "dur": 16.5,
+  "icone": "lupa",
+  "A": "“O meu trabalho é sobre mulheres, revistas e educação nos anos 1950.”",
+  "B": "“Quero saber o que as leitoras diziam sobre a escola nas cartas que uma revista publicou entre 1950 e 1959.”",
+  "livro": "capa-banca-selecao",
+  "fim": "31 perguntas no livro grátis para a seleção"
+ },
+ {
+  "tipo": "parecer",
+  "data": "2027-02-09",
+  "nome": "referencial",
+  "hora": 20,
+  "frase": "O referencial teórico não aparece na análise.",
+  "cor": [
+   "#FFB79B",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "elo",
+  "A": "Você apresentou os autores no começo e depois não usou os conceitos deles.",
+  "B": "Em cada parte da análise, volte a um conceito e mostre o que ele ajuda a ver no material.",
+  "fim": "Conceito que não trabalha pode sair"
+ },
+ {
+  "tipo": "mito",
+  "data": "2027-02-11",
+  "nome": "parafrase",
+  "hora": 20,
+  "frase": "Paráfrase dispensa a referência.",
+  "cor": [
+   "#C9E4D6",
+   "#E3DBFD",
+   "#FFC15E"
+  ],
+  "dur": 16.5,
+  "icone": "balao",
+  "r": "Mito",
+  "A": "As palavras são suas, mas a ideia continua sendo de outra pessoa. O nome e o ano precisam aparecer.",
+  "fim": "Mudou a frase? A fonte fica"
+ },
+ {
+  "tipo": "palavra",
+  "data": "2027-02-12",
+  "nome": "coautoria",
+  "hora": 20,
+  "frase": "Coautoria",
+  "cor": [
+   "#C9E4D6",
+   "#FFB79B",
+   "#DDBDF2"
+  ],
+  "dur": 16.5,
+  "livro": "capa-dicionario",
+  "fim": "São 86 palavras no dicionário grátis",
+  "img": "coautoria",
+  "A": "É assinar um texto com outras pessoas. Quem assina participou e responde pelo resultado, inclusive pelos erros.",
+  "B": "Combine a ordem dos nomes antes da primeira linha escrita e registre em um e-mail o que cada pessoa vai fazer."
+ },
+ {
+  "tipo": "antes",
+  "data": "2027-02-13",
+  "nome": "ressaltar",
+  "hora": 20,
+  "frase": "É importante ressaltar que os estudantes faltam mais às sextas-feiras.",
+  "cor": [
+   "#E3DBFD",
+   "#C9E4D6",
+   "#FFC15E"
+  ],
+  "dur": 16.5,
+  "icone": "lapis",
+  "A": "Os estudantes faltam mais às sextas-feiras.",
+  "B": "O aviso saiu e a informação ficou. Se é importante, a frase mostra sozinha.",
+  "fim": "Corte o aviso e deixe o fato"
+ },
+ {
+  "tipo": "banca",
+  "data": "2027-02-14",
+  "nome": "suficiente",
+  "hora": 12,
+  "frase": "Esse material é suficiente?",
+  "cor": [
+   "#B8A6F5",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "gavetas",
+  "A": "“Quanto mais, melhor.”",
+  "B": "“Vou ler todas as cartas da seção, porque são poucas. Se fossem milhares, eu sortearia por ano. O critério está na página 24.”",
+  "livro": "capa-banca-qualificacao",
+  "fim": "40 perguntas no livro grátis para a qualificação"
+ },
+ {
+  "tipo": "parecer",
+  "data": "2027-02-16",
+  "nome": "contribuicao",
+  "hora": 20,
+  "frase": "A contribuição do artigo não fica evidente.",
+  "cor": [
+   "#DDBDF2",
+   "#E3DBFD",
+   "#FFD9A8"
+  ],
+  "dur": 16.5,
+  "icone": "estrela",
+  "A": "O texto está correto, mas não diz o que acrescenta ao que já se sabia.",
+  "B": "Complete: “Antes deste estudo, não se sabia que...”. Leve a resposta para o resumo e para a conclusão.",
+  "fim": "Conte o que mudou depois da sua pesquisa"
+ },
+ {
+  "tipo": "mito",
+  "data": "2027-02-18",
+  "nome": "recuo",
+  "hora": 20,
+  "frase": "Citação com mais de três linhas vai em um bloco separado.",
+  "cor": [
+   "#B8A6F5",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "aspas",
+  "r": "Verdade",
+  "A": "É a regra da ABNT: ela fica recuada, com letra menor e sem aspas. Até três linhas, vai no meio do texto, com aspas.",
+  "fim": "Conte as linhas antes de formatar"
+ },
+ {
+  "tipo": "palavra",
+  "data": "2027-02-19",
+  "nome": "orcid",
+  "hora": 20,
+  "frase": "ORCID",
+  "cor": [
+   "#FFD9A8",
+   "#E3DBFD",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "livro": "capa-dicionario",
+  "fim": "São 86 palavras no dicionário grátis",
+  "img": "orcid",
+  "A": "Número de 16 dígitos que identifica você em qualquer revista do mundo, mesmo que o seu nome mude.",
+  "B": "O cadastro é gratuito, em orcid.org. Use um e-mail pessoal e tenha uma conta só."
+ },
+ {
+  "tipo": "antes",
+  "data": "2027-02-20",
+  "nome": "dados",
+  "hora": 20,
+  "frase": "Os dados foram coletados, analisados e interpretados.",
+  "cor": [
+   "#FFB79B",
+   "#C9E4D6",
+   "#E3DBFD"
+  ],
+  "dur": 16.5,
+  "icone": "gavetas",
+  "A": "Li as 74 cartas duas vezes e separei cada uma pelo assunto principal.",
+  "B": "Agora aparece quem fez, com que material e de que jeito.",
+  "fim": "Conte cada passo que você deu"
+ },
+ {
+  "tipo": "banca",
+  "data": "2027-02-21",
+  "nome": "tese",
+  "hora": 12,
+  "frase": "Qual é a tese da sua tese?",
+  "cor": [
+   "#FFC15E",
+   "#E3DBFD",
+   "#B8A6F5"
+  ],
+  "dur": 16.5,
+  "icone": "aspas",
+  "A": "“A minha tese é sobre cartas de leitoras.”",
+  "B": "“Defendo que as cartas foram um lugar de negociação sobre a escola, em que as famílias punham preço no que a lei tratava como dever.”",
+  "livro": "capa-banca-defesa",
+  "fim": "48 perguntas no livro grátis para a defesa"
+ },
+ {
+  "tipo": "parecer",
+  "data": "2027-02-23",
+  "nome": "descritivo",
+  "hora": 20,
+  "frase": "O texto é excessivamente descritivo.",
+  "cor": [
+   "#FFB79B",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "balao",
+  "A": "Você conta bem o que encontrou, e falta explicar o que aquilo significa.",
+  "B": "Depois de cada descrição, escreva uma frase que responda: e o que isso mostra?",
+  "fim": "Descreva menos e explique mais"
+ },
+ {
+  "tipo": "mito",
+  "data": "2027-02-25",
+  "nome": "reaproveitar",
+  "hora": 20,
+  "frase": "Posso republicar um texto meu sem avisar, porque fui eu que escrevi.",
+  "cor": [
+   "#C9E4D6",
+   "#E3DBFD",
+   "#FFC15E"
+  ],
+  "dur": 16.5,
+  "icone": "caderno",
+  "r": "Mito",
+  "A": "Isso se chama autoplágio. Quem lê precisa saber que aquela parte já saiu em outro lugar.",
+  "fim": "Cite a si como citaria outra pessoa"
+ },
+ {
+  "tipo": "palavra",
+  "data": "2027-02-26",
+  "nome": "predatoria",
+  "hora": 20,
+  "frase": "Revista predatória",
+  "cor": [
+   "#C9E4D6",
+   "#FFB79B",
+   "#DDBDF2"
+  ],
+  "dur": 16.5,
+  "livro": "capa-dicionario",
+  "fim": "São 86 palavras no dicionário grátis",
+  "img": "predatoria",
+  "A": "Publicação que cobra para pôr artigos no ar sem fazer a avaliação que promete.",
+  "B": "Recebeu um convite inesperado? Abra dois artigos, procure a revista em uma base conhecida e pergunte à biblioteca antes de pagar."
+ },
+ {
+  "tipo": "antes",
+  "data": "2027-02-27",
+  "nome": "conclusao",
+  "hora": 20,
+  "frase": "Conclui-se que a educação é muito importante para a sociedade.",
+  "cor": [
+   "#E3DBFD",
+   "#C9E4D6",
+   "#FFC15E"
+  ],
+  "dur": 16.5,
+  "icone": "lampada",
+  "A": "Nas três escolas, as famílias foram mais às reuniões quando o horário passou para a noite.",
+  "B": "A conclusão responde à pergunta da pesquisa e só vale para aquele estudo.",
+  "fim": "Conclua com um achado"
+ },
+ {
+  "tipo": "banca",
+  "data": "2027-02-28",
+  "nome": "idioma",
+  "hora": 12,
+  "frase": "Você lê em outra língua?",
+  "cor": [
+   "#B8A6F5",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "balao",
+  "A": "“Tenho inglês básico, mas uso o tradutor.”",
+  "B": "“Leio em espanhol sem dificuldade. Em inglês, leio devagar, com dicionário. Foi assim que li dois artigos que estão na bibliografia.”",
+  "livro": "capa-banca-selecao",
+  "fim": "31 perguntas no livro grátis para a seleção"
+ },
+ {
+  "tipo": "parecer",
+  "data": "2027-03-02",
+  "nome": "citacoes",
+  "hora": 20,
+  "frase": "Há excesso de citações diretas.",
+  "cor": [
+   "#DDBDF2",
+   "#E3DBFD",
+   "#FFD9A8"
+  ],
+  "dur": 16.5,
+  "icone": "aspas",
+  "A": "A sua voz sumiu no meio das aspas.",
+  "B": "Deixe entre aspas só o que perde força com outras palavras. O resto vira paráfrase, com a fonte.",
+  "fim": "Fique só com as citações que você comenta"
+ },
+ {
+  "tipo": "mito",
+  "data": "2027-03-04",
+  "nome": "primeira-pessoa",
+  "hora": 20,
+  "frase": "Texto acadêmico nunca pode ter primeira pessoa.",
+  "cor": [
+   "#B8A6F5",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "lapis",
+  "r": "Mito",
+  "A": "Depende da área e da revista. Em muitas pesquisas de Humanas, “entrevistei” é comum e deixa claro quem fez.",
+  "fim": "Abra um artigo da revista e veja como escrevem"
+ },
+ {
+  "tipo": "palavra",
+  "data": "2027-03-05",
+  "nome": "doi",
+  "hora": 20,
+  "frase": "DOI",
+  "cor": [
+   "#FFD9A8",
+   "#E3DBFD",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "livro": "capa-dicionario",
+  "fim": "São 86 palavras no dicionário grátis",
+  "img": "doi",
+  "A": "É o código de um documento digital. Endereços de sites mudam, e o DOI continua apontando para o mesmo artigo.",
+  "B": "Escreva https://doi.org/ antes do código e abra no navegador. Teste cada um antes da entrega."
+ },
+ {
+  "tipo": "antes",
+  "data": "2027-03-06",
+  "nome": "fato",
+  "hora": 20,
+  "frase": "Isso ocorre devido ao fato de que não há transporte no período noturno.",
+  "cor": [
+   "#FFB79B",
+   "#C9E4D6",
+   "#E3DBFD"
+  ],
+  "dur": 16.5,
+  "icone": "calendario",
+  "A": "Isso acontece porque não há ônibus à noite.",
+  "B": "“Devido ao fato de que” virou “porque”, e o transporte virou ônibus.",
+  "fim": "Prefira a palavra curta"
+ },
+ {
+  "tipo": "banca",
+  "data": "2027-03-07",
+  "nome": "instrumento",
+  "hora": 12,
+  "frase": "Você testou o roteiro ou o questionário?",
+  "cor": [
+   "#FFC15E",
+   "#E3DBFD",
+   "#B8A6F5"
+  ],
+  "dur": 16.5,
+  "icone": "chave",
+  "A": "“Vou aplicar direto, está bem claro.”",
+  "B": "“Testei a ficha em dez cartas. Faltava um campo para quem respondia. Acrescentei e refiz as dez.”",
+  "livro": "capa-banca-qualificacao",
+  "fim": "40 perguntas no livro grátis para a qualificação"
+ },
+ {
+  "tipo": "parecer",
+  "data": "2027-03-09",
+  "nome": "titulo",
+  "hora": 20,
+  "frase": "O título não corresponde ao conteúdo.",
+  "cor": [
+   "#FFB79B",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "jornal",
+  "A": "O título promete um assunto maior ou diferente do que o artigo entrega.",
+  "B": "Junte no título o tema, o material e o período. Depois confira se o resumo diz a mesma coisa.",
+  "fim": "Deixe o título para a última revisão"
+ },
+ {
+  "tipo": "mito",
+  "data": "2027-03-11",
+  "nome": "resumo",
+  "hora": 20,
+  "frase": "É mais fácil escrever o resumo por último.",
+  "cor": [
+   "#C9E4D6",
+   "#E3DBFD",
+   "#FFC15E"
+  ],
+  "dur": 16.5,
+  "icone": "prancha",
+  "r": "Verdade",
+  "A": "No fim, você já sabe o que encontrou. Se o congresso pedir antes, escreva uma versão e ajuste depois.",
+  "fim": "Resumo bom conta o resultado"
+ },
+ {
+  "tipo": "palavra",
+  "data": "2027-03-12",
+  "nome": "ementa",
+  "hora": 20,
+  "frase": "Ementa",
+  "cor": [
+   "#C9E4D6",
+   "#FFB79B",
+   "#DDBDF2"
+  ],
+  "dur": 16.5,
+  "livro": "capa-dicionario",
+  "fim": "São 86 palavras no dicionário grátis",
+  "img": "ementa",
+  "A": "Resumo do que uma disciplina, um curso ou um dossiê vai tratar.",
+  "B": "Guarde as ementas de tudo o que cursar. Anos depois, em um concurso ou uma transferência, elas podem ser exigidas."
+ },
+ {
+  "tipo": "antes",
+  "data": "2027-03-13",
+  "nome": "autor",
+  "hora": 20,
+  "frase": "O autor fala sobre a memória em sua obra.",
+  "cor": [
+   "#E3DBFD",
+   "#C9E4D6",
+   "#FFC15E"
+  ],
+  "dur": 16.5,
+  "icone": "estante",
+  "A": "Para Souza (2018), lembrar é escolher o que contar.",
+  "B": "“Fala sobre” não diz nada. A frase nova já entrega a ideia.",
+  "fim": "Conte o que a pessoa defende"
+ },
+ {
+  "tipo": "banca",
+  "data": "2027-03-14",
+  "nome": "eticap",
+  "hora": 12,
+  "frase": "Que cuidados éticos você tomou?",
+  "cor": [
+   "#B8A6F5",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "flor",
+  "A": "“Não precisava, eram só documentos.”",
+  "B": "“Usei as iniciais e tirei o nome das cidades pequenas. O acervo autorizou a reprodução das páginas, e a autorização está no anexo B.”",
+  "livro": "capa-banca-defesa",
+  "fim": "48 perguntas no livro grátis para a defesa"
+ },
+ {
+  "tipo": "parecer",
+  "data": "2027-03-16",
+  "nome": "recorte",
+  "hora": 20,
+  "frase": "O recorte temporal precisa ser justificado.",
+  "cor": [
+   "#DDBDF2",
+   "#E3DBFD",
+   "#FFD9A8"
+  ],
+  "dur": 16.5,
+  "icone": "calendario",
+  "A": "Falta dizer por que a pesquisa começa em um ano e termina em outro.",
+  "B": "Procure um motivo nas fontes: uma lei, a abertura de uma escola ou o fim de uma revista.",
+  "fim": "Toda data precisa de um porquê"
+ },
+ {
+  "tipo": "mito",
+  "data": "2027-03-18",
+  "nome": "bolsa",
+  "hora": 20,
+  "frase": "Sem bolsa, não dá para entrar na pós.",
+  "cor": [
+   "#B8A6F5",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "moeda",
+  "r": "Mito",
+  "A": "A vaga e a bolsa costumam ser decisões separadas. Muita gente cursa trabalhando, e o edital explica como cada programa distribui as bolsas.",
+  "fim": "Procure a palavra “bolsa” no edital"
+ },
+ {
+  "tipo": "palavra",
+  "data": "2027-03-19",
+  "nome": "epigrafe",
+  "hora": 20,
+  "frase": "Epígrafe",
+  "cor": [
+   "#FFD9A8",
+   "#E3DBFD",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "livro": "capa-dicionario",
+  "fim": "São 86 palavras no dicionário grátis",
+  "img": "epigrafe",
+  "A": "Citação curta posta na abertura do trabalho ou de um capítulo. É opcional.",
+  "B": "Vá ao livro, confira a frase e anote a página. Se não encontrar a origem, troque por outra."
+ },
+ {
+  "tipo": "antes",
+  "data": "2027-03-20",
+  "nome": "longa",
+  "hora": 20,
+  "frase": "A escola, que fica no centro, que foi fundada em 1932 e que atende 600 alunos, participou.",
+  "cor": [
+   "#FFB79B",
+   "#C9E4D6",
+   "#E3DBFD"
+  ],
+  "dur": 16.5,
+  "icone": "casa",
+  "A": "A escola participou da pesquisa. Fundada em 1932, ela fica no centro e atende 600 alunos.",
+  "B": "Uma frase virou duas, e o mais importante veio primeiro.",
+  "fim": "Muito “que”? Ponha um ponto"
+ },
+ {
+  "tipo": "banca",
+  "data": "2027-03-21",
+  "nome": "mudar",
+  "hora": 12,
+  "frase": "Você aceitaria mudar o projeto?",
+  "cor": [
+   "#FFC15E",
+   "#E3DBFD",
+   "#B8A6F5"
+  ],
+  "dur": 16.5,
+  "icone": "chave",
+  "A": "“Mudo tudo o que vocês quiserem.”",
+  "B": "“Aceito mudar o recorte e as leituras. Gostaria de manter as cartas, porque é delas que vem a pergunta. O período, por exemplo, podemos rever.”",
+  "livro": "capa-banca-selecao",
+  "fim": "31 perguntas no livro grátis para a seleção"
+ },
+ {
+  "tipo": "parecer",
+  "data": "2027-03-23",
+  "nome": "secoes",
+  "hora": 20,
+  "frase": "As seções do artigo estão desarticuladas.",
+  "cor": [
+   "#FFB79B",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "quebra",
+  "A": "Cada parte funciona sozinha, mas uma não leva à outra.",
+  "B": "Escreva em uma linha o que cada seção responde. Se a ordem não fizer sentido na lista, mude no texto.",
+  "fim": "Teste a ordem com uma lista de uma página"
+ },
+ {
+  "tipo": "mito",
+  "data": "2027-03-25",
+  "nome": "preprint",
+  "hora": 20,
+  "frase": "Preprint é um artigo que já passou por avaliação.",
+  "cor": [
+   "#C9E4D6",
+   "#E3DBFD",
+   "#FFC15E"
+  ],
+  "dur": 16.5,
+  "icone": "tela",
+  "r": "Mito",
+  "A": "Preprint é a versão que circula antes da avaliação. Pode ser lido e citado, desde que você diga que é um preprint.",
+  "fim": "Veja em que fase está o texto que você cita"
+ },
+ {
+  "tipo": "palavra",
+  "data": "2027-03-26",
+  "nome": "supressao",
+  "hora": 20,
+  "frase": "Supressão",
+  "cor": [
+   "#C9E4D6",
+   "#FFB79B",
+   "#DDBDF2"
+  ],
+  "dur": 16.5,
+  "livro": "capa-dicionario",
+  "fim": "São 86 palavras no dicionário grátis",
+  "img": "supressao",
+  "A": "É a parte que você retirou de uma citação. No lugar do corte entram reticências entre colchetes: [...].",
+  "B": "O corte precisa respeitar o sentido. Depois de editar, releia a frase inteira ao lado do original."
+ },
+ {
+  "tipo": "antes",
+  "data": "2027-03-27",
+  "nome": "mesma",
+  "hora": 20,
+  "frase": "Quanto à metodologia, a mesma é qualitativa.",
+  "cor": [
+   "#E3DBFD",
+   "#C9E4D6",
+   "#FFC15E"
+  ],
+  "dur": 16.5,
+  "icone": "mic",
+  "A": "A pesquisa é qualitativa e se apoia em doze entrevistas.",
+  "B": "“A mesma” saiu, e o leitor descobriu de onde vêm os dados.",
+  "fim": "Repita o nome ou refaça a frase"
+ },
+ {
+  "tipo": "banca",
+  "data": "2027-03-28",
+  "nome": "maduro",
+  "hora": 12,
+  "frase": "E se disserem que o trabalho não está maduro?",
+  "cor": [
+   "#B8A6F5",
+   "#FFD9A8",
+   "#C9E4D6"
+  ],
+  "dur": 16.5,
+  "icone": "flor",
+  "A": "“Eu fiz o melhor que pude.”",
+  "B": "“Entendo. Para eu saber por onde começar, o que falta primeiro: a pergunta, a leitura das cartas ou o texto?”",
+  "livro": "capa-banca-qualificacao",
+  "fim": "40 perguntas no livro grátis para a qualificação"
+ },
+ {
+  "tipo": "parecer",
+  "data": "2027-03-30",
+  "nome": "modificacoes",
+  "hora": 20,
+  "frase": "Recomendo a publicação com modificações.",
+  "cor": [
+   "#DDBDF2",
+   "#E3DBFD",
+   "#FFD9A8"
+  ],
+  "dur": 16.5,
+  "icone": "carta",
+  "A": "Boa notícia: a pessoa que avaliou quer ver o artigo publicado, depois dos ajustes.",
+  "B": "Faça uma tabela com cada pedido, o que você mudou e a página. Envie junto com a nova versão.",
+  "fim": "Comemore e depois faça a tabela"
  }
 ]
