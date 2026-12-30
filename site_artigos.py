@@ -173,7 +173,7 @@ SOBRE = """<h1>Sobre o Onde Submeter</h1>
 <dl><dt>E-mail</dt><dd><a href="mailto:ondesubmeter@gmail.com">ondesubmeter@gmail.com</a></dd><dt>Instagram</dt><dd><a href="https://www.instagram.com/ondesubmeter/">@ondesubmeter</a></dd></dl>
 <h2>Quer divulgar uma chamada?</h2><p>É gratuito. Mande o link da chamada, o prazo de envio e a titulação exigida.</p><p><a class="bt" href="mailto:ondesubmeter@gmail.com?subject=Divulgar%20uma%20chamada">Enviar uma chamada</a><a class="bt" href="mailto:ondesubmeter@gmail.com?subject=Corre%C3%A7%C3%A3o%20no%20site">Avisar de um erro</a></p>
 <h2>Comprou um guia?</h2><p>O pagamento, a entrega e o reembolso são feitos pela Hotmart, com prazo de 7 dias para desistir da compra. Para dúvidas sobre o conteúdo do guia, escreva para nós.</p>
-<h2>Como o projeto se mantém</h2><p>Vendemos cinco <a href="/#guias">guias ilustrados</a>, e o site pode exibir anúncios do Google. Nenhum dos dois influencia as chamadas divulgadas.</p><p class="pq">Usamos o seu e-mail apenas para responder à mensagem. Veja a página de <a href="/privacidade.html">privacidade</a>.</p>"""
+<h2>Como o projeto se mantém</h2><p>Vendemos cinco <a href="/#estante">guias ilustrados</a>, e o site pode exibir anúncios do Google. Nenhum dos dois influencia as chamadas divulgadas.</p><p class="pq">Usamos o seu e-mail apenas para responder à mensagem. Veja a página de <a href="/privacidade.html">privacidade</a>.</p>"""
 
 AJUDA = """<h1>Antes de enviar seu artigo</h1><dl><dt>Normas</dt><dd>Leia as regras da revista antes de preparar o arquivo.</dd><dt>Prazo</dt><dd>Confira a data na página da revista, porque ela pode mudar.</dd><dt>Qualis</dt><dd>“Confirmar” indica que a informação não foi encontrada na revista.</dd><dt>Taxa</dt><dd>Algumas revistas cobram para publicar. Isso também está nas normas.</dd></dl>
 {{vira}}<h2>Os botões das fichas</h2><ul class="us"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1zM12 6v14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>Revista</b>Abre a chamada no site da revista.</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3 3 10l7 3 3 8zM21 3 10 13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>Enviar</b>Manda a chamada para outra pessoa.</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 22h4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>Lembrar</b>Cria um aviso no Google Agenda, 7 dias antes.</div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18l-7-5-7 5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b>Salvar</b>Guarda a ficha neste aparelho.</div></li></ul>"""
@@ -227,8 +227,7 @@ def _abas(itens):
 def _pagina(molde, caminho, titulo, resumo, esq, dir_, abas, atual, classe="", imagem="capa.png", dados=None, pe=""):
     e = html.escape
     ld = f'\n<script type="application/ld+json">{json.dumps(dados, ensure_ascii=False)}</script>' if dados else ""
-    atual_menu = "/#textos" if atual == "/artigos/" else atual
-    menu = molde[1].replace(f'href="{atual_menu}"', f'href="{atual_menu}" aria-current="page"')
+    menu = molde[1].replace(f'href="{atual}"', f'href="{atual}" aria-current="page"')
     script = f"<script>{JS}</script>" if atual == "/artigos/" else ""
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
