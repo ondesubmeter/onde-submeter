@@ -261,11 +261,46 @@ def no_ar(hoje):
     return [a[2:] for a in novos] + ARTIGOS
 
 
-def cartoes(hoje):
-    """Carrossel "Para ler" da pagina inicial. O clique abre o texto em uma janela (script em site_modelo.html)."""
-    return "".join(
-        f'<li><img src="artigos/img/{a[3]}.webp" width="1200" height="570" loading="lazy" alt=""><h3>{a[1]}</h3><p>{a[2]}</p>'
-        f'<div><b>{TEMA[a[0]]}</b><a class="bt" href="/artigos/{a[0]}.html" aria-label="Ler: {a[1]}">Ler</a></div></li>' for a in no_ar(hoje))
+def jornal(hoje):
+    """Area de artigos da pagina inicial, como um portal de noticias. O clique abre o texto em uma janela
+    (script em site_modelo.html). O mais recente vira manchete; o alto da pagina varia os assuntos."""
+    lista = no_ar(hoje)
+    resto, vistos = list(lista), set()
+
+    def tira(n):
+        saida = []
+        for a in [a for a in resto]:
+            if len(saida) < n and TEMA[a[0]] not in vistos:
+                vistos.add(TEMA[a[0]])
+                saida.append(a)
+        saida += [a for a in resto if a not in saida][:n - len(saida)]
+        for a in saida:
+            resto.remove(a)
+        return saida
+
+    selo = lambda a: f'<i style="background:{TEMAS[TEMA[a[0]]]}">{TEMA[a[0]]}</i>'
+    foto = lambda a: f'<img src="artigos/img/{a[3]}.webp" width="1200" height="570" loading="lazy" alt="">'
+
+    def item(a, classe="", com_foto=True, com_selo=True, com_resumo=True):
+        return (f'<a class="{classe}" href="/artigos/{a[0]}.html">{foto(a) if com_foto else ""}{selo(a) if com_selo else ""}'
+                f'<h3>{a[1]}</h3>{f"<p>{a[2]}</p>" if com_resumo else ""}</a>')
+    manchete, ao_lado, curtas = tira(1)[0], tira(2), tira(4)
+    a, m, d = DATAS.get(manchete[0], DATA).split("-")
+    blocos = ""
+    for nome, cor in TEMAS.items():
+        do_tema = [x for x in resto if TEMA[x[0]] == nome]
+        if not do_tema:
+            continue
+        fotos = 2 if nome == "Escrever" else 1
+        blocos += (f'<section class="ed ed{fotos}" style="--c:{cor}"><h3 class="tt"><a href="/artigos/#{nome}">{nome}</a></h3><div class="fs">'
+                   + "".join(item(x, "", com_selo=False) for x in do_tema[:fotos]) + "</div>"
+                   + (f'<div class="ls">{"".join(item(x, "", False, False, False) for x in do_tema[fotos:fotos + 6])}</div>' if do_tema[fotos:] else "")
+                   + "</section>")
+    return (f'<div class="topo"><h2>Para ler</h2><span>Atualizado em {int(d)} de {MESES[int(m) - 1]} de {a}</span></div>'
+            f'<nav class="as" aria-label="Assuntos dos artigos">{"".join(f"""<a href="/artigos/#{n}" style="--c:{c}">{n}</a>""" for n, c in TEMAS.items())}<a class="td" href="/artigos/">Todos os textos</a></nav>'
+            f'<div class="alto">{item(manchete, "mn")}<div class="al">{"".join(item(x, com_resumo=False) for x in ao_lado)}</div>'
+            f'<div class="cu"><h3 class="tt">Mais textos</h3>{"".join(item(x, "", False, True, False) for x in curtas)}</div></div>'
+            f'<div class="eds">{blocos}</div>')
 
 
 def paginas(saida, hoje, modelo):
