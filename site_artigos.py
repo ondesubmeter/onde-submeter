@@ -7,8 +7,15 @@ import hashlib
 import html
 import json
 import re
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 from site_artigos_novos import NOVOS
+
+# Artigos diarios (motor_artigos.py): um arquivo por dia em site_diarios/, com a ilustracao de mesmo nome do endereco.
+for _arq in sorted((Path(__file__).parent / "site_diarios").glob("20*.json")):
+    _d = json.loads(_arq.read_text(encoding="utf-8"))
+    NOVOS.append((_d["data"], _d["tema"], _d["slug"], _d["titulo"], _d["resumo"], _d["slug"], _d["alt"], _d["texto"]))
 
 URL = "https://ondesubmeter.com.br/"
 MESES = "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro".split()
@@ -134,16 +141,16 @@ ARTIGOS = [
 <p>O livro <a href="/livro/diante-da-banca-de-qualificacao.pdf">Diante da banca, de qualificação</a>, gratuito, tem 40 perguntas comentadas, modelos de carta e de cronograma, e a lista das normas consultadas.</p>"""),
 ]
 DATA = "2026-12-28"
-# Hora em que os textos entraram no ar (horario de Brasilia). Os semanais entram com o site, as 6h03.
+# Hora em que os textos entraram no ar (horario de Brasilia). Os outros entram as 8h do dia deles.
 HORAS = {"2026-12-28": "17:35", "2026-12-29": "22:56"}
 
 
 def quando(slug):
     """Data e hora de publicacao: (ISO com fuso, por extenso, curta)."""
     dia = DATAS.get(slug, DATA)
-    hora = HORAS.get(dia, "06:03")
+    hora = HORAS.get(dia, "08:00")
     a, m, d = dia.split("-")
-    h = f"{int(hora[:2])}h{hora[3:]}"
+    h = f"{int(hora[:2])}h{hora[3:]}".removesuffix("00")
     return f"{dia}T{hora}:00-03:00", f"{int(d)} de {MESES[int(m) - 1]} de {a}, às {h}", f"{d}/{m}/{a}, {h}"
 
 # Numero do bloco "In-article" criado no AdSense (data-ad-slot). Vazio: nenhum anuncio aparece.
@@ -266,7 +273,10 @@ def _pagina_texto(molde, caminho, titulo, resumo, miolo, imagem="capa.png", dado
 
 
 def no_ar(hoje):
-    """Os semanais entram na sua data, e o mais recente fica em primeiro."""
+    """Cada texto entra as 8h da sua data, e o mais recente fica em primeiro."""
+    agora = datetime.now(timezone.utc) - timedelta(hours=3)
+    if hoje == agora.date() and agora.hour < 8:
+        hoje -= timedelta(days=1)
     novos = sorted((a for a in NOVOS if a[0] <= hoje.isoformat()), key=lambda a: a[0], reverse=True)
     return [a[2:] for a in novos] + ARTIGOS
 
@@ -290,7 +300,7 @@ def _topo(lista, h="h2"):
             f'<nav class="as" aria-label="Assuntos dos artigos"><a href="/artigos/" data-v="" style="--c:#FCFBFF">Início</a>{temas}<a class="td" href="/artigos/#Todos" data-v="Todos">Todos os textos</a></nav>')
 
 
-def jornal(hoje, h="h2"):
+def jornal(hoje, h="h2", limite=60):
     """Caixa branca "Pesquisa em pauta", como um portal de noticias. Assuntos, lista e materias abrem nela mesma (docs/portal.js).
     O texto mais recente vira manchete; o alto da pagina varia os assuntos."""
     lista = no_ar(hoje)
@@ -307,6 +317,7 @@ def jornal(hoje, h="h2"):
             resto.remove(a)
         return saida
 
+    mais = '<p class="qt mais"><a class="vt" href="/artigos/#Todos">Ver os textos mais antigos</a></p>' if len(lista) > limite else ""
     manchete, ao_lado, curtas = tira(1)[0], tira(2), tira(4)
     blocos = ""
     for nome, cor in TEMAS.items():
@@ -321,7 +332,7 @@ def jornal(hoje, h="h2"):
     return (_topo(lista, h) + f'<div id="capa-jornal"><div class="alto">{_item(manchete, "mn")}<div class="al">{"".join(_item(x, resumo=False) for x in ao_lado)}</div>'
             f'<div class="cu"><h3 class="tt">Mais textos</h3>{"".join(_item(x, "", False, True, False) for x in curtas)}</div></div>'
             f'<div class="eds">{blocos}</div></div>'
-            f'<div id="lista-jornal" hidden><p class="qt" role="status"></p><div class="gd3">{"".join(_item(x) for x in lista)}</div></div><div id="materia" hidden></div>')
+            f'<div id="lista-jornal" hidden><p class="qt" role="status"></p><div class="gd3">{"".join(_item(x) for x in lista[:limite])}</div>{mais}</div><div id="materia" hidden></div>')
 
 
 def _materia(a, lista):
@@ -359,7 +370,7 @@ def paginas(saida, hoje, modelo):
     autor = {"@type": "Organization", "name": "Onde Submeter", "url": URL}
     (saida / "artigos" / "index.html").write_text(_pagina_texto(
         molde, "artigos/", "Pesquisa em pauta: artigos", "Textos sobre publicação de artigos, metodologia, seleção e orientação para quem pesquisa em Humanas.",
-        jornal(hoje, "h1")), encoding="utf-8")
+        jornal(hoje, "h1", 9999)), encoding="utf-8")
     for a in ARTIGOS_HOJE:
         slug, titulo, resumo, img = a[:4]
         iso = quando(slug)[0]

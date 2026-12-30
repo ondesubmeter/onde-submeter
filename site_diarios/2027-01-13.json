@@ -1,0 +1,33 @@
+{
+ "data": "2027-01-13",
+ "tema": "Banca",
+ "slug": "errata-e-versao-final-depois-da-defesa",
+ "titulo": "Errata e versão final: o que fazer depois da defesa",
+ "resumo": "Os prazos de quatro universidades, um modelo de errata e a lista do que conferir antes da entrega.",
+ "alt": "Ilustração de uma placa com os dizeres versão final ao lado de um arquivo e um lápis",
+ "cena": {
+  "fundo": "rosa",
+  "placa": [
+   "versão final"
+  ],
+  "icones": [
+   "arquivo",
+   "lapis"
+  ]
+ },
+ "texto": "<p class=\"ld\">A banca aprovou, as fotos foram tiradas, e parece que acabou. Falta um passo. Em geral, o título só sai depois da entrega da versão final e dos documentos, e o prazo começa a correr no mesmo dia.</p>\n<h2>Quanto tempo você tem</h2><p>Depende da universidade e, muitas vezes, do curso. Estes são os prazos que encontramos em quatro delas:</p>\n<div class=\"t\"><table><tr><th>Onde</th><th>Prazo para entregar</th></tr><tr><td>Pedagogia, UFMG (TCC)</td><td>15 dias</td></tr><tr><td>Pós-graduação, UFG</td><td>Até 60 dias</td></tr><tr><td>Pós em Letras, UFJF</td><td>Até 60 dias</td></tr><tr><td>Normas da UFPE (dissertação e tese)</td><td>Até 90 dias para os ajustes</td></tr></table></div><p>Procure “versão final” no regimento do seu curso e leia a ata antes de assinar. O que a banca exigiu costuma estar escrito ali.</p>\n<h2>Exigência e sugestão</h2><p>Espere dois dias e releia as anotações. Separe o que foi exigido do que foi sugerido. Uma data errada, uma citação sem fonte ou um trecho que contradiz a conclusão entram na primeira lista. “Daria para comparar com outra cidade” quase sempre entra na segunda e pode virar um artigo. Na dúvida, pergunte a quem orienta o que precisa mudar antes da entrega.</p>\n<h2>Para que serve a errata</h2><p>É uma lista de erros descobertos depois que o texto ficou pronto, com a forma certa ao lado. Ela resolve o caso de quem percebeu um engano entre a entrega à banca e o dia da defesa. Leve uma folha impressa para cada pessoa e avise no começo da fala.</p>\n<div class=\"ex\"><b>Um modelo, com dados inventados</b><p>LEITORA, Ana. <strong>O que diziam as leitoras</strong>. 2026. Dissertação (Mestrado em Educação), Universidade, Cidade, 2026.</p><p>Folha 62, linha 14. Onde se lê: 72 cartas. Leia-se: 74 cartas.</p><p>Folha 88, linha 3. Onde se lê: 1957. Leia-se: 1955.</p></div>\n<p>Ponha na errata o que muda o sentido: número, nome, data. Vírgula e erro de digitação você corrige direto na versão final. A biblioteca da universidade costuma ter um modelo próprio, e vale o dela.</p>\n<h2>O que conferir antes de entregar</h2>\n<ul><li>O título está igual na capa, na folha de aprovação e no sistema.</li><li>A folha de aprovação tem a data, os nomes e as assinaturas.</li><li>A ficha catalográfica foi feita pela biblioteca ou pelo sistema dela.</li><li>A agência que pagou a bolsa aparece nos agradecimentos.</li><li>O sumário foi atualizado, e as páginas conferem.</li><li>As citações e a lista de referências foram comparadas nos dois sentidos.</li><li>O PDF abre em outro computador, com as letras certas.</li><li>O termo de autorização para o repositório está assinado.</li></ul>\n<h2>Peça outra leitura</h2><p>Depois de meses com o mesmo texto, você deixa de ver os erros. Entregue a alguém só o título, o resumo e a primeira página, que são o que mais gente vai ler. Um nome trocado nos agradecimentos incomoda por muitos anos.</p>\n<h2>Achou um erro depois do depósito</h2><p>Escreva para a secretaria ou para a biblioteca, explique em duas linhas e mande a correção pronta. Se o engano muda um resultado, faça isso logo. Um deslize de digitação pode ficar como está.</p>\n<h2>O que atualizar em seguida</h2><p>Registre no Lattes o ano de conclusão, o título e o nome de quem orientou. Ponha no ORCID o link do trabalho no repositório. Se houve bolsa, envie o relatório final. E mande um e-mail curto a cada pessoa da banca, com o link e uma frase sobre o que a leitura dela mudou no texto.</p>\n<p>Para se preparar para o dia, veja <a href=\"/artigos/perguntas-que-a-banca-faz-na-defesa.html\">as perguntas que a banca costuma fazer</a>. O livro <a href=\"/livro/diante-da-banca-de-defesa.pdf\">Diante da banca, de defesa</a>, gratuito, traz a lista completa para marcar.</p>\n<h2>Fontes</h2><p class=\"f\">UNIVERSIDADE FEDERAL DE GOIÁS. <strong>Resolução CEPEC nº 1847, de 8 de dezembro de 2023</strong>. Goiânia: UFG, 2023.</p><p class=\"f\">UNIVERSIDADE FEDERAL DE JUIZ DE FORA. Programa de Pós-Graduação em Letras. <strong>Orientações para defesa</strong>. Juiz de Fora: UFJF, 2024.</p><p class=\"f\">UNIVERSIDADE FEDERAL DE MINAS GERAIS. Faculdade de Educação. <strong>Orientações</strong>: monografia, Pedagogia. Belo Horizonte: UFMG, [2025].</p><p class=\"f\">UNIVERSIDADE FEDERAL DE PERNAMBUCO. <strong>Normas da defesa de dissertação/tese</strong>. Recife: UFPE, 2022.</p><p class=\"f\">Documentos lidos em 28 dez. 2026.</p>",
+ "conferencia": [
+  {
+   "afirmacao": "prazos de UFMG, UFG, UFJF e UFPE",
+   "fonte": "Diante da banca, de defesa, p. 5 e 81 (normas lidas em 28/12/2026)"
+  },
+  {
+   "afirmacao": "lista de conferência da versão final",
+   "fonte": "Diante da banca, de defesa, p. 84"
+  },
+  {
+   "afirmacao": "uso e modelo da errata",
+   "fonte": "Diante da banca, de defesa, p. 14; Dicionário da vida acadêmica, p. 37"
+  }
+ ]
+}

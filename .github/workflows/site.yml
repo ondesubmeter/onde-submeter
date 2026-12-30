@@ -3,10 +3,14 @@ name: Atualizar o site
 on:
   push:
     branches: [main]
-    paths: ["posts/**", "docs/**", "fontes/**", "site_*", "gerar_site.py", ".github/workflows/site.yml"]
+    paths: ["posts/**", "docs/**", "fontes/**", "site_*", "site_diarios/**", "gerar_site.py", ".github/workflows/site.yml"]
   # Todo dia as 6h de Brasilia, para tirar as chamadas vencidas.
   schedule:
     - cron: "3 9 * * *"
+    # Artigo das segundas, quartas e sextas, as 8h: comeca antes e espera a hora, porque o GitHub atrasa. As outras duas sao garantia.
+    - cron: "33 10 * * 1,3,5"
+    - cron: "14 11 * * 1,3,5"
+    - cron: "47 11 * * 1,3,5"
   workflow_dispatch:
 
 permissions:
@@ -21,10 +25,15 @@ concurrency:
 jobs:
   site:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     environment:
       name: github-pages
     steps:
+      - name: Esperar as 8h
+        if: github.event.schedule == '33 10 * * 1,3,5'
+        run: |
+          falta=$(( $(date -u -d "$(date -u +%F) 11:00:05" +%s) - $(date -u +%s) ))
+          if [ "$falta" -gt 0 ] && [ "$falta" -lt 1700 ]; then sleep "$falta"; fi
       - uses: actions/checkout@v4
         with:
           ref: main
@@ -33,6 +42,7 @@ jobs:
             docs
             fontes
             posts
+            site_diarios
       - run: python3 gerar_site.py
       - uses: actions/upload-pages-artifact@v3
         with:

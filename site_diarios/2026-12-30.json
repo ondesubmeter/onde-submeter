@@ -1,0 +1,35 @@
+{
+ "data": "2026-12-30",
+ "tema": "Publicar",
+ "slug": "orcid-doi-e-issn-para-que-serve-cada-numero",
+ "titulo": "ORCID, DOI e ISSN: para que serve cada número",
+ "resumo": "Um identifica a pessoa, outro o documento e outro a revista. Veja onde encontrar e como usar cada um.",
+ "alt": "Ilustração de uma placa com as siglas ORCID, DOI e ISSN ao lado de um chapéu de formatura, um elo e um jornal",
+ "cena": {
+  "fundo": "roxo",
+  "placa": [
+   "ORCID",
+   "DOI, ISSN"
+  ],
+  "icones": [
+   "chapeu",
+   "elo",
+   "jornal"
+  ]
+ },
+ "texto": "<p class=\"ld\">O formulário da revista pede o ORCID. A norma de referências pede o DOI. O Lattes pede o ISSN. As três siglas aparecem na mesma semana, e cada uma identifica uma coisa diferente.</p>\n<h2>Um resumo para guardar</h2>\n<div class=\"t\"><table><tr><th>Sigla</th><th>O que identifica</th><th>Como é</th><th>Quem fornece</th></tr><tr><td>ORCID</td><td>Uma pessoa</td><td>16 dígitos, como 0000-0002-1825-0097</td><td>Você mesmo cria, de graça</td></tr><tr><td>DOI</td><td>Um documento digital</td><td>Começa com 10, como 10.1000/exemplo</td><td>A revista ou a editora registra</td></tr><tr><td>ISSN</td><td>Uma revista ou outra publicação em série</td><td>Oito dígitos, como 1234-5679</td><td>No Brasil, o centro nacional do ISSN</td></tr></table></div>\n<h2>ORCID: o número da pessoa</h2><p>É “um identificador único e persistente gratuito para pesquisadores” (ORCID, 2026, n.p.). Ele resolve um problema antigo: há muitas pessoas chamadas Maria Silva, e a mesma Maria pode assinar de quatro maneiras. O número continua igual, mesmo que o nome mude ao longo da vida.</p>\n<p>O cadastro é feito em <a href=\"https://orcid.org/\">orcid.org</a> e leva poucos minutos. Use um e-mail pessoal, porque o da universidade pode ser desativado quando o vínculo termina. Crie uma conta só. Duas contas geram a mesma confusão que o número veio evitar.</p>\n<h2>DOI: o número do documento</h2><p>A fundação que cuida do sistema explica que os DOIs “identificam objetos de maneira persistente” (DOI Foundation, 2026, n.p., tradução nossa). O endereço de um site muda quando a revista troca de sistema. O DOI continua levando ao mesmo artigo.</p>\n<p>Para abrir um, escreva https://doi.org/ antes do código e cole no navegador. Ele costuma ficar na primeira página do artigo, no alto ou no rodapé. Quem publica não precisa pedir: a revista que trabalha com DOI faz o registro quando põe o texto no ar.</p>\n<h2>ISSN: o número da revista</h2><p>É o “código aceito internacionalmente para individualizar o título de uma publicação seriada” (Brasil, 2026, n.p.). A versão impressa e a digital da mesma revista têm números diferentes, e por isso você pode encontrar dois na página. O livro usa outro código, o ISBN.</p>\n<p>Ter ISSN mostra que a revista está registrada e como ela se chama. O número não diz nada sobre a avaliação dos artigos. Revistas que cobram e publicam sem parecer também podem ter um. O texto sobre <a href=\"/artigos/como-reconhecer-uma-revista-predatoria.html\">revistas predatórias</a> mostra o que olhar além dele.</p>\n<h2>Onde cada um aparece</h2>\n<ul><li><strong>No envio de um artigo:</strong> o ORCID de cada autor.</li><li><strong>Na lista de referências:</strong> o DOI dos artigos que tiverem um, escrito como DOI: 10.1000/exemplo.</li><li><strong>No Lattes:</strong> o ISSN da revista. Digite o número e deixe o sistema trazer o nome, para evitar erro de grafia.</li><li><strong>Na assinatura de e-mail:</strong> o link do seu ORCID, que mostra o que você já publicou.</li></ul>\n<h2>Dois enganos frequentes</h2><p>O primeiro é trocar o DOI pelo link da página. Os dois podem levar ao mesmo lugar hoje, e só o DOI foi feito para durar. Teste cada código antes de entregar o trabalho, porque um dígito trocado não abre nada.</p><p>O segundo é usar o ISSN para decidir se a revista é boa. Para isso, leia dois artigos do último número e veja quem forma a equipe editorial.</p>\n<div class=\"ex\"><b>Um caso inventado</b><p>Bento se casou e passou a assinar com outro sobrenome. Os artigos antigos ficaram em uma busca, e os novos, em outra. Ele acrescentou os dois nomes ao mesmo ORCID e pôs o número na página do grupo de pesquisa. Quem o procura agora encontra tudo no mesmo lugar.</p></div>\n<h2>O que fazer hoje</h2><p>Se você ainda não tem ORCID, crie antes do próximo envio, com calma. Depois, abra as referências do seu trabalho e procure o DOI dos artigos que estão só com o link. O <a href=\"/#abnt\">verificador ABNT</a>, gratuito, ajuda a conferir a forma da lista.</p>\n<h2>Fontes</h2><p class=\"f\">BRASIL. <strong>Centro Brasileiro do ISSN</strong>. Brasília, DF: Gov.br, 2026. Disponível em: <a href=\"https://www.gov.br/pt-br/servicos/centro-brasileiro-do-issn\">gov.br</a>. Acesso em: 26 dez. 2026.</p><p class=\"f\">DOI FOUNDATION. <strong>DOI</strong>. [S. l.]: DOI Foundation, 2026. Disponível em: <a href=\"https://www.doi.org/\">doi.org</a>. Acesso em: 26 dez. 2026.</p><p class=\"f\">ORCID. <strong>O que é ORCID</strong>. [S. l.]: ORCID, 2026. Disponível em: <a href=\"https://info.orcid.org/pt/o-que-%C3%A9-orcid/\">info.orcid.org</a>. Acesso em: 26 dez. 2026.</p>",
+ "conferencia": [
+  {
+   "afirmacao": "citação do ORCID",
+   "fonte": "Dicionário da vida acadêmica, p. 61 (info.orcid.org, 26/12/2026)"
+  },
+  {
+   "afirmacao": "citação da DOI Foundation",
+   "fonte": "Dicionário da vida acadêmica, p. 32 (doi.org, 26/12/2026)"
+  },
+  {
+   "afirmacao": "citação do Centro Brasileiro do ISSN",
+   "fonte": "Dicionário da vida acadêmica, p. 51 (gov.br, 26/12/2026)"
+  }
+ ]
+}
