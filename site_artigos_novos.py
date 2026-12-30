@@ -106,3 +106,6 @@ NOVOS = [
 <p>O livro <a href="/livro/diante-da-banca-de-defesa.pdf">Diante da banca, de defesa</a>, gratuito, tem 48 perguntas com exemplos de resposta.</p>
 <h2>Fonte</h2><p class="f">GOMES, Marta Castilho; MOREIRA, Inês Franco. <strong>Como se preparar para a defesa de uma dissertação de mestrado</strong>. Lisboa: Instituto Superior Técnico, 2013. Acesso em: 28 dez. 2026.</p>"""),
 ]
+
+from site_artigos_dezembro import DEZEMBRO  # noqa: E402
+NOVOS += DEZEMBRO

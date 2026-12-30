@@ -227,7 +227,8 @@ def _abas(itens):
 def _pagina(molde, caminho, titulo, resumo, esq, dir_, abas, atual, classe="", imagem="capa.png", dados=None, pe=""):
     e = html.escape
     ld = f'\n<script type="application/ld+json">{json.dumps(dados, ensure_ascii=False)}</script>' if dados else ""
-    menu = molde[1].replace(f'href="{atual}"', f'href="{atual}" aria-current="page"')
+    atual_menu = "/#textos" if atual == "/artigos/" else atual
+    menu = molde[1].replace(f'href="{atual_menu}"', f'href="{atual_menu}" aria-current="page"')
     script = f"<script>{JS}</script>" if atual == "/artigos/" else ""
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -255,9 +256,21 @@ def _capas(artigos, atual=""):
 ATUAL = ' aria-current="page"'
 
 
+def no_ar(hoje):
+    """Os semanais entram na sua data, e o mais recente fica em primeiro."""
+    novos = sorted((a for a in NOVOS if a[0] <= hoje.isoformat()), key=lambda a: a[0], reverse=True)
+    return [a[2:] for a in novos] + ARTIGOS
+
+
+def cartoes(hoje):
+    """Carrossel "Para ler" da pagina inicial. O clique abre o texto em uma janela (script em site_modelo.html)."""
+    return "".join(
+        f'<li><img src="artigos/img/{a[3]}.webp" width="1200" height="570" loading="lazy" alt=""><h3>{a[1]}</h3><p>{a[2]}</p>'
+        f'<div><b>{TEMA[a[0]]}</b><a class="bt" href="/artigos/{a[0]}.html" aria-label="Ler: {a[1]}">Ler</a></div></li>' for a in no_ar(hoje))
+
+
 def paginas(saida, hoje, modelo):
-    # Os semanais entram na sua data, e o mais recente fica em primeiro.
-    ARTIGOS_HOJE = [a[2:] for a in sorted(NOVOS, reverse=True) if a[0] <= hoje.isoformat()] + ARTIGOS
+    ARTIGOS_HOJE = no_ar(hoje)
     ultima = DATAS.get(ARTIGOS_HOJE[0][0], DATA)
     molde = _molde(modelo)
     (saida / "quadro.css").write_text(molde[0], encoding="utf-8")
