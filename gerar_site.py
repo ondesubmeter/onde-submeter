@@ -125,9 +125,10 @@ def main():
     vitrine = guias()
     pagina = (RAIZ / MODELO).read_text(encoding="utf-8")
     for marca, valor in (("areas", areas), ("lista", fichas), ("data", hoje.strftime("%d/%m/%Y")),
-                         ("guias", vitrine),
+                         ("guias", vitrine), ("textos", site_artigos.cartoes(hoje)),
                          ("guias_nota", NOTA_GUIAS if vitrine else ""), ("classe", "" if vitrine else " sem-guias")):
         pagina = pagina.replace("{{%s}}" % marca, valor)
+    pagina = re.sub(r'<aside class="anuncio".*?</aside>', "", pagina)  # espacos vazios, escondidos, ficam fora do ar
     (SAIDA / "fontes").mkdir(parents=True, exist_ok=True)
     for fonte in (RAIZ / "fontes").iterdir():
         if re.search(r"young-serif|sans-latin-[46]00|LICENCA", fonte.name):
