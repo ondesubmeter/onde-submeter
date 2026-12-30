@@ -125,7 +125,7 @@ def main():
     vitrine = guias()
     pagina = (RAIZ / MODELO).read_text(encoding="utf-8")
     for marca, valor in (("areas", areas), ("lista", fichas), ("data", hoje.strftime("%d/%m/%Y")),
-                         ("guias", vitrine), ("textos", site_artigos.cartoes(hoje)),
+                         ("guias", vitrine), ("textos", site_artigos.jornal(hoje)),
                          ("guias_nota", NOTA_GUIAS if vitrine else ""), ("classe", "" if vitrine else " sem-guias")):
         pagina = pagina.replace("{{%s}}" % marca, valor)
     pagina = re.sub(r'<aside class="anuncio".*?</aside>', "", pagina)  # espacos vazios, escondidos, ficam fora do ar
