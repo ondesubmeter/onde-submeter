@@ -1,0 +1,29 @@
+{
+ "data": "2027-01-01",
+ "tema": "Escrever",
+ "slug": "como-planejar-o-ano-da-pesquisa",
+ "titulo": "Como planejar o ano da pesquisa sem se enganar",
+ "resumo": "Um plano de doze meses que conta com atrasos, férias e semanas ruins, feito em uma tarde.",
+ "alt": "Ilustração de uma placa com os dizeres plano do ano ao lado de um calendário e um lápis",
+ "cena": {
+  "fundo": "pessego",
+  "placa": [
+   "plano do ano"
+  ],
+  "icones": [
+   "calendario",
+   "lapis"
+  ]
+ },
+ "texto": "<p class=\"ld\">O primeiro dia do ano convida a prometer. A pesquisa que ficou parada em outubro ganha uma planilha colorida, com quatro horas de escrita por dia. Em fevereiro, quase ninguém abre mais a planilha.</p>\n<h2>A data ajuda, por pouco tempo</h2><p>Três pesquisadores observaram que a busca por dietas, a ida à academia e a adesão a novas metas aumentam no começo da semana, do mês e do ano (Dai; Milkman; Riis, 2014). O recomeço dá um empurrão de verdade. Use esse ânimo para decidir coisas que vão valer nos meses em que ele já tiver passado.</p>\n<h2>Comece pelo que já está marcado</h2><p>Antes de pensar em capítulos, ponha no papel o que não depende de você: a data-limite da qualificação ou da defesa, o relatório da bolsa, as disciplinas, os congressos, o fim do semestre na escola em que você dá aula. Depois, risque as semanas em que não haverá pesquisa. Férias, provas para corrigir e aniversários entram aqui, sem culpa.</p><p>Conte as semanas que sobraram. O número costuma ser menor do que se imaginava, e é com ele que o plano precisa ser feito.</p>\n<h2>Use o seu passado como medida</h2><p>Olhe para o ano que terminou e anote quanto tempo levaram duas tarefas de verdade, como fichar um livro ou escrever dez páginas. Se um capítulo levou quatro meses, planeje quatro para o próximo, ainda que você se sinta com mais energia agora. Quem orienta também pode dizer quanto tempo costuma levar cada etapa naquele programa.</p>\n<h2>Um plano em quatro partes</h2>\n<div class=\"t\"><table><tr><th>Trimestre</th><th>Entrega principal</th><th>Se atrasar</th></tr><tr><td>Janeiro a março</td><td>Leitura do material e fichas prontas</td><td>Cortar as leituras que não respondem à pergunta</td></tr><tr><td>Abril a junho</td><td>Primeira versão de um capítulo de análise</td><td>Enviar a parte pronta, com um aviso</td></tr><tr><td>Julho a setembro</td><td>Segundo capítulo e revisão do primeiro</td><td>Usar a folga de setembro</td></tr><tr><td>Outubro a dezembro</td><td>Introdução, conclusão e um artigo</td><td>Deixar o artigo para o ano seguinte</td></tr></table></div><p>O quadro é um exemplo inventado, para o segundo ano de mestrado. Troque as entregas pelas suas e mantenha a última coluna, que é a que salva o plano quando algo dá errado.</p>\n<h2>Uma entrega por mês</h2><p>Escreva, em cada mês, uma única coisa que outra pessoa possa ler: três páginas, uma tabela, a lista de referências revisada. “Avançar na teoria” não dá para entregar a ninguém. “Mandar as quatro páginas sobre o conceito de leitura” dá. Combine a data com quem orienta ou com um colega, porque um leitor à espera funciona melhor que uma meta na parede.</p>\n<h2>Reserve a folga</h2><p>Deixe livre uma semana a cada dois meses. Ela vai ser ocupada, por gripe, mudança ou prazo do trabalho. Se nada acontecer, você descansa ou adianta algo. Planos sem folga quebram no primeiro imprevisto, e então a pessoa abandona o ano inteiro.</p>\n<h2>Os prazos das revistas</h2><p>Se a ideia é publicar neste ano, escolha agora a revista e trabalhe de trás para a frente. Conte o tempo de escrever, de receber comentários e de ajustar às normas. No <a href=\"/\">quadro de chamadas</a>, as revistas aparecem por área e por prazo, e as que recebem o ano inteiro vêm marcadas como fluxo contínuo.</p>\n<div class=\"ex\"><b>Um bilhete para adaptar e deixar na mesa</b><p>Este ano eu termino [uma coisa]. Escrevo às [dias] e às [horas], em [lugar]. No dia [data], mando [o quê] para [quem]. Quando eu falhar uma semana, volto na seguinte, sem compensar.</p></div>\n<h2>Marque a revisão do plano</h2><p>Ponha na agenda uma conversa de meia hora consigo no fim de março, de junho e de setembro. Pergunte o que ficou pronto, o que mudou e o que pode sair da lista. Refazer o plano faz parte dele.</p>\n<p>Se o texto está parado há muito tempo, comece por <a href=\"/artigos/como-voltar-a-escrever-depois-de-parar.html\">este recomeço em cinco encontros</a>. O livro <a href=\"/livro/agora-eu-faco.pdf\">Agora eu faço</a>, gratuito, acompanha quem vive adiando.</p>\n<h2>Fonte</h2><p class=\"f\">DAI, Hengchen; MILKMAN, Katherine L.; RIIS, Jason. The fresh start effect: temporal landmarks motivate aspirational behavior. <strong>Management Science</strong>, v. 60, n. 10, p. 2563-2582, 2014.</p>",
+ "conferencia": [
+  {
+   "afirmacao": "buscas por dieta, academia e metas aumentam no começo da semana, do mês e do ano",
+   "fonte": "Agora eu faço, p. 21, e referência na p. 185 (Dai; Milkman; Riis, 2014)"
+  },
+  {
+   "afirmacao": "as revistas de fluxo contínuo aparecem marcadas no quadro",
+   "fonte": "site_modelo.html, filtro Prazo"
+  }
+ ]
+}
