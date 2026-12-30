@@ -25,7 +25,7 @@ CSS = """
 .ex{background:var(--claro);border:2px solid var(--linha);border-radius:8px;padding:14px 16px;margin:0 0 16px}.ex b{display:block}.ex>:last-child{margin:0}
 .qd .t{overflow:auto;margin:0 0 16px}.qd table{border-collapse:collapse;font-size:15px;line-height:1.4;width:100%}.qd td,.qd th{border:2px solid var(--linha);padding:7px 9px;text-align:left;vertical-align:top}.qd th{background:var(--claro)}.f{font-size:14.5px;line-height:1.5}
 .pp{display:flex;justify-content:space-between;gap:10px;border-top:2px solid light-dark(#CFC6EE,#4B4078);margin:0 30px 8px 46px;font-size:15px;line-height:44px}.pp a{text-decoration:none}.pp a:hover{text-decoration:underline;text-underline-offset:3px}.pp .x{opacity:.4}
-.pub{margin:24px 0;padding:10px 0 14px;border-block:2px solid light-dark(#CFC6EE,#4B4078);min-height:140px}.pub small{display:block;font-size:13px;margin:0 0 8px}.pv{height:210px;display:grid;place-items:center;text-align:center;border:2px dashed #8A70DE;background:light-dark(#F5F1FF,#3A3163);font-size:15px}.vb{display:none}.qd #menu{padding-bottom:12px}nav.pp{padding:0;flex-wrap:nowrap}.qd h1+.ld{margin-top:14px}.fixa #abas button{height:96px}.qd #rodape{margin-top:0!important}.qd dl{margin-top:8px}.qd dl a{font-size:15px;overflow-wrap:normal!important}.qd .us{list-style:none;padding:0!important;margin-top:16px!important}
+.pub{margin:24px 0;padding:10px 0 14px;border-block:2px solid light-dark(#CFC6EE,#4B4078);min-height:140px}.pub small{display:block;font-size:13px;margin:0 0 8px}.pv{height:210px;display:grid;place-items:center;text-align:center;border:2px dashed #8A70DE;background:light-dark(#F5F1FF,#3A3163);font-size:15px}.vb{display:none}.qd #menu{padding-bottom:12px}nav.pp{padding:0;flex-wrap:nowrap}.qd h1+.ld{margin-top:14px}.jr #barra{width:min(1200px,calc(100% - 32px));margin:24px auto 0;border-radius:18px;background:#1A1530;padding:12px 26px 4px;box-sizing:border-box;border:0}.jr #textos{margin-top:24px;margin-bottom:44px}.fixa #abas button{height:96px}.qd #rodape{margin-top:0!important}.qd dl{margin-top:8px}.qd dl a{font-size:15px;overflow-wrap:normal!important}.qd .us{list-style:none;padding:0!important;margin-top:16px!important}
 @media(max-width:900px){#a1,#a2{overflow:visible}#a1{padding:0 0 22px}.qd #esq.pg{max-height:none!important}.pp{margin:0 18px 6px 38px}.lista #dir{display:none}.lista .gd a[aria-current]{background:var(--claro);color:inherit}.fixa #abas button{height:46px}.lista #esq{border-radius:0 0 8px 8px}.vb{display:inline-block;font-weight:600;font-size:15px;line-height:40px;margin:-10px 0 6px}.tp2{border-radius:0}.gd img{height:92px}}
 @media(max-width:560px){#a2{padding:22px 18px 16px 38px}.tp2{margin:-22px -18px 16px -38px;padding:16px 18px 14px 38px}.tp2 :is(h1,h2){font-size:28px}.gd{gap:12px}.gd img{height:76px}.gd span{font-size:15.5px;padding:8px 9px 10px}.qd table,.qd tbody,.qd tr,.qd :is(td,th){display:block}.qd tr:first-child{display:none}.qd tr{border:2px solid var(--linha);border-radius:8px;margin:0 0 10px;overflow:hidden}.qd td,.qd th{border:0}.qd tr>:first-child{background:var(--claro);font-weight:600}.qd td[data-l]:not(:first-child)::before{content:attr(data-l) ": ";font-weight:600}}
 """
@@ -38,15 +38,6 @@ TEMA = {"como-ler-uma-chamada-de-artigos": "Publicar", "dossie-chamada-geral-ou-
 
 DATAS = {a[2]: a[0] for a in NOVOS}
 TEMA.update({a[2]: a[1] for a in NOVOS})
-
-# As abas filtram as capas; no artigo aberto pelo celular, levam a lista ja filtrada.
-JS = """
-const A=[...document.querySelectorAll('#abas button')],G=[...document.querySelectorAll('.gd li')],L=document.body.classList.contains('lista');
-const por=t=>{for(const b of A)b.setAttribute('aria-pressed',b.dataset.t===t);for(const l of G)l.hidden=!!t&&l.dataset.t!==t;const n=G.filter(l=>!l.hidden).length;document.querySelector('.n').textContent=n+(n>1?' textos':' texto')+' para ler'};
-for(const b of A)b.onclick=()=>{if(L||innerWidth>900)por(b.dataset.t);else location.href='/artigos/#'+encodeURIComponent(b.dataset.t)};
-const v=()=>{const h=decodeURIComponent(location.hash.slice(1));if(L&&A.some(b=>b.dataset.t===h))por(h)};v();addEventListener('hashchange',v);
-const c=document.querySelector('.gd [aria-current]'),q=document.getElementById('a1');if(c&&innerWidth>900)q.scrollTop=c.offsetTop+c.offsetHeight-q.offsetTop-q.clientHeight+20;
-"""
 
 # (endereco, titulo, resumo, ilustracao, texto alternativo, texto)
 ARTIGOS = [
@@ -143,6 +134,17 @@ ARTIGOS = [
 <p>O livro <a href="/livro/diante-da-banca-de-qualificacao.pdf">Diante da banca, de qualificação</a>, gratuito, tem 40 perguntas comentadas, modelos de carta e de cronograma, e a lista das normas consultadas.</p>"""),
 ]
 DATA = "2026-12-28"
+# Hora em que os textos entraram no ar (horario de Brasilia). Os semanais entram com o site, as 6h03.
+HORAS = {"2026-12-28": "17:35", "2026-12-29": "22:56"}
+
+
+def quando(slug):
+    """Data e hora de publicacao: (ISO com fuso, por extenso, curta)."""
+    dia = DATAS.get(slug, DATA)
+    hora = HORAS.get(dia, "06:03")
+    a, m, d = dia.split("-")
+    h = f"{int(hora[:2])}h{hora[3:]}"
+    return f"{dia}T{hora}:00-03:00", f"{int(d)} de {MESES[int(m) - 1]} de {a}, às {h}", f"{d}/{m}/{a}, {h}"
 
 # Numero do bloco "In-article" criado no AdSense (data-ad-slot). Vazio: nenhum anuncio aparece.
 BLOCO = ""
@@ -215,6 +217,7 @@ def _molde(modelo):
     antes = modelo[:modelo.index('<main id="chamadas">')]
     estilo = "".join(re.findall(r"<style>(.*?)</style>", antes, re.S)) + re.search(r"<style>(\s*#menu\{.*?)</style>", modelo, re.S)[1]
     estilo += re.search(r"#rodape\{.*?(?=@media)", modelo, re.S)[0].replace("var(--m)", "max(16px,calc(50vw - 600px))")
+    estilo += re.search(r"/\*portal\*/(.*?)/\*fim do portal\*/", modelo, re.S)[1]
     menu = re.search(r'<nav id="menu".*?</nav>', modelo, re.S)[0]
     menu = menu.replace('href="#chamadas"', 'href="/"').replace('href="#"', 'href="/"').replace('href="#', 'href="/#')
     return estilo.replace("url(fontes/", "url(/fontes/") + CSS, menu
@@ -224,35 +227,42 @@ def _abas(itens):
     return "".join(f'<button type="button" style="--c:{cor}" aria-pressed="{str(on).lower()}" {acao}>{nome}</button>' for nome, cor, on, acao in itens)
 
 
-def _pagina(molde, caminho, titulo, resumo, esq, dir_, abas, atual, classe="", imagem="capa.png", dados=None, pe=""):
+def _cabeca(molde, caminho, titulo, resumo, imagem, dados):
     e = html.escape
     ld = f'\n<script type="application/ld+json">{json.dumps(dados, ensure_ascii=False)}</script>' if dados else ""
-    menu = molde[1].replace(f'href="{atual}"', f'href="{atual}" aria-current="page"')
-    script = f"<script>{JS}</script>" if atual == "/artigos/" else ""
+    hora = f'<meta property="article:published_time" content="{dados["datePublished"]}">' if dados else ""
     return f"""<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(titulo)} | Onde Submeter</title>
 <meta name="description" content="{e(resumo)}">
 <link rel="canonical" href="{URL}{caminho}"><link rel="icon" href="/icone.svg" type="image/svg+xml">
-<meta property="og:type" content="{'article' if dados else 'website'}"><meta property="og:url" content="{URL}{caminho}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(resumo)}"><meta property="og:image" content="{URL}{imagem}"><meta name="twitter:card" content="summary_large_image">{ld}
+<meta property="og:type" content="{'article' if dados else 'website'}"><meta property="og:url" content="{URL}{caminho}"><meta property="og:title" content="{e(titulo)}"><meta property="og:description" content="{e(resumo)}"><meta property="og:image" content="{URL}{imagem}">{hora}<meta name="twitter:card" content="summary_large_image">{ld}
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7957388668655623"
      crossorigin="anonymous"></script>
-<link rel="stylesheet" href="/quadro.css?v={hashlib.md5(molde[0].encode()).hexdigest()[:8]}"></head><body class="sem-anuncio qd {classe}">
+<link rel="stylesheet" href="/quadro.css?v={hashlib.md5(molde[0].encode()).hexdigest()[:8]}"></head>"""
+
+
+RODAPE = '<footer id="rodape"><a href="/artigos/">Artigos</a><a href="/sobre.html">Sobre o projeto</a><a href="/contato.html">Fale conosco</a><a href="/ajuda.html">Ajuda</a><a href="/privacidade.html">Privacidade</a><a href="https://www.instagram.com/ondesubmeter/">Instagram</a></footer>'
+
+
+def _pagina(molde, caminho, titulo, resumo, esq, dir_, abas, atual, classe=""):
+    """Paginas fixas, dentro do quadro."""
+    menu = molde[1].replace(f'href="{atual}"', f'href="{atual}" aria-current="page"')
+    return _cabeca(molde, caminho, titulo, resumo, "capa.png", None) + f"""<body class="sem-anuncio qd {classe}">
 <main><div class="b" id="barra">{menu}</div><div class="b" id="fichario"><div id="capa"{' class="info"' if classe else ''}>
 <div class="pg" id="esq"><div id="a1" tabindex="0">{_rotulos(esq)}</div></div>
-<div class="pg" id="dir"><div id="a2" tabindex="0">{_rotulos(dir_)}</div>{pe}</div>
+<div class="pg" id="dir"><div id="a2" tabindex="0">{_rotulos(dir_)}</div></div>
 <div id="aneis"></div><div id="abas" role="group" aria-label="Divisórias">{abas}</div></div></div></main>
-<footer id="rodape"><a href="/artigos/">Artigos</a><a href="/sobre.html">Sobre o projeto</a><a href="/contato.html">Fale conosco</a><a href="/ajuda.html">Ajuda</a><a href="/privacidade.html">Privacidade</a><a href="https://www.instagram.com/ondesubmeter/">Instagram</a></footer>{script}</body></html>
+{RODAPE}</body></html>
 """
 
 
-def _capas(artigos, atual=""):
-    return '<ul class="gd">' + "".join(
-        f'<li data-t="{TEMA[a[0]]}"><a href="/artigos/{a[0]}.html"{ATUAL if a[0] == atual else ""}><img src="/artigos/img/{a[3]}.webp" width="1200" height="570" alt=""><span>{a[1]}</span></a></li>'
-        for a in artigos) + "</ul>"
-
-
-ATUAL = ' aria-current="page"'
+def _pagina_texto(molde, caminho, titulo, resumo, miolo, imagem="capa.png", dados=None):
+    """Lista de artigos e materias: menu no alto e a caixa branca."""
+    return _cabeca(molde, caminho, titulo, resumo, imagem, dados) + f"""<body class="sem-anuncio jr">
+<header class="b" id="barra">{molde[1]}</header><main id="textos">{miolo}</main>
+{RODAPE}<script src="/portal.js"></script></body></html>
+"""
 
 
 def no_ar(hoje):
@@ -261,15 +271,34 @@ def no_ar(hoje):
     return [a[2:] for a in novos] + ARTIGOS
 
 
-def jornal(hoje):
-    """Area de artigos da pagina inicial, como um portal de noticias. O clique abre o texto em uma janela
-    (script em site_modelo.html). O mais recente vira manchete; o alto da pagina varia os assuntos."""
+def _selo(a):
+    return f'<i style="background:{TEMAS[TEMA[a[0]]]}">{TEMA[a[0]]}</i>'
+
+
+def _item(a, classe="", foto=True, selo=True, resumo=True):
+    """Um texto na caixa branca: leva sempre a data e a hora de publicacao."""
+    iso, _, curta = quando(a[0])
+    figura = f'<img src="/artigos/img/{a[3]}.webp" width="1200" height="570" loading="lazy" alt="">' if foto else ""
+    return (f'<a{f" class={chr(34)}{classe}{chr(34)}" if classe else ""} href="/artigos/{a[0]}.html" data-t="{TEMA[a[0]]}">{figura}{_selo(a) if selo else ""}'
+            f'<h3>{a[1]}</h3>{f"<p>{a[2]}</p>" if resumo else ""}<time datetime="{iso}">{curta}</time></a>')
+
+
+def _topo(lista, h="h2"):
+    iso, extenso, _ = quando(lista[0][0])
+    temas = "".join(f'<a href="/artigos/#{n}" data-v="{n}" style="--c:{c}">{n}</a>' for n, c in TEMAS.items())
+    return (f'<div class="topo"><{h} class="nome"><a href="/artigos/" data-v="">Para ler</a></{h}><span>Atualizado em <time datetime="{iso}">{extenso}</time></span></div>'
+            f'<nav class="as" aria-label="Assuntos dos artigos"><a href="/artigos/" data-v="" style="--c:#FCFBFF">Início</a>{temas}<a class="td" href="/artigos/#Todos" data-v="Todos">Todos os textos</a></nav>')
+
+
+def jornal(hoje, h="h2"):
+    """Caixa branca "Para ler", como um portal de noticias. Assuntos, lista e materias abrem nela mesma (docs/portal.js).
+    O texto mais recente vira manchete; o alto da pagina varia os assuntos."""
     lista = no_ar(hoje)
     resto, vistos = list(lista), set()
 
     def tira(n):
         saida = []
-        for a in [a for a in resto]:
+        for a in list(resto):
             if len(saida) < n and TEMA[a[0]] not in vistos:
                 vistos.add(TEMA[a[0]])
                 saida.append(a)
@@ -278,29 +307,35 @@ def jornal(hoje):
             resto.remove(a)
         return saida
 
-    selo = lambda a: f'<i style="background:{TEMAS[TEMA[a[0]]]}">{TEMA[a[0]]}</i>'
-    foto = lambda a: f'<img src="artigos/img/{a[3]}.webp" width="1200" height="570" loading="lazy" alt="">'
-
-    def item(a, classe="", com_foto=True, com_selo=True, com_resumo=True):
-        return (f'<a class="{classe}" href="/artigos/{a[0]}.html">{foto(a) if com_foto else ""}{selo(a) if com_selo else ""}'
-                f'<h3>{a[1]}</h3>{f"<p>{a[2]}</p>" if com_resumo else ""}</a>')
     manchete, ao_lado, curtas = tira(1)[0], tira(2), tira(4)
-    a, m, d = DATAS.get(manchete[0], DATA).split("-")
     blocos = ""
     for nome, cor in TEMAS.items():
         do_tema = [x for x in resto if TEMA[x[0]] == nome]
         if not do_tema:
             continue
         fotos = 2 if nome == "Escrever" else 1
-        blocos += (f'<section class="ed ed{fotos}" style="--c:{cor}"><h3 class="tt"><a href="/artigos/#{nome}">{nome}</a></h3><div class="fs">'
-                   + "".join(item(x, "", com_selo=False) for x in do_tema[:fotos]) + "</div>"
-                   + (f'<div class="ls">{"".join(item(x, "", False, False, False) for x in do_tema[fotos:fotos + 6])}</div>' if do_tema[fotos:] else "")
-                   + "</section>")
-    return (f'<div class="topo"><h2>Para ler</h2><span>Atualizado em {int(d)} de {MESES[int(m) - 1]} de {a}</span></div>'
-            f'<nav class="as" aria-label="Assuntos dos artigos">{"".join(f"""<a href="/artigos/#{n}" style="--c:{c}">{n}</a>""" for n, c in TEMAS.items())}<a class="td" href="/artigos/">Todos os textos</a></nav>'
-            f'<div class="alto">{item(manchete, "mn")}<div class="al">{"".join(item(x, com_resumo=False) for x in ao_lado)}</div>'
-            f'<div class="cu"><h3 class="tt">Mais textos</h3>{"".join(item(x, "", False, True, False) for x in curtas)}</div></div>'
-            f'<div class="eds">{blocos}</div>')
+        linhas = "".join(_item(x, "", False, False, False) for x in do_tema[fotos:fotos + 6])
+        blocos += (f'<section class="ed ed{fotos}" style="--c:{cor}"><h3 class="tt"><a href="/artigos/#{nome}" data-v="{nome}">{nome}</a></h3>'
+                   f'<div class="fs">{"".join(_item(x, "", selo=False) for x in do_tema[:fotos])}</div>'
+                   + (f'<div class="ls">{linhas}</div>' if linhas else "") + "</section>")
+    return (_topo(lista, h) + f'<div id="capa-jornal"><div class="alto">{_item(manchete, "mn")}<div class="al">{"".join(_item(x, resumo=False) for x in ao_lado)}</div>'
+            f'<div class="cu"><h3 class="tt">Mais textos</h3>{"".join(_item(x, "", False, True, False) for x in curtas)}</div></div>'
+            f'<div class="eds">{blocos}</div></div>'
+            f'<div id="lista-jornal" hidden><p class="qt" role="status"></p><div class="gd3">{"".join(_item(x) for x in lista)}</div></div><div id="materia" hidden></div>')
+
+
+def _materia(a, lista):
+    """A materia, com data, hora e sugestoes embaixo: primeiro do mesmo assunto, depois as mais recentes."""
+    slug, titulo, resumo, img, alt, texto = a
+    iso, extenso, _ = quando(slug)
+    minutos = max(1, round(len(re.sub(r"<[^>]+>", " ", texto).split()) / 200))
+    outros = [x for x in lista if x[0] != slug]
+    mesmo = [x for x in outros if TEMA[x[0]] == TEMA[slug]][:3]
+    sugestoes = (mesmo + [x for x in outros if x not in mesmo])[:6]
+    return (f'<article class="mat"><a class="vt" href="/artigos/" data-v="">← Voltar para os textos</a>{_selo(a)}<h1>{titulo}</h1><p class="rs">{resumo}</p>'
+            f'<p class="qd-hora"><b>Equipe do Onde Submeter</b><span>Publicado em <time datetime="{iso}">{extenso}</time></span><span>{minutos} min de leitura</span></p>'
+            f'<img class="cp" src="/artigos/img/{img}.webp" width="1200" height="570" alt="{alt}"><div class="corpo">{_rotulos(_com_anuncios(texto))}</div></article>'
+            f'<section class="sug"><h2 class="tt">Leia também</h2><div class="gd3">{"".join(_item(x) for x in sugestoes)}</div></section>')
 
 
 def paginas(saida, hoje, modelo):
@@ -321,31 +356,19 @@ def paginas(saida, hoje, modelo):
         (saida / arq).write_text(_pagina(molde, arq, titulo, resumo, esq, dir_, abas, "/sobre.html", "fixa"), encoding="utf-8")
         feitas[arq] = DATA
 
-    abas = _abas([("Todos", "#FCFBFF", True, 'data-t=""')] + [(n, c, False, f'data-t="{n}"') for n, c in TEMAS.items()])
     autor = {"@type": "Organization", "name": "Onde Submeter", "url": URL}
-    n = len(ARTIGOS_HOJE)
-    for i, (slug, titulo, resumo, img, alt, texto) in enumerate(ARTIGOS_HOJE):
-        publicado = DATAS.get(slug, DATA)
-        a, m, d = publicado.split("-")
-        data = f"{int(d)} de {MESES[int(m) - 1]} de {a}"
-        texto = _com_anuncios(texto)
-        figura = f'<img class="cp" src="/artigos/img/{img}.webp" width="1200" height="570" alt="{alt}">'
-
-        def lado(k, nome):
-            return f'<a href="/artigos/{ARTIGOS_HOJE[k][0]}.html">{nome}</a>' if 0 <= k < n else f'<span class="x">{nome}</span>'
-        pe = f'<nav class="pp" aria-label="Outros artigos">{lado(i - 1, "← Anterior")}<span>{i + 1} de {n}</span>{lado(i + 1, "Próxima →")}</nav>'
-        volta = '<a class="vb" href="/artigos/">← Todos os artigos</a>'
-        cab = lambda h: f'<div class="tp2">{volta}<{h}>{titulo}</{h}><p>Equipe do Onde Submeter, {data}</p></div>'
-        if not i:
-            (saida / "artigos" / "index.html").write_text(_pagina(
-                molde, "artigos/", "Artigos", "Textos sobre publicação de artigos, metodologia, seleção e orientação para quem pesquisa em Humanas.",
-                f'<h1>Artigos</h1><p class="n">{n} textos para ler</p>{_capas(ARTIGOS_HOJE, slug)}', cab("h2") + figura + ARTIGOS_HOJE[0][5], abas, "/artigos/", "lista", pe=pe), encoding="utf-8")
+    (saida / "artigos" / "index.html").write_text(_pagina_texto(
+        molde, "artigos/", "Artigos", "Textos sobre publicação de artigos, metodologia, seleção e orientação para quem pesquisa em Humanas.",
+        jornal(hoje, "h1")), encoding="utf-8")
+    for a in ARTIGOS_HOJE:
+        slug, titulo, resumo, img = a[:4]
+        iso = quando(slug)[0]
         dados = {"@context": "https://schema.org", "@type": "Article", "headline": titulo, "description": resumo, "image": f"{URL}artigos/img/{img}.webp",
-                 "datePublished": publicado, "dateModified": publicado, "inLanguage": "pt-BR", "author": autor, "publisher": autor, "mainEntityOfPage": f"{URL}artigos/{slug}.html"}
-        (saida / "artigos" / f"{slug}.html").write_text(_pagina(
-            molde, f"artigos/{slug}.html", titulo, resumo, f'<h2>Artigos</h2><p class="n">{n} textos para ler</p>{_capas(ARTIGOS_HOJE, slug)}',
-            cab("h1") + figura + texto, abas, "/artigos/", imagem=f"artigos/img/{img}.webp", dados=dados, pe=pe), encoding="utf-8")
-        feitas[f"artigos/{slug}.html"] = publicado
+                 "datePublished": iso, "dateModified": iso, "inLanguage": "pt-BR", "author": autor, "publisher": autor, "mainEntityOfPage": f"{URL}artigos/{slug}.html"}
+        (saida / "artigos" / f"{slug}.html").write_text(_pagina_texto(
+            molde, f"artigos/{slug}.html", titulo, resumo, _topo(ARTIGOS_HOJE, "p") + f'<div id="materia">{_materia(a, ARTIGOS_HOJE)}</div>',
+            f"artigos/img/{img}.webp", dados), encoding="utf-8")
+        feitas[f"artigos/{slug}.html"] = iso[:10]
     mapa = "".join(f"<url><loc>{URL}{c}</loc><lastmod>{q}</lastmod></url>\n" for c, q in feitas.items())
     (saida / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{mapa}</urlset>\n', encoding="utf-8")
     (saida / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {URL}sitemap.xml\n", encoding="utf-8")
