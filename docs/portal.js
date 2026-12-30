@@ -1,4 +1,4 @@
-/* Caixa branca "Para ler": assuntos, lista e materias abrem nela mesma, sem sair da pagina inicial.
+/* Caixa branca "Pesquisa em pauta": assuntos, lista e materias abrem nela mesma, sem sair da pagina inicial.
    O texto vem da pagina do proprio artigo, que continua existindo para o Google e para quem compartilha.
    O endereco guarda o que esta aberto (#ler-artigo, #ler-assunto-Escrever), e o botao Voltar funciona. */
 (() => {

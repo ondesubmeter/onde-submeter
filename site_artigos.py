@@ -286,12 +286,12 @@ def _item(a, classe="", foto=True, selo=True, resumo=True):
 def _topo(lista, h="h2"):
     iso, extenso, _ = quando(lista[0][0])
     temas = "".join(f'<a href="/artigos/#{n}" data-v="{n}" style="--c:{c}">{n}</a>' for n, c in TEMAS.items())
-    return (f'<div class="topo"><{h} class="nome"><a href="/artigos/" data-v="">Para ler</a></{h}><span>Atualizado em <time datetime="{iso}">{extenso}</time></span></div>'
+    return (f'<div class="topo"><{h} class="nome"><a href="/artigos/" data-v="">Pesquisa em pauta</a></{h}><span>Atualizado em <time datetime="{iso}">{extenso}</time></span></div>'
             f'<nav class="as" aria-label="Assuntos dos artigos"><a href="/artigos/" data-v="" style="--c:#FCFBFF">Início</a>{temas}<a class="td" href="/artigos/#Todos" data-v="Todos">Todos os textos</a></nav>')
 
 
 def jornal(hoje, h="h2"):
-    """Caixa branca "Para ler", como um portal de noticias. Assuntos, lista e materias abrem nela mesma (docs/portal.js).
+    """Caixa branca "Pesquisa em pauta", como um portal de noticias. Assuntos, lista e materias abrem nela mesma (docs/portal.js).
     O texto mais recente vira manchete; o alto da pagina varia os assuntos."""
     lista = no_ar(hoje)
     resto, vistos = list(lista), set()
@@ -358,7 +358,7 @@ def paginas(saida, hoje, modelo):
 
     autor = {"@type": "Organization", "name": "Onde Submeter", "url": URL}
     (saida / "artigos" / "index.html").write_text(_pagina_texto(
-        molde, "artigos/", "Artigos", "Textos sobre publicação de artigos, metodologia, seleção e orientação para quem pesquisa em Humanas.",
+        molde, "artigos/", "Pesquisa em pauta: artigos", "Textos sobre publicação de artigos, metodologia, seleção e orientação para quem pesquisa em Humanas.",
         jornal(hoje, "h1")), encoding="utf-8")
     for a in ARTIGOS_HOJE:
         slug, titulo, resumo, img = a[:4]
