@@ -108,11 +108,11 @@ def guias():
     lista = json.loads((RAIZ / "site_guias.json").read_text(encoding="utf-8"))
     if "previa" not in sys.argv and not all(g["link"] for g in lista):
         return ""
-    lista.sort(key=lambda g: float(g["preco"].replace(",", ".")))  # do menor preco para o maior
+    lista.sort(key=lambda g: (-float(g["preco"].replace(",", ".")), -g["paginas"]))  # do maior preco para o menor
     cartoes = "".join(
         f'<li><img src="guias/{g["id"]}.jpg" width="400" height="600" loading="lazy" alt="Capa: {g["nome"]}"><h3>{g["nome"]}</h3>'
         f'<p>{g["linha"]}<br>{str(g["dicas"])+" dicas" if "dicas" in g else str(g["tabelas"])+" tabelas"}, {g["paginas"]} páginas</p><div><b>R$ {g["preco"]}</b>'
-        f'<a class="bt" href="{html.escape(g["link"] or "#guias")}" target="_blank" rel="noopener" aria-label="Ver o {g["nome"]} na Hotmart">Ver</a></div></li>'
+        f'<a class="bt" href="{html.escape(g["link"] or "#guias")}" target="_blank" rel="noopener" aria-label="Ver o {g["nome"]} na Hotmart">Ver guia</a></div></li>'
         for g in lista)
     return cartoes
 
@@ -125,7 +125,7 @@ def main():
     vitrine = guias()
     pagina = (RAIZ / MODELO).read_text(encoding="utf-8")
     for marca, valor in (("areas", areas), ("lista", fichas), ("data", hoje.strftime("%d/%m/%Y")),
-                         ("guias", vitrine), ("textos", site_artigos.cartoes(hoje)),
+                         ("guias", vitrine), ("textos", site_artigos.jornal(hoje)),
                          ("guias_nota", NOTA_GUIAS if vitrine else ""), ("classe", "" if vitrine else " sem-guias")):
         pagina = pagina.replace("{{%s}}" % marca, valor)
     pagina = re.sub(r'<aside class="anuncio".*?</aside>', "", pagina)  # espacos vazios, escondidos, ficam fora do ar
