@@ -300,38 +300,34 @@ def _topo(lista, h="h2"):
             f'<nav class="as" aria-label="Assuntos dos artigos"><a href="/artigos/" data-v="" style="--c:#FCFBFF">Início</a>{temas}<a class="td" href="/artigos/#Todos" data-v="Todos">Todos os textos</a></nav>')
 
 
+SETAS = ('<div class="st"><button type="button" data-d="-1" aria-label="Anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L7 12L15 20"/></svg></button>'
+         '<button type="button" data-d="1" aria-label="Próximos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L17 12L9 20"/></svg></button></div>')
+LARGOS = ("Publicar", "Escrever")   # fileira inteira; os outros assuntos ficam lado a lado, um texto por vez
+
+
 def jornal(hoje, h="h2", limite=60):
-    """Caixa branca "Pesquisa em pauta", como um portal de noticias. Assuntos, lista e materias abrem nela mesma (docs/portal.js).
-    O texto mais recente vira manchete; o alto da pagina varia os assuntos."""
+    """Caixa branca "Pesquisa em pauta": manchetes em carrossel e um carrossel por assunto (docs/portal.js).
+    Assuntos, lista e materias abrem nela mesma. Todos os links ficam no codigo da pagina, para o Google."""
     lista = no_ar(hoje)
-    resto, vistos = list(lista), set()
-
-    def tira(n):
-        saida = []
-        for a in list(resto):
-            if len(saida) < n and TEMA[a[0]] not in vistos:
-                vistos.add(TEMA[a[0]])
-                saida.append(a)
-        saida += [a for a in resto if a not in saida][:n - len(saida)]
-        for a in saida:
-            resto.remove(a)
-        return saida
-
     mais = '<p class="qt mais"><a class="vt" href="/artigos/#Todos">Ver os textos mais antigos</a></p>' if len(lista) > limite else ""
-    manchete, ao_lado, curtas = tira(1)[0], tira(2), tira(4)
+    frente = []
+    for a in lista:                     # a mais nova e, depois, a mais nova de cada outro assunto
+        if len(frente) < 4 and TEMA[a[0]] not in {TEMA[x[0]] for x in frente}:
+            frente.append(a)
+    slides = "".join(_item(x, "mn").replace("<i ", "<span class=\"tx\"><i ", 1).replace("</time></a>", "</time></span></a>") for x in frente)
+    pontos = "".join(f'<button type="button" aria-label="Manchete {n} de {len(frente)}"></button>' for n in range(1, len(frente) + 1))
     blocos = ""
     for nome, cor in TEMAS.items():
-        do_tema = [x for x in resto if TEMA[x[0]] == nome]
+        do_tema = [x for x in lista if TEMA[x[0]] == nome]
         if not do_tema:
             continue
-        fotos = 2 if nome == "Escrever" else 1
-        linhas = "".join(_item(x, "", False, False, False) for x in do_tema[fotos:fotos + 6])
-        blocos += (f'<section class="ed ed{fotos}" style="--c:{cor}"><h3 class="tt"><a href="/artigos/#{nome}" data-v="{nome}">{nome}</a></h3>'
-                   f'<div class="fs">{"".join(_item(x, "", selo=False) for x in do_tema[:fotos])}</div>'
-                   + (f'<div class="ls">{linhas}</div>' if linhas else "") + "</section>")
-    return (_topo(lista, h) + f'<div id="capa-jornal"><div class="alto">{_item(manchete, "mn")}<div class="al">{"".join(_item(x, resumo=False) for x in ao_lado)}</div>'
-            f'<div class="cu"><h3 class="tt">Mais textos</h3>{"".join(_item(x, "", False, True, False) for x in curtas)}</div></div>'
-            f'<div class="eds">{blocos}</div></div>'
+        n = len(do_tema)
+        blocos += (f'<section class="fl{" lg" if nome in LARGOS else ""}" style="--c:{cor}" aria-label="{nome}"><div class="cab"><h3 class="tt"><a href="/artigos/#{nome}" data-v="{nome}">{nome}</a></h3>'
+                   f'<a class="vt" href="/artigos/#{nome}" data-v="{nome}">{f"Ver os {n}" if n > 1 else "Ver"}</a>{SETAS}</div>'
+                   f'<div class="tr">{"".join(_item(x, selo=False) for x in do_tema[:12])}</div></section>')
+    return (_topo(lista, h) + f'<div id="capa-jornal"><section class="man" aria-label="Manchetes"><div class="tr">{slides}</div>'
+            f'<div class="pe"><div class="pts">{pontos}</div><button type="button" class="pz" hidden>Pausar</button>{SETAS}</div></section>'
+            f'<div class="fls">{blocos}</div></div>'
             f'<div id="lista-jornal" hidden><p class="qt" role="status"></p><div class="gd3">{"".join(_item(x) for x in lista[:limite])}</div>{mais}</div><div id="materia" hidden></div>')
 
 

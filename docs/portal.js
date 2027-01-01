@@ -40,4 +40,28 @@ cx.addEventListener('click', e => {
 });
 addEventListener('popstate', () => le(true));
 le(!!location.hash && (!casa || /^#(ler-|textos)/.test(location.hash)));
+
+// Carrosseis: setas, pontos e, nas manchetes, troca automatica que para com o mouse, o toque, o teclado ou o botao.
+const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+for (const c of capa.querySelectorAll('.man,.fl')) {
+  const t = c.querySelector('.tr'), [volta, vai] = c.querySelectorAll('.st button'), pts = [...c.querySelectorAll('.pts button')], roda = pts.length > 1;
+  const passo = () => t.children.length > 1 ? t.children[1].offsetLeft - t.children[0].offsetLeft : t.clientWidth, cabem = () => Math.max(1, Math.round(t.clientWidth / passo()));
+  const vaiPara = i => t.scrollTo({left: i * passo(), behavior: suave}), onde = () => Math.round(t.scrollLeft / passo());
+  const pinta = () => {
+    const i = onde(), fim = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4;
+    if (roda) pts.forEach((p, n) => n === i ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current'));
+    else { volta.disabled = t.scrollLeft < 4; vai.disabled = fim; c.querySelector('.st').style.visibility = t.scrollWidth > t.clientWidth + 4 ? '' : 'hidden'; }
+  };
+  const anda = d => vaiPara(roda ? (onde() + d + pts.length) % pts.length : onde() + d * cabem());
+  volta.onclick = () => anda(-1); vai.onclick = () => anda(1); pts.forEach((p, n) => p.onclick = () => vaiPara(n));
+  t.addEventListener('scroll', pinta, {passive: true}); new ResizeObserver(pinta).observe(t); pinta();
+  if (!roda || suave === 'auto') continue;
+  const b = c.querySelector('.pz'); let parado = false, dentro = false, visto = false; b.hidden = false;
+  const para = v => { parado = v; b.textContent = v ? 'Continuar' : 'Pausar'; };
+  b.onclick = () => para(!parado);
+  c.addEventListener('mouseenter', () => dentro = true); c.addEventListener('mouseleave', () => dentro = false);
+  c.addEventListener('touchstart', () => para(true), {passive: true});
+  new IntersectionObserver(e => visto = e[0].isIntersecting, {threshold: .5}).observe(c);
+  setInterval(() => { if (!parado && !dentro && visto && !document.hidden && !c.querySelector(':focus-visible')) anda(1); }, 7000);
+}
 })();
