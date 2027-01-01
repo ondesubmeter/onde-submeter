@@ -1,1 +1,5 @@
 stories/2027-01-01/chamadas.jpg 18099986633182684
+stories/avisos/2027-01-01-dica-ampulheta/1.jpg 17928769371533639
+stories/avisos/2027-01-01-dica-ampulheta/2.jpg 18137033839913416
+stories/avisos/2027-01-01-dica-ampulheta/3.jpg 18122694005043407
+stories/avisos/2027-01-01-dica-ampulheta/4.jpg 17948616078395744
