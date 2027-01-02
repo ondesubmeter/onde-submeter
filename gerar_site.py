@@ -112,7 +112,7 @@ def guias():
     cartoes = "".join(
         f'<li><img src="guias/{g["id"]}.jpg" width="400" height="600" loading="lazy" alt="Capa: {g["nome"]}"><h3>{g["nome"]}</h3>'
         f'<p>{g["linha"]}<br>{str(g["dicas"])+" dicas" if "dicas" in g else str(g["tabelas"])+" tabelas"}, {g["paginas"]} páginas</p><div><b>R$ {g["preco"]}</b>'
-        f'<a class="bt" href="{html.escape(g["link"] or "#guias")}" target="_blank" rel="noopener" aria-label="Ver o {g["nome"]} na Hotmart">Ver guia</a></div></li>'
+        f'<a class="bt" href="{html.escape(g["link"] or "#estante")}" target="_blank" rel="noopener" aria-label="Ver o {g["nome"]} na Hotmart">Ver guia</a></div></li>'
         for g in lista)
     return cartoes
 
@@ -124,8 +124,10 @@ def main():
     areas = "".join(f"<option>{g}</option>" for g in [*GRUPOS, "Outras áreas"] if g in usados)
     vitrine = guias()
     pagina = (RAIZ / MODELO).read_text(encoding="utf-8")
+    gratis = re.search(r"<!--gratis.*?-->(.*?)<!--fim gratis-->", pagina, re.S)
+    pagina, gratis = pagina.replace(gratis[0], ""), gratis[1]
     for marca, valor in (("areas", areas), ("lista", fichas), ("data", hoje.strftime("%d/%m/%Y")),
-                         ("guias", vitrine), ("textos", site_artigos.jornal(hoje)),
+                         ("textos", site_artigos.jornal(hoje, pagos=vitrine, gratis=gratis)),
                          ("guias_nota", NOTA_GUIAS if vitrine else ""), ("classe", "" if vitrine else " sem-guias")):
         pagina = pagina.replace("{{%s}}" % marca, valor)
     pagina = re.sub(r'<aside class="anuncio".*?</aside>', "", pagina)  # espacos vazios, escondidos, ficam fora do ar
