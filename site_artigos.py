@@ -318,6 +318,7 @@ def jornal(hoje, h="h2", limite=60, pagos="", gratis=""):
     mais = '<p class="qt mais"><a class="vt" href="/artigos/#Todos">Ver os textos mais antigos</a></p>' if len(lista) > limite else ""
     livros = (_estante("estante", "pagos", "Do artigo à tese", "Guias ilustrados em PDF, à venda na Hotmart", pagos)
               + _estante("livro", "gratis", "De graça para baixar", "Livros em PDF, sem cadastro", gratis))
+    livros = f'<div class="livros">{livros}</div>' if livros else ""
     blocos = ""
     for nome, cor in TEMAS.items():
         do_tema = [x for x in lista if TEMA[x[0]] == nome]
