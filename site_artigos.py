@@ -308,7 +308,7 @@ def _livros(pagos, gratis):
     """Estante: capas grandes em uma linha so, primeiro os guias a venda e depois os livros gratuitos; so na pagina inicial."""
     if not pagos + gratis:
         return ""
-    return (f'<section class="est" aria-label="Estante"><div class="tes"><h3>Estante</h3>{SETAS}</div><div class="tr">'
+    return (f'<section class="est" aria-label="Estante"><div class="cab"><h3 class="tt"><b>Estante</b></h3>{SETAS}</div><div class="tr">'
             f'<ul class="pagos" id="estante" aria-label="Guias à venda">{pagos}</ul><ul class="gratis" id="livro" aria-label="Livros gratuitos">{gratis}</ul></div></section>')
 
 
@@ -322,8 +322,8 @@ def jornal(hoje, h="h2", limite=60, pagos="", gratis=""):
     frente = lista[:5]                  # sempre os cinco mais novos, passando sozinhos
     slides = "".join(_item(x, "mn").replace("<i ", '<span class="tx"><i ', 1).replace("</time></a>", "</time></span></a>") for x in frente)
     pontos = "".join(f'<button type="button" aria-label="Destaque {n} de {len(frente)}"></button>' for n in range(1, len(frente) + 1))
-    destaques = (f'<section class="man" aria-label="Destaques"><div class="tr">{slides}</div>'
-                 f'<div class="pe"><div class="pts">{pontos}</div><button type="button" class="pz" hidden>Pausar</button>{SETAS}</div></section>')
+    destaques = (f'<section class="man" aria-label="Destaques"><div class="pe"><div class="pts">{pontos}</div><button type="button" class="pz" hidden>Pausar</button>{SETAS}</div>'
+                 f'<div class="tr">{slides}</div></section>')
     blocos = ""
     for nome, cor in TEMAS.items():
         do_tema = [x for x in lista if TEMA[x[0]] == nome]
