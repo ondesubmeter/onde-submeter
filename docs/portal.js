@@ -39,6 +39,8 @@ cx.addEventListener('click', e => {
   history.pushState(null, '', novo ? '#' + encodeURIComponent(novo) : location.pathname); le(true);
 });
 addEventListener('popstate', () => le(true));
+// O logo leva para a pagina inicial limpa: fecha a materia ou o assunto aberto e tira o # do endereco (o resto fica em site_modelo.html).
+if (casa) document.getElementById('marca').addEventListener('click', () => { if (location.hash) history.pushState(null, '', location.pathname); le(false); });
 le(!!location.hash && (!casa || /^#(ler-|textos)/.test(location.hash)));
 
 // Carrosseis dos livros e dos assuntos: as setas so aparecem quando ha mais do que cabe.
