@@ -305,37 +305,30 @@ SETAS = ('<div class="st"><button type="button" data-d="-1" aria-label="Anterior
 
 
 def _estante(ident, classe, titulo, frase, cartoes):
-    """Livros dentro do carrossel de manchetes, so na pagina inicial."""
-    return f'<div class="est {classe}" id="{ident}"><div class="tes"><h3>{titulo}</h3><p>{frase}</p></div><ul>{cartoes}</ul></div>' if cartoes else ""
+    """Livros no alto da caixa, so na pagina inicial. Os dois tipos tem o mesmo desenho."""
+    return (f'<section class="est {classe}" id="{ident}" aria-label="{titulo}"><div class="tes"><h3>{titulo}</h3><p>{frase}</p>{SETAS}</div><ul class="tr">{cartoes}</ul></section>'
+            if cartoes else "")
 
 
 def jornal(hoje, h="h2", limite=60, pagos="", gratis=""):
-    """Caixa branca "Pesquisa em pauta": manchetes em carrossel, com os guias e os livros gratuitos
-    entre elas, e um carrossel igual para cada assunto (docs/portal.js).
-    Assuntos, lista e materias abrem nela mesma. Todos os links ficam no codigo da pagina, para o Google."""
+    """Caixa branca "Pesquisa em pauta": guias a venda, livros gratuitos, o artigo mais novo em destaque e um carrossel
+    igual para cada assunto (docs/portal.js). Assuntos, lista e materias abrem nela mesma.
+    Todos os links ficam no codigo da pagina, para o Google."""
     lista = no_ar(hoje)
     mais = '<p class="qt mais"><a class="vt" href="/artigos/#Todos">Ver os textos mais antigos</a></p>' if len(lista) > limite else ""
-    frente = []
-    for a in lista:                     # a mais nova e, depois, a mais nova de cada outro assunto
-        if len(frente) < 4 and TEMA[a[0]] not in {TEMA[x[0]] for x in frente}:
-            frente.append(a)
-    slides = [_item(x, "mn").replace("<i ", '<span class="tx"><i ', 1).replace("</time></a>", "</time></span></a>") for x in frente]
-    slides.insert(1, _estante("estante", "pagos", "Do artigo à tese", "Guias ilustrados em PDF, à venda na Hotmart", pagos))
-    slides.insert(3, _estante("livro", "gratis", "De graça para baixar", "Nove livros em PDF, sem cadastro" if gratis.count("<li") == 9 else "Livros em PDF, sem cadastro", gratis))
-    slides = [x for x in slides if x]
-    pontos = "".join(f'<button type="button" aria-label="Destaque {n} de {len(slides)}"></button>' for n in range(1, len(slides) + 1))
+    destaque = _item(lista[0], "mn").replace("<i ", '<span class="tx"><i ', 1).replace("</time></a>", "</time></span></a>")
+    livros = (_estante("estante", "pagos", "Do artigo à tese", "Guias ilustrados em PDF, à venda na Hotmart", pagos)
+              + _estante("livro", "gratis", "De graça para baixar", "Livros em PDF, sem cadastro", gratis))
     blocos = ""
     for nome, cor in TEMAS.items():
-        do_tema = [x for x in lista if TEMA[x[0]] == nome]
+        n = sum(TEMA[x[0]] == nome for x in lista)
+        do_tema = [x for x in lista[1:] if TEMA[x[0]] == nome]      # o destaque nao se repete embaixo
         if not do_tema:
             continue
-        n = len(do_tema)
         blocos += (f'<section class="fl" style="--c:{cor}" aria-label="{nome}"><div class="cab"><h3 class="tt"><a href="/artigos/#{nome}" data-v="{nome}">{nome}</a></h3>'
                    f'<a class="vt" href="/artigos/#{nome}" data-v="{nome}">{f"Ver os {n}" if n > 1 else "Ver"}</a>{SETAS}</div>'
                    f'<div class="tr">{"".join(_item(x, selo=False) for x in do_tema[:12])}</div></section>')
-    return (_topo(lista, h) + f'<div id="capa-jornal"><section class="man" aria-label="Destaques"><div class="tr">{"".join(slides)}</div>'
-            f'<div class="pe"><div class="pts">{pontos}</div><button type="button" class="pz" hidden>Pausar</button>{SETAS}</div></section>'
-            f'<div class="fls">{blocos}</div></div>'
+    return (_topo(lista, h) + f'<div id="capa-jornal">{livros}<div class="man">{destaque}</div><div class="fls">{blocos}</div></div>'
             f'<div id="lista-jornal" hidden><p class="qt" role="status"></p><div class="gd3">{"".join(_item(x) for x in lista[:limite])}</div>{mais}</div><div id="materia" hidden></div>')
 
 
