@@ -126,7 +126,8 @@ def main():
     pagina = (RAIZ / MODELO).read_text(encoding="utf-8")
     gratis = re.search(r"<!--gratis.*?-->(.*?)<!--fim gratis-->", pagina, re.S)
     pagina, gratis = pagina.replace(gratis[0], ""), gratis[1]
-    for marca, valor in (("areas", areas), ("lista", fichas), ("data", hoje.strftime("%d/%m/%Y")),
+    sobre = [x.replace("<h1>", "<h2>").replace("</h1>", "</h2>").replace('"/#', '"#') for x in site_artigos.SOBRE.split("{{vira}}")]  # abre no quadro; a pagina /sobre.html continua
+    for marca, valor in (("sobre", sobre[0]), ("sobre2", sobre[1]), ("areas", areas), ("lista", fichas), ("data", hoje.strftime("%d/%m/%Y")),
                          ("textos", site_artigos.jornal(hoje, pagos=vitrine, gratis=gratis)),
                          ("guias_nota", NOTA_GUIAS if vitrine else ""), ("classe", "" if vitrine else " sem-guias")):
         pagina = pagina.replace("{{%s}}" % marca, valor)
