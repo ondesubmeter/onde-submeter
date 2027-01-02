@@ -120,6 +120,17 @@ def confere(arq):
         iguais = len(meu & sequencias(texto)) / max(1, len(meu))
         if iguais > .04:
             e(f"{iguais:.0%} do texto repete {outro}")
+    if d["data"] >= "2027-01-06":  # todo artigo novo e anunciado em um story
+        s = d.get("story", {})
+        if set(s) != {"perg", "A", "B"} or len(s["A"]) != 2 or len(s["B"]) != 2:
+            e("story: precisa de perg, A e B, com titulo e frase em A e em B")
+        else:
+            if len(s["perg"]) > 60 or any(len(x[0]) > 26 or len(x[1]) > 75 for x in (s["A"], s["B"])):
+                e("story longo demais: perg ate 60 letras, titulos ate 26, frases ate 75")
+            if re.search(r"[\"'—–]", " ".join([s["perg"], *s["A"], *s["B"]])):
+                e("story com aspas retas ou travessao")
+            if not (RAIZ / "stories" / "avisos" / f"{d['data']}-artigo-{d['slug']}" / "1.mp4").exists():
+                e(f"falta o video do story: cd stories/artigos && python3 gerar.py grava {d['slug']}")
     img = IMG / f"{d['slug']}.webp"
     if not img.exists():
         e("falta a ilustracao: python3 motor_artigos.py desenha")
