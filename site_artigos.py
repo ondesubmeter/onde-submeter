@@ -304,21 +304,24 @@ SETAS = ('<div class="st"><button type="button" data-d="-1" aria-label="Anterior
          '<button type="button" data-d="1" aria-label="Próximos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L17 12L9 20"/></svg></button></div>')
 
 
-def _estante(ident, classe, titulo, frase, cartoes):
-    """Livros no alto da caixa, so na pagina inicial. Os dois tipos tem o mesmo desenho."""
-    return (f'<section class="est {classe}" id="{ident}" aria-label="{titulo}"><div class="tes"><h3>{titulo}</h3><p>{frase}</p>{SETAS}</div><ul class="tr">{cartoes}</ul></section>'
-            if cartoes else "")
+def _livros(pagos, gratis):
+    """Guias a venda e livros gratuitos na mesma linha, no mesmo carrossel; so na pagina inicial.
+    Os dois nomes no alto levam a parte de cada um."""
+    partes = [x for x in (("estante", "pagos", "Do artigo à tese", "Guias à venda", pagos), ("livro", "gratis", "De graça para baixar", "Livros em PDF", gratis)) if x[4]]
+    if not partes:
+        return ""
+    nomes = "".join(f'<button type="button" class="{c}" data-i="#{i}"><b>{t}</b><small>{f}</small></button>' for i, c, t, f, _ in partes)
+    listas = "".join(f'<ul class="{c}" id="{i}" aria-label="{t}">{li}</ul>' for i, c, t, _, li in partes)
+    return f'<section class="est" aria-label="Estante"><div class="tes">{nomes}{SETAS}</div><div class="tr">{listas}</div></section>'
 
 
 def jornal(hoje, h="h2", limite=60, pagos="", gratis=""):
-    """Caixa branca "Pesquisa em pauta": guias a venda, livros gratuitos e um carrossel
+    """Caixa branca "Pesquisa em pauta": guias e livros gratuitos em um carrossel e outro
     igual para cada assunto (docs/portal.js). Assuntos, lista e materias abrem nela mesma.
     Todos os links ficam no codigo da pagina, para o Google."""
     lista = no_ar(hoje)
     mais = '<p class="qt mais"><a class="vt" href="/artigos/#Todos">Ver os textos mais antigos</a></p>' if len(lista) > limite else ""
-    livros = (_estante("estante", "pagos", "Do artigo à tese", "Guias ilustrados em PDF, à venda na Hotmart", pagos)
-              + _estante("livro", "gratis", "De graça para baixar", "Livros em PDF, sem cadastro", gratis))
-    livros = f'<div class="livros">{livros}</div>' if livros else ""
+    livros = _livros(pagos, gratis)
     blocos = ""
     for nome, cor in TEMAS.items():
         do_tema = [x for x in lista if TEMA[x[0]] == nome]
