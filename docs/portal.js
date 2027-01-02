@@ -41,35 +41,39 @@ cx.addEventListener('click', e => {
 addEventListener('popstate', () => le(true));
 le(!!location.hash && (!casa || /^#(ler-|textos)/.test(location.hash)));
 
-// Carrosseis: setas, pontos e, nas manchetes, troca automatica que para com o mouse, o toque, o teclado ou o botao.
+// Carrosseis dos livros e dos assuntos: as setas so aparecem quando ha mais do que cabe.
 const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-let estante = () => {}, parado = false;
-const para = v => { parado = v; capa.querySelector('.pz').textContent = v ? 'Continuar' : 'Pausar'; };
-for (const c of capa.querySelectorAll('.man,.fl')) {
-  const t = c.querySelector('.tr'), [volta, vai] = c.querySelectorAll('.st button'), pts = [...c.querySelectorAll('.pts button')], roda = pts.length > 1;
-  const passo = () => t.children.length > 1 ? t.children[1].offsetLeft - t.children[0].offsetLeft : t.clientWidth, cabem = () => Math.max(1, Math.round(t.clientWidth / passo()));
-  const vaiPara = i => t.scrollTo({left: i * passo(), behavior: suave}), onde = () => Math.round(t.scrollLeft / passo());
+for (const c of capa.querySelectorAll('.est,.fl')) {
+  const t = c.querySelector('.tr'), st = c.querySelector('.st'), [volta, vai] = st.children, itens = c.matches('.est') ? t.querySelectorAll('li') : t.children;
+  const passo = () => itens.length > 1 ? itens[1].offsetLeft - itens[0].offsetLeft : t.clientWidth;
+  const anda = d => t.scrollBy({left: d * Math.max(1, Math.floor(t.clientWidth / passo() + .05)) * passo(), behavior: suave});
   const pinta = () => {
-    const i = onde(), fim = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4;
-    if (roda) pts.forEach((p, n) => n === i ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current'));
-    else { volta.disabled = t.scrollLeft < 4; vai.disabled = fim; c.querySelector('.st').style.display = t.scrollWidth > t.clientWidth + 4 ? '' : 'none'; }
+    const sobra = t.scrollWidth - t.clientWidth; st.style.display = sobra > 4 ? '' : 'none'; volta.disabled = t.scrollLeft < 4; vai.disabled = t.scrollLeft > sobra - 4;
   };
-  const anda = d => vaiPara(roda ? (onde() + d + pts.length) % pts.length : onde() + d * cabem());
-  volta.onclick = () => anda(-1); vai.onclick = () => anda(1); pts.forEach((p, n) => p.onclick = () => vaiPara(n));
+  volta.onclick = () => anda(-1); vai.onclick = () => anda(1);
   t.addEventListener('scroll', pinta, {passive: true}); new ResizeObserver(pinta).observe(t); pinta();
-  if (roda) estante = h => { const i = [...t.children].findIndex(e => '#' + e.id === h); if (i < 0) return; if (suave !== 'auto') para(true); cx.scrollIntoView(); t.scrollTo({left: i * passo(), behavior: 'instant'}); };
-  if (!roda || suave === 'auto') continue;
-  const b = c.querySelector('.pz'); let dentro = false, visto = false, folga = true; b.hidden = false;
-  b.onclick = () => para(!parado);
-  c.addEventListener('mouseenter', () => dentro = true); c.addEventListener('mouseleave', () => dentro = false);
-  c.addEventListener('touchstart', () => para(true), {passive: true});
-  new IntersectionObserver(e => visto = e[0].isIntersecting, {threshold: .5}).observe(c);
-  setInterval(() => { if (parado || dentro || !visto || document.hidden || c.querySelector(':focus-visible')) return; if (t.children[onde()].matches('.est') && !(folga = !folga)) return; anda(1); }, 7000);
 }
-// O item "Estante" do menu e os links antigos #estante e #livro abrem o destaque dos livros.
+// Destaques: cinco artigos que passam sozinhos. Param com o mouse em cima, com o teclado ou no botao; depois de um toque, esperam 15 segundos.
+const man = capa.querySelector('.man');
+if (man) {
+  const t = man.querySelector('.tr'), [volta, vai] = man.querySelectorAll('.st button'), pts = [...man.querySelectorAll('.pts button')], b = man.querySelector('.pz');
+  const onde = () => Math.round(t.scrollLeft / t.clientWidth), vaiPara = i => t.scrollTo({left: (i + pts.length) % pts.length * t.clientWidth, behavior: suave});
+  const pinta = () => pts.forEach((p, n) => n === onde() ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current'));
+  let parado = false, dentro = false, visto = false, espera = 0; const segura = () => espera = Date.now() + 15000;
+  volta.onclick = () => { segura(); vaiPara(onde() - 1); }; vai.onclick = () => { segura(); vaiPara(onde() + 1); }; pts.forEach((p, n) => p.onclick = () => { segura(); vaiPara(n); });
+  t.addEventListener('scroll', pinta, {passive: true}); new ResizeObserver(pinta).observe(t); pinta();
+  if (suave !== 'auto') {
+    b.hidden = false; b.onclick = () => { parado = !parado; espera = 0; b.textContent = parado ? 'Continuar' : 'Pausar'; };
+    man.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dentro = true; }); man.addEventListener('pointerleave', () => dentro = false);
+    man.addEventListener('touchstart', segura, {passive: true});
+    new IntersectionObserver(e => visto = e[0].isIntersecting, {threshold: .5}).observe(man);
+    setInterval(() => { if (!parado && !dentro && visto && !document.hidden && Date.now() > espera && !man.querySelector(':focus-visible')) vaiPara(onde() + 1); }, 6000);
+  }
+}
+// O item "Estante" do menu e os links #estante (guias) e #livro (gratuitos) levam ate os livros, mesmo com uma materia aberta.
 if (casa) {
-  document.addEventListener('click', e => { const a = e.target.closest('a[href="#estante"],a[href="#livro"]'); if (!a) return; e.preventDefault(); const h = a.getAttribute('href'); if (location.hash !== h) history.pushState(null, '', h); le(false); estante(h); });
-  addEventListener('popstate', () => estante(location.hash));
-  if (/^#(estante|livro)$/.test(location.hash)) addEventListener('load', () => estante(location.hash));
+  const estante = () => { if (!/^#(estante|livro)$/.test(location.hash)) return; const c = capa.querySelector('.est'), i = c?.querySelector(location.hash + ' li'); if (i) { c.scrollIntoView(); c.querySelector('.tr').scrollTo({left: i.offsetLeft - c.querySelector('li').offsetLeft, behavior: 'instant'}); } };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href="#estante"],a[href="#livro"]'); if (!a) return; e.preventDefault(); const h = a.getAttribute('href'); if (location.hash !== h) history.pushState(null, '', h); le(false); estante(); });
+  addEventListener('popstate', estante); addEventListener('load', estante);
 }
 })();
