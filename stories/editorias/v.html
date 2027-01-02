@@ -44,7 +44,7 @@ function pronto(x){v=x;const[a,b,c]=v.cor,cab=`${LG()}<div class=a id=e1 style="
  if(v.tipo==='banca'){
   s1=cab+`<div class=cb id=m1 style="top:500px">${v.frase}</div>${ic(v.icone,370,1010,340,'i1')}<div class=sm id=n1 style="top:1440px;text-align:center;font-size:48px;font-weight:600">Pense na sua resposta</div><div class=br id=n2 style="top:1540px"><b id=bar></b></div>`;
   s2=`<div class=q id=q2 style="top:205px;font:400 64px/1.16 YS">${v.frase}</div>${kk('k1',['Enfraquece',v.A],'#FFE6DA')}${kk('k2',['Sustenta',v.B],'#C9E4D6')}`}
- if(v.livro)s3=`<h1 id=t3 style="top:215px;text-align:center">${v.fim}</h1><img class="lv sb" id=i3 src="../../docs/livro/${v.livro}.jpg" style="left:290px;top:520px;width:500px;height:708px"><div class=bt id=bt style="top:1330px">ondesubmeter.com.br<span>No menu, toque em Estante</span></div>`;
+ if(v.livro)s3=`<h1 id=t3 style="top:215px;text-align:center">${v.fim}</h1><img class="lv sb" id=i3 src="../../docs/livro/${v.livro}.jpg" style="left:290px;top:520px;width:500px;height:708px"><div class=bt id=bt style="top:1330px">ondesubmeter.com.br<span>Na página inicial, em Estante</span></div>`;
  else s3=`<h1 id=t3 style="top:430px;text-align:center;font-size:104px">${v.fim}</h1>${ic(v.icone,340,900,400,'i3')}<div class=a id=bt style="left:0;width:1080px;top:1480px;text-align:center;font:400 62px/1 YS">@ondesubmeter</div>`;
  document.body.querySelectorAll('.c').forEach(e=>e.remove());
  document.body.insertAdjacentHTML('beforeend',`<div class=c id=s1 style="background:${a}">${s1}</div><div class=c id=s2 style="background:${b}">${s2}</div><div class=c id=s3 style="background:${c}">${s3}</div>`);
