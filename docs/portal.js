@@ -45,19 +45,17 @@ le(!!location.hash && (!casa || /^#(ler-|textos)/.test(location.hash)));
 const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 for (const c of capa.querySelectorAll('.est,.fl')) {
   const t = c.querySelector('.tr'), st = c.querySelector('.st'), [volta, vai] = st.children, itens = c.matches('.est') ? t.querySelectorAll('li') : t.children;
-  const partes = [...c.querySelectorAll('.tes>button')], lado = b => t.querySelector(b.dataset.i).offsetLeft - t.firstElementChild.offsetLeft;
   const passo = () => itens.length > 1 ? itens[1].offsetLeft - itens[0].offsetLeft : t.clientWidth;
   const anda = d => t.scrollBy({left: d * Math.max(1, Math.floor(t.clientWidth / passo() + .05)) * passo(), behavior: suave});
   const pinta = () => {
     const sobra = t.scrollWidth - t.clientWidth; st.style.display = sobra > 4 ? '' : 'none'; volta.disabled = t.scrollLeft < 4; vai.disabled = t.scrollLeft > sobra - 4;
-    let atual = 0; partes.forEach((b, n) => { if (lado(b) <= t.scrollLeft + t.clientWidth / 2) atual = n; }); partes.forEach((b, n) => n === atual ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   };
-  volta.onclick = () => anda(-1); vai.onclick = () => anda(1); partes.forEach(b => b.onclick = () => t.scrollTo({left: lado(b), behavior: suave}));
+  volta.onclick = () => anda(-1); vai.onclick = () => anda(1);
   t.addEventListener('scroll', pinta, {passive: true}); new ResizeObserver(pinta).observe(t); pinta();
 }
 // O item "Estante" do menu e os links #estante (guias) e #livro (gratuitos) levam ate os livros, mesmo com uma materia aberta.
 if (casa) {
-  const estante = () => { if (!/^#(estante|livro)$/.test(location.hash)) return; const c = capa.querySelector('.est'), b = c?.querySelector(`[data-i="${location.hash}"]`); if (b) { c.scrollIntoView(); b.click(); } };
+  const estante = () => { if (!/^#(estante|livro)$/.test(location.hash)) return; const c = capa.querySelector('.est'), i = c?.querySelector(location.hash + ' li'); if (i) { c.scrollIntoView(); c.querySelector('.tr').scrollTo({left: i.offsetLeft - c.querySelector('li').offsetLeft, behavior: 'instant'}); } };
   document.addEventListener('click', e => { const a = e.target.closest('a[href="#estante"],a[href="#livro"]'); if (!a) return; e.preventDefault(); const h = a.getAttribute('href'); if (location.hash !== h) history.pushState(null, '', h); le(false); estante(); });
   addEventListener('popstate', estante); addEventListener('load', estante);
 }

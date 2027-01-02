@@ -305,14 +305,11 @@ SETAS = ('<div class="st"><button type="button" data-d="-1" aria-label="Anterior
 
 
 def _livros(pagos, gratis):
-    """Guias a venda e livros gratuitos na mesma linha, no mesmo carrossel; so na pagina inicial.
-    Os dois nomes no alto levam a parte de cada um."""
-    partes = [x for x in (("estante", "pagos", "Do artigo à tese", "Guias à venda", pagos), ("livro", "gratis", "De graça para baixar", "Livros em PDF", gratis)) if x[4]]
-    if not partes:
+    """Estante: capas grandes em uma linha so, primeiro os guias a venda e depois os livros gratuitos; so na pagina inicial."""
+    if not pagos + gratis:
         return ""
-    nomes = "".join(f'<button type="button" class="{c}" data-i="#{i}"><b>{t}</b><small>{f}</small></button>' for i, c, t, f, _ in partes)
-    listas = "".join(f'<ul class="{c}" id="{i}" aria-label="{t}">{li}</ul>' for i, c, t, _, li in partes)
-    return f'<section class="est" aria-label="Estante"><div class="tes">{nomes}{SETAS}</div><div class="tr">{listas}</div></section>'
+    return (f'<section class="est" aria-label="Estante"><div class="tes"><h3>Estante</h3>{SETAS}</div><div class="tr">'
+            f'<ul class="pagos" id="estante" aria-label="Guias à venda">{pagos}</ul><ul class="gratis" id="livro" aria-label="Livros gratuitos">{gratis}</ul></div></section>')
 
 
 def jornal(hoje, h="h2", limite=60, pagos="", gratis=""):
