@@ -313,22 +313,30 @@ def _livros(pagos, gratis):
 
 
 def jornal(hoje, h="h2", limite=60, pagos="", gratis=""):
-    """Caixa branca "Pesquisa em pauta": guias e livros gratuitos em um carrossel e outro
-    igual para cada assunto (docs/portal.js). Assuntos, lista e materias abrem nela mesma.
+    """Caixa branca "Pesquisa em pauta": artigos em destaque, guias e livros gratuitos
+    em um carrossel e outro igual para cada assunto (docs/portal.js). Assuntos, lista e materias abrem nela mesma.
     Todos os links ficam no codigo da pagina, para o Google."""
     lista = no_ar(hoje)
     mais = '<p class="qt mais"><a class="vt" href="/artigos/#Todos">Ver os textos mais antigos</a></p>' if len(lista) > limite else ""
     livros = _livros(pagos, gratis)
+    frente = lista[:5]                  # sempre os cinco mais novos, passando sozinhos
+    slides = "".join(_item(x, "mn").replace("<i ", '<span class="tx"><i ', 1).replace("</time></a>", "</time></span></a>") for x in frente)
+    pontos = "".join(f'<button type="button" aria-label="Destaque {n} de {len(frente)}"></button>' for n in range(1, len(frente) + 1))
+    destaques = (f'<section class="man" aria-label="Destaques"><div class="tr">{slides}</div>'
+                 f'<div class="pe"><div class="pts">{pontos}</div><button type="button" class="pz" hidden>Pausar</button>{SETAS}</div></section>')
     blocos = ""
     for nome, cor in TEMAS.items():
         do_tema = [x for x in lista if TEMA[x[0]] == nome]
         if not do_tema:
             continue
         n = len(do_tema)
+        sem_frente = [x for x in do_tema if x not in frente]
+        if len(sem_frente) >= 3:        # nao repete o destaque, a nao ser que a fileira ficasse com buraco
+            do_tema = sem_frente
         blocos += (f'<section class="fl" style="--c:{cor}" aria-label="{nome}"><div class="cab"><h3 class="tt"><a href="/artigos/#{nome}" data-v="{nome}">{nome}</a></h3>'
                    f'<a class="vt" href="/artigos/#{nome}" data-v="{nome}">{f"Ver os {n}" if n > 1 else "Ver"}</a>{SETAS}</div>'
                    f'<div class="tr">{"".join(_item(x, selo=False) for x in do_tema[:12])}</div></section>')
-    return (_topo(lista, h) + f'<div id="capa-jornal">{livros}<div class="fls">{blocos}</div></div>'
+    return (_topo(lista, h) + f'<div id="capa-jornal">{destaques}{livros}<div class="fls">{blocos}</div></div>'
             f'<div id="lista-jornal" hidden><p class="qt" role="status"></p><div class="gd3">{"".join(_item(x) for x in lista[:limite])}</div>{mais}</div><div id="materia" hidden></div>')
 
 

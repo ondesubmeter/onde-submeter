@@ -53,6 +53,23 @@ for (const c of capa.querySelectorAll('.est,.fl')) {
   volta.onclick = () => anda(-1); vai.onclick = () => anda(1);
   t.addEventListener('scroll', pinta, {passive: true}); new ResizeObserver(pinta).observe(t); pinta();
 }
+// Destaques: cinco artigos que passam sozinhos. Param com o mouse em cima, com o teclado ou no botao; depois de um toque, esperam 15 segundos.
+const man = capa.querySelector('.man');
+if (man) {
+  const t = man.querySelector('.tr'), [volta, vai] = man.querySelectorAll('.st button'), pts = [...man.querySelectorAll('.pts button')], b = man.querySelector('.pz');
+  const onde = () => Math.round(t.scrollLeft / t.clientWidth), vaiPara = i => t.scrollTo({left: (i + pts.length) % pts.length * t.clientWidth, behavior: suave});
+  const pinta = () => pts.forEach((p, n) => n === onde() ? p.setAttribute('aria-current', 'true') : p.removeAttribute('aria-current'));
+  let parado = false, dentro = false, visto = false, espera = 0; const segura = () => espera = Date.now() + 15000;
+  volta.onclick = () => { segura(); vaiPara(onde() - 1); }; vai.onclick = () => { segura(); vaiPara(onde() + 1); }; pts.forEach((p, n) => p.onclick = () => { segura(); vaiPara(n); });
+  t.addEventListener('scroll', pinta, {passive: true}); new ResizeObserver(pinta).observe(t); pinta();
+  if (suave !== 'auto') {
+    b.hidden = false; b.onclick = () => { parado = !parado; espera = 0; b.textContent = parado ? 'Continuar' : 'Pausar'; };
+    man.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') dentro = true; }); man.addEventListener('pointerleave', () => dentro = false);
+    man.addEventListener('touchstart', segura, {passive: true});
+    new IntersectionObserver(e => visto = e[0].isIntersecting, {threshold: .5}).observe(man);
+    setInterval(() => { if (!parado && !dentro && visto && !document.hidden && Date.now() > espera && !man.querySelector(':focus-visible')) vaiPara(onde() + 1); }, 6000);
+  }
+}
 // O item "Estante" do menu e os links #estante (guias) e #livro (gratuitos) levam ate os livros, mesmo com uma materia aberta.
 if (casa) {
   const estante = () => { if (!/^#(estante|livro)$/.test(location.hash)) return; const c = capa.querySelector('.est'), i = c?.querySelector(location.hash + ' li'); if (i) { c.scrollIntoView(); c.querySelector('.tr').scrollTo({left: i.offsetLeft - c.querySelector('li').offsetLeft, behavior: 'instant'}); } };
