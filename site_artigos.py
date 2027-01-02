@@ -126,7 +126,7 @@ ARTIGOS = [
 <h2>Converse com quem já foi orientado</h2><p>Pergunte por fatos. “Ela responde rápido?” rende menos do que “como foi da última vez?”. Se alguém disser que a pessoa é exigente, peça um exemplo: devolver um capítulo três vezes, com comentários, pode ser justamente o que você procura.</p>
 <h2>Combine as regras no primeiro mês</h2><p>Quem vai marcar os encontros, quantos dias antes o texto deve chegar, em quanto tempo volta e por qual canal vocês tiram dúvidas. Trate também de autoria, antes que exista um artigo para assinar. Ao fim da conversa, mande um e-mail com o que ficou combinado.</p>
 <div class="t"><table><tr><th>Cabe a quem orienta</th><th>Cabe a quem é orientado</th></tr><tr><td>Reservar tempo para tratar do trabalho</td><td>Marcar reuniões com antecedência</td></tr><tr><td>Devolver os textos no prazo, com comentários úteis</td><td>Entregar o texto revisado</td></tr><tr><td>Explicar o que espera, desde o começo</td><td>Ler o regimento e os editais</td></tr><tr><td>Ouvir opiniões diferentes</td><td>Avisar quando não der para cumprir um prazo</td></tr></table></div>
-<p>O livro <a href="/livro/quem-vai-me-orientar.pdf">Quem vai me orientar?</a>, gratuito, traz fichas para comparar os nomes, um teste e um acordo para preencher em dupla. As fontes desta divisão de tarefas estão nele.</p>"""),
+<p>O livro <a href="/livro/quem-vai-me-orientar.pdf">Quem vai me orientar?</a>, gratuito, traz fichas para comparar os nomes, um teste e um acordo para preencher em dupla. As fontes desta divisão de tarefas estão no livro indicado abaixo.</p>"""),
 ("qualificacao-para-que-serve", "Exame de qualificação: para que serve e o que entregar",
  "O que muda de um programa para outro e como aproveitar a leitura da banca.",
  "qualificacao", "Ilustração de uma mesa de banca com uma folha escrita Qualificação",
@@ -173,6 +173,32 @@ def _com_anuncios(texto):
     for i in sorted({2, ultimo}, reverse=True):
         partes[i] = bloco + "<h2>" + partes[i]
     return partes[0] + "".join(p if p.startswith("<aside") else "<h2>" + p for p in partes[1:])
+
+
+def _propaganda(texto, vitrine):
+    """Livro gratuito citado no artigo ganha um cartao com a capa, logo depois do paragrafo.
+    A frase "O livro <a>Nome</a>, gratuito, faz tal coisa." sai do texto e vira a descricao do cartao;
+    escrita de outro jeito, ela fica e o cartao usa a linha da Estante. Os dados vem dos cartoes de site_modelo.html."""
+    vistos = set()
+
+    def troca(m):
+        par, cartoes = m[0], ""
+        for arq in re.findall(r'href="/(livro/[^"]+\.pdf)"', m[0]):
+            li = next((x for x in vitrine if f'href="{arq}"' in x), None)
+            if not li or arq in vistos:
+                continue
+            vistos.add(arq)
+            pega = lambda r: re.search(r, li)[1]
+            nome, linha, conta = pega(r"<h3>(.*?)</h3>"), pega(r"<p>(.*?)<br>") + ".", pega(r"<br>(.*?)</p>")
+            frase = re.search(rf'(?:(?<=<p>)|(?<=[.?!] ))O (?:livro )?<a href="/{re.escape(arq)}">[^<]+</a>, gratuito, ([^<]+?\.)(?= |</p>)', par)
+            if frase:
+                par, linha = par.replace(frase[0], "").replace("  ", " ").replace("<p> ", "<p>").replace(" </p>", "</p>"), frase[1][0].upper() + frase[1][1:]
+            baixa = f'href="/{arq}" download="{pega(r'download="([^"]+)"')}"'
+            cartoes += (f'<aside class="lv" aria-label="Livro gratuito: {nome}"><a {baixa} tabindex="-1" aria-hidden="true"><img src="/{pega(r'src="([^"]+)"')}" width="480" height="680" loading="lazy" alt=""></a>'
+                        f'<div><em>Livro gratuito</em><strong>{nome}</strong><p>{linha}</p><a class="bt" {baixa} aria-label="Baixar grátis: {nome}">{pega(r"(<svg.*?</svg>)")}Baixar grátis</a><small>{conta}, em PDF</small></div></aside>')
+        return ("" if par == "<p></p>" else par) + cartoes
+    return re.sub(r"<p>(?:(?!</p>).)*?/livro/(?:(?!</p>).)*</p>", troca, texto, flags=re.S)
+
 
 SOBRE = """<h1>Sobre o Onde Submeter</h1>
 <p class="ld">De pesquisadores para pesquisadores, o Onde Submeter é um projeto independente que reúne chamadas abertas de revistas acadêmicas de Humanas em um só lugar.</p>
@@ -340,7 +366,7 @@ def jornal(hoje, h="h2", limite=60, pagos="", gratis=""):
             f'<div id="lista-jornal" hidden><p class="qt" role="status"></p><div class="gd3">{"".join(_item(x) for x in lista[:limite])}</div>{mais}</div><div id="materia" hidden></div>')
 
 
-def _materia(a, lista):
+def _materia(a, lista, vitrine=()):
     """A materia, com data, hora e sugestoes embaixo: primeiro do mesmo assunto, depois as mais recentes."""
     slug, titulo, resumo, img, alt, texto = a
     iso, extenso, _ = quando(slug)
@@ -350,7 +376,7 @@ def _materia(a, lista):
     sugestoes = (mesmo + [x for x in outros if x not in mesmo])[:6]
     return (f'<article class="mat"><a class="vt" href="/artigos/" data-v="">← Voltar para os textos</a>{_selo(a)}<h1>{titulo}</h1><p class="rs">{resumo}</p>'
             f'<p class="qd-hora"><b>Equipe do Onde Submeter</b><span>Publicado em <time datetime="{iso}">{extenso}</time></span><span>{minutos} min de leitura</span></p>'
-            f'<img class="cp" src="/artigos/img/{img}.webp" width="1200" height="570" alt="{alt}"><div class="corpo">{_rotulos(_com_anuncios(texto))}</div></article>'
+            f'<img class="cp" src="/artigos/img/{img}.webp" width="1200" height="570" alt="{alt}"><div class="corpo">{_propaganda(_rotulos(_com_anuncios(texto)), vitrine)}</div></article>'
             f'<section class="sug"><h2 class="tt">Leia também</h2><div class="gd3">{"".join(_item(x) for x in sugestoes)}</div></section>')
 
 
@@ -358,6 +384,7 @@ def paginas(saida, hoje, modelo):
     ARTIGOS_HOJE = no_ar(hoje)
     ultima = DATAS.get(ARTIGOS_HOJE[0][0], DATA)
     molde = _molde(modelo)
+    vitrine = re.findall(r'<li class="livro">.*?</li>', modelo, re.S)
     (saida / "quadro.css").write_text(molde[0], encoding="utf-8")
     (saida / "artigos").mkdir(exist_ok=True)
     feitas = {"": hoje.isoformat(), "artigos/": ultima}
@@ -382,7 +409,7 @@ def paginas(saida, hoje, modelo):
         dados = {"@context": "https://schema.org", "@type": "Article", "headline": titulo, "description": resumo, "image": f"{URL}artigos/img/{img}.webp",
                  "datePublished": iso, "dateModified": iso, "inLanguage": "pt-BR", "author": autor, "publisher": autor, "mainEntityOfPage": f"{URL}artigos/{slug}.html"}
         (saida / "artigos" / f"{slug}.html").write_text(_pagina_texto(
-            molde, f"artigos/{slug}.html", titulo, resumo, _topo(ARTIGOS_HOJE, "p") + f'<div id="materia">{_materia(a, ARTIGOS_HOJE)}</div>',
+            molde, f"artigos/{slug}.html", titulo, resumo, _topo(ARTIGOS_HOJE, "p") + f'<div id="materia">{_materia(a, ARTIGOS_HOJE, vitrine)}</div>',
             f"artigos/img/{img}.webp", dados), encoding="utf-8")
         feitas[f"artigos/{slug}.html"] = iso[:10]
     mapa = "".join(f"<url><loc>{URL}{c}</loc><lastmod>{q}</lastmod></url>\n" for c, q in feitas.items())

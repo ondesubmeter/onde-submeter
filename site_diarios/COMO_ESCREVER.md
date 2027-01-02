@@ -26,7 +26,7 @@ O Google pune páginas feitas em quantidade só para aparecer na busca e que nã
 - Quatro intertítulos ou mais, uma tabela ou um exemplo. Exemplo inventado traz a palavra “inventado”; modelo traz “para adaptar”.
 - Linguagem simples e direta, frases de tamanhos variados, tom de colega. Trate por “você”. Evite marcar o gênero de quem lê.
 - Sem travessões, sem aspas retas, “em uma” e nunca “numa”. Sem pergunta retórica, sem elogio vazio, sem “não é X, é Y”, sem conectores automáticos e sem listas de três quando der para usar duas ou quatro.
-- Ao menos um link para outro artigo que já esteja no ar e, quando couber, para o livro gratuito ou a ferramenta do assunto. Não anuncie os guias pagos.
+- Ao menos um link para outro artigo que já esteja no ar e, quando couber, para o livro gratuito ou a ferramenta do assunto. Não anuncie os guias pagos. O livro citado vira um cartão com a capa: escreva a citação em uma frase só, no padrão `O livro <a href="/livro/arquivo.pdf">Nome</a>, gratuito, faz tal coisa.` (sem outra oração antes). Essa frase sai do parágrafo, e o resto precisa fazer sentido sem ela.
 - Referências em ABNT no fim, em `<h2>Fonte</h2>` ou `<h2>Fontes</h2>`, com `class="f"`.
 - Saúde mental, assédio e ética: cuidado redobrado e indicação de onde pedir ajuda. Nada de política partidária.
 - Nunca copie trechos de outros sites nem reaproveite parágrafos dos artigos daqui.
