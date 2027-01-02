@@ -311,24 +311,23 @@ def _estante(ident, classe, titulo, frase, cartoes):
 
 
 def jornal(hoje, h="h2", limite=60, pagos="", gratis=""):
-    """Caixa branca "Pesquisa em pauta": guias a venda, livros gratuitos, o artigo mais novo em destaque e um carrossel
+    """Caixa branca "Pesquisa em pauta": guias a venda, livros gratuitos e um carrossel
     igual para cada assunto (docs/portal.js). Assuntos, lista e materias abrem nela mesma.
     Todos os links ficam no codigo da pagina, para o Google."""
     lista = no_ar(hoje)
     mais = '<p class="qt mais"><a class="vt" href="/artigos/#Todos">Ver os textos mais antigos</a></p>' if len(lista) > limite else ""
-    destaque = _item(lista[0], "mn").replace("<i ", '<span class="tx"><i ', 1).replace("</time></a>", "</time></span></a>")
     livros = (_estante("estante", "pagos", "Do artigo à tese", "Guias ilustrados em PDF, à venda na Hotmart", pagos)
               + _estante("livro", "gratis", "De graça para baixar", "Livros em PDF, sem cadastro", gratis))
     blocos = ""
     for nome, cor in TEMAS.items():
-        n = sum(TEMA[x[0]] == nome for x in lista)
-        do_tema = [x for x in lista[1:] if TEMA[x[0]] == nome]      # o destaque nao se repete embaixo
+        do_tema = [x for x in lista if TEMA[x[0]] == nome]
         if not do_tema:
             continue
+        n = len(do_tema)
         blocos += (f'<section class="fl" style="--c:{cor}" aria-label="{nome}"><div class="cab"><h3 class="tt"><a href="/artigos/#{nome}" data-v="{nome}">{nome}</a></h3>'
                    f'<a class="vt" href="/artigos/#{nome}" data-v="{nome}">{f"Ver os {n}" if n > 1 else "Ver"}</a>{SETAS}</div>'
                    f'<div class="tr">{"".join(_item(x, selo=False) for x in do_tema[:12])}</div></section>')
-    return (_topo(lista, h) + f'<div id="capa-jornal">{livros}<div class="man">{destaque}</div><div class="fls">{blocos}</div></div>'
+    return (_topo(lista, h) + f'<div id="capa-jornal">{livros}<div class="fls">{blocos}</div></div>'
             f'<div id="lista-jornal" hidden><p class="qt" role="status"></p><div class="gd3">{"".join(_item(x) for x in lista[:limite])}</div>{mais}</div><div id="materia" hidden></div>')
 
 
